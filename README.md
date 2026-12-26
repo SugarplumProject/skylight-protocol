@@ -2,7 +2,7 @@
 
 The Mach messages that Apple's SkyLight framework sends to WindowServer in macOS Big Sur 11.7.11 (`20G1443`, Intel), as far as we understand them. Apple does not document this protocol. We learned it by recording a real WindowServer and reading its binary, to write a server for [Sugarplum](https://github.com/SugarplumProject/sugarplum), which runs Mac apps on Linux.
 
-This repository is documentation only. The Rust types are in Sugarplum's [`crates/skylight-protocol`](https://github.com/SugarplumProject/sugarplum/tree/main/crates/skylight-protocol), and the tools that recorded Big Sur are in its [`harness/macos-probe`](https://github.com/SugarplumProject/sugarplum/tree/main/harness/macos-probe).
+This repository is documentation only. The Rust types are in Sugarplum's [`crates/skylight-protocol`](https://github.com/SugarplumProject/rust/tree/main/crates/skylight-protocol), and the tools that recorded Big Sur are in its [`harness/macos-probe`](https://github.com/SugarplumProject/sugarplum/tree/main/harness/macos-probe).
 
 ## Where to look
 

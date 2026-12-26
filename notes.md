@@ -26,7 +26,7 @@ The port column is **[mac]** for the routines seen and **[inferred]** for the re
 - 588 routines accept exactly one request size, and 72 take an inline array or string and accept a range, padded to 4 bytes. Sizes exclude the trailer. 124 routines accept only a complex message. **[binary]** The table has these as `min_request_size`, `max_request_size`, `request_size_kind` and `request_complex`. Every variable stub also checks an upper bound. **[binary]**
 - `SessionQueueBarrier` and `ConnectionBarrier` check their size without a branch; both accept only a simple 24-byte request. **[binary]**
 - All 6,026 request and reply pairs of the recording agree with the table's ids, sizes and complex flags, over 152 routines (the two stubs with no reply record are not among the pairs). **[mac]**
-- Over all four recordings, 20,944 requests of the 101 routines typed so far decode and encode back to the recorded bytes ([`recordings.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/meta/tests/recordings.rs)). **[mac]**
+- Over all four recordings, 20,944 requests of the 101 routines typed so far decode and encode back to the recorded bytes ([`recordings.rs`](https://github.com/SugarplumProject/rust/blob/main/crates/skylight-protocol/meta/tests/recordings.rs)). **[mac]**
 - `CGYEventTap` and `CGYSpinControl` both use ids 1 and 2, so an id alone does not name a routine; the port it arrives on decides the subsystem. **[binary]**
 
 ## Connecting
@@ -40,7 +40,7 @@ Each helper process connects too: the open and save panel service and the Quick 
 
 ### Field layouts of the handshake
 
-Decoded from the recording and checked against the stubs; `sugarplum-skylight-protocol-handshake` has the [requests](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/handshake/src/requests.rs) and [replies](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/handshake/src/replies.rs) as types.
+Decoded from the recording and checked against the stubs; `sugarplum-skylight-protocol-handshake` has the [requests](https://github.com/SugarplumProject/rust/blob/main/crates/skylight-protocol/handshake/src/requests.rs) and [replies](https://github.com/SugarplumProject/rust/blob/main/crates/skylight-protocol/handshake/src/replies.rs) as types.
 
 - `GetSessionPort`: a bare 24-byte request. The reply is 40 bytes with one port descriptor and no return code. **[mac]**
 - `GetCoreGraphicsServerVersion`: the reply is 60 bytes with a session port descriptor, then 600, 0 and a one-byte flag set to 1, the same in all 24 samples. It is served on the service port and on the session port. **[mac]** What the second word and the flag mean is unknown.
@@ -50,7 +50,7 @@ Decoded from the recording and checked against the stubs; `sugarplum-skylight-pr
 
 ### Under Darling, against our server
 
-Apple's SkyLight from the cache, in a process with no AppKit, connected to `sugarplum-windowserver` through [`sugarplum-mach-relay`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/mach-relay/src/relay.rs) on December 21, 2026 (`just vm-test mach-relay`). **[run]**
+Apple's SkyLight from the cache, in a process with no AppKit, connected to `sugarplum-windowserver` through [`sugarplum-mach-relay`](https://github.com/SugarplumProject/rust/blob/main/crates/mach-relay/src/relay.rs) on December 21, 2026 (`just vm-test mach-relay`). **[run]**
 
 - `SLSMainConnectionID` sent, in order: `GetSessionPort` to the service port, `GetCoreGraphicsServerVersion`, `GetEventShmem` and `NewConnectionPort` to the session port, then `SetProcessNotifyInterests` and `GetDevices` on the new connection. **[run]**
 - It returned a connection id although `GetEventShmem`, `SetProcessNotifyInterests` and `GetDevices` were answered with `MIG_BAD_ID`. **[run]** So none of the three is needed just to connect.
@@ -74,7 +74,7 @@ The real Calculator on Apple's SkyLight, against our server, on December 21, 202
 - QuartzCore decides once per process how a `CAContext` reaches the server. It first calls `CGSCreateLayerContext` with null out-pointers as a probe; Apple's SkyLight answers that locally, and QuartzCore then tries the render server, `com.apple.CARenderServer`. **[binary]**
 - On Big Sur that succeeds, so `CreateLayerContext` never reaches WindowServer: it is in none of four recordings, with or without `-NSWindowHostsLayersInWindowServer NO`. **[mac]**
 - With no render server registered, QuartzCore falls back to the real `CreateLayerContext` request, whose reply carries a context id and a port it will commit transactions to. **[binary]** Calculator under Darling made that call right after `SetWindowOpaqueShape`, got an error, and dropped its connection 0.2 s later. **[run]**
-- Answering it properly means serving the render server's protocol on that port, which is [goal 28](https://github.com/SugarplumProject/sugarplum/blob/main/docs/roadmap-backlog.md#28-apples-render-server-behind-windowserver). Until then the call has to be taken over on the client side, together with `SLSSetWindowLayerContext`, as the [readback library](https://github.com/SugarplumProject/sugarplum/blob/main/crates/layer-readback/src/lib.rs) does today: it fails the probe so QuartzCore stays local, hands out a context id itself, and reads the layer tree back in software. **[inferred]**
+- Answering it properly means serving the render server's protocol on that port, which is [goal 28](https://github.com/SugarplumProject/sugarplum/blob/main/docs/roadmap-backlog.md#28-apples-render-server-behind-windowserver). Until then the call has to be taken over on the client side, together with `SLSSetWindowLayerContext`, as the [readback library](https://github.com/SugarplumProject/rust/blob/main/crates/layer-readback/src/lib.rs) does today: it fails the probe so QuartzCore stays local, hands out a context id itself, and reads the layer tree back in software. **[inferred]**
 - `GetDisplaySystemState` replies are a field-by-field archive of the display state, not a property list; the client caches it by its seed and gets an empty "unchanged" reply while the seed matches. It also carries the display-changed seed, which clients send back when they move a window. The [reference](windowserver-mig/displays-and-spaces.md#display-state) has every field. **[binary]** With the reference VM's state replayed, Calculator under Darling took one full reply and 45 unchanged ones. **[run]**
 
 ### Window geometry on the wire
@@ -137,7 +137,7 @@ Read from the client and server sides of SkyLight, with the field values of four
 
 ## Events: the wakeup and the stream
 
-Decoded with [`event-stream.py`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/macos-probe/event-stream.py) from `goal27-mig-paired-3` and `-nohost` (`-3`: 238 non-empty replies of 444 calls, 467 records, 292 events and 175 notifications, at most 12 records and 1,720 bytes in a reply). [`sugarplum-skylight-protocol-connection`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/connection/src/event_stream.rs) has the codec, and its test round-trips all of `-3` byte for byte. Nothing in a stream decoded wrongly or left bytes over. **[mac]**
+Decoded with [`event-stream.py`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/macos-probe/event-stream.py) from `goal27-mig-paired-3` and `-nohost` (`-3`: 238 non-empty replies of 444 calls, 467 records, 292 events and 175 notifications, at most 12 records and 1,720 bytes in a reply). [`sugarplum-skylight-protocol-connection`](https://github.com/SugarplumProject/rust/blob/main/crates/skylight-protocol/connection/src/event_stream.rs) has the codec, and its test round-trips all of `-3` byte for byte. Nothing in a stream decoded wrongly or left bytes over. **[mac]**
 
 - **Wakeup.** A 24-byte message, header only: remote bits `0x13` (`COPY_SEND`), id 0, send option `0x11` (send with a timeout), and a voucher port of the same value in every sample (`0xa03`, bits `0x130013`). **[mac]** Our relay sends the same without a voucher; whether a client minds is not run yet. **[inferred]**
 - **Stream.** Little-endian records: `u32 kind`, `u32 len`, `len` bytes. Kind 0 is an event, kind 1 a connection notification. **[mac]**
