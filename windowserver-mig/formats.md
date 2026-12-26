@@ -4,7 +4,7 @@ Formats that several routines use. The [index](../windowserver-mig.md) explains 
 
 ## Regions
 
-An area made of rectangles, as an array of `i32` words. The code is [`region.rs`](../../../crates/skylight-protocol/base/src/formats/region.rs).
+An area made of rectangles, as an array of `i32` words. The code is [`region.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/base/src/formats/region.rs).
 
 `INT_MIN, band, y, band, y, …, band, INT_MAX`
 
@@ -16,7 +16,7 @@ An area made of rectangles, as an array of `i32` words. The code is [`region.rs`
 
 ## Property lists
 
-Property values, color spaces, device lists and session dictionaries are binary property lists (`bplist00`), out of line, with the byte count in the message. [mac] The [`plist`](https://docs.rs/plist) crate reads and writes them. [`plist.rs`](../../../crates/skylight-protocol/base/src/formats/plist.rs) accepts only the binary format and, before decoding, refuses a list whose objects would take more than 4 MiB decoded: a list may name one object many times, so a small one can stand for a huge value.
+Property values, color spaces, device lists and session dictionaries are binary property lists (`bplist00`), out of line, with the byte count in the message. [mac] The [`plist`](https://docs.rs/plist) crate reads and writes them. [`plist.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/base/src/formats/plist.rs) accepts only the binary format and, before decoding, refuses a list whose objects would take more than 4 MiB decoded: a list may name one object many times, so a small one can stand for a huge value.
 
 ## Connecting
 
@@ -26,7 +26,7 @@ The order in which a client makes its first calls:
 2. `GetCoreGraphicsServerVersion`, `GetEventShmem` and `NewConnectionPort` to the session port. An AppKit app also calls `GetDisplayShmem` before `NewConnectionPort`. [run]
 3. On the new connection port: `SetConnectionNotifyInterests`, the two `PackagesEnableConnection…Notifications`, `CreateApplication` and `SetFrontProcess`, within 3 ms. [mac]
 
-A client got its connection id even when `GetEventShmem`, `SetProcessNotifyInterests` and `GetDevices` were refused with -303. [run] More in the [internals note](../../internals/windowserver-mig.md#connecting).
+A client got its connection id even when `GetEventShmem`, `SetProcessNotifyInterests` and `GetDevices` were refused with -303. [run] More in the [internals note](../notes.md#connecting).
 
 ## Wakeup
 
@@ -38,7 +38,7 @@ A message that the server sends to the client's event port, the one from `NewCon
 
 ## Event stream
 
-What `GetPortStreamOutofline` returns: records one after another, little-endian unless a row says otherwise. The code is [`event_stream.rs`](../../../crates/skylight-protocol/connection/src/event_stream.rs), and the [internals note](../../internals/windowserver-mig.md#events-the-wakeup-and-the-stream) says how the fields were worked out, which event types occur and what order they come in.
+What `GetPortStreamOutofline` returns: records one after another, little-endian unless a row says otherwise. The code is [`event_stream.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/connection/src/event_stream.rs), and the [internals note](../notes.md#events-the-wakeup-and-the-stream) says how the fields were worked out, which event types occur and what order they come in.
 
 Each record:
 
@@ -56,7 +56,7 @@ Each record:
 | 14–15 | value type: 0 an 8-byte integer, 1 a 4-byte integer, 3 a 4-byte **big-endian** float. 2 never occurs | [mac] |
 | 16–31 | number of values | [mac] |
 
-Fields that are understood. Fields that are always 0, or whose meaning is unknown, are left out; [`FieldId`](../../../crates/skylight-protocol/connection/src/event_stream.rs) has them.
+Fields that are understood. Fields that are always 0, or whose meaning is unknown, are left out; [`FieldId`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/connection/src/event_stream.rs) has them.
 
 | Field | In | Meaning | Tag |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ Fields that are understood. Fields that are always 0, or whose meaning is unknow
 | 64 | types 19, 20 and 21 | flags | [mac] |
 | 67 | types 19, 20 and 21 | psn of the process the event is about | [mac] |
 | 76 | key | 252 when 77 and 78 were translated | [mac] |
-| 77 | key | character with all modifiers, 16 bits; how it is made is in [Key characters](../../internals/windowserver-mig.md#key-characters) | [mac] |
+| 77 | key | character with all modifiers, 16 bits; how it is made is in [Key characters](../notes.md#key-characters) | [mac] |
 | 78 | key | character with only Shift and Caps Lock, 16 bits sign-extended | [mac] |
 | 80 | key | flags: 2 for 77 and 78, 8 for 82, 32 for the built-in US map; 10 in every sample | [binary] |
 | 81 | key | dead-key state after the key, 0 in every sample | [binary] |
@@ -130,7 +130,7 @@ Our server: sent, but not the copies. A connection without the bit of the first 
 
 ## Shared pages
 
-Memory that the server hands out as memory entries and the client maps. Few fields are decoded: the ones below, and the two generations under [Window backing](#window-backing). Our server makes each page zeroed and writes only the pointer's position. The code is [`sugarplum-skylight-protocol-shmem`](../../../crates/skylight-protocol/shmem/src/lib.rs).
+Memory that the server hands out as memory entries and the client maps. Few fields are decoded: the ones below, and the two generations under [Window backing](#window-backing). Our server makes each page zeroed and writes only the pointer's position. The code is [`sugarplum-skylight-protocol-shmem`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/shmem/src/lib.rs).
 
 | Page | From | Size we make | Bytes the client maps | Client access | Tag |
 | --- | --- | --- | --- | --- | --- |
@@ -154,11 +154,11 @@ The session has one scoreboard for all clients. The event source page is made fo
 | Scoreboard | 0x10 | u32 | the [cursor's seed](events.md#registercursorimages) | `SLSCurrentCursorSeed` | 0 | [binary] |
 | Event source | 0x194 | u8 for each button | whether the button is down, buttons 0 to 31 | `SLSInputButtonState` | 0 | [binary] |
 
-Apple's server writes the position for events of type 5, 6, 7, 23, 24 and 27 (moves, drags and tablet events), and not for presses. [binary] Ours writes it when it makes the page and whenever the pointer has moved, before it wakes a client for the move. An [internals note](../../internals/events-and-menus.md#whether-a-click-leaves-a-menu-open) says what goes wrong without it.
+Apple's server writes the position for events of type 5, 6, 7, 23, 24 and 27 (moves, drags and tablet events), and not for presses. [binary] Ours writes it when it makes the page and whenever the pointer has moved, before it wakes a client for the move. An [internals note](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#whether-a-click-leaves-a-menu-open) says what goes wrong without it.
 
 ## Window backing
 
-How a client draws straight into memory that the server owns. In the recordings only menu bar windows (1280×24) do this. [mac] The [internals note](../../internals/windowserver-mig.md#window-backing-how-the-client-draws-into-server-memory) has the evidence.
+How a client draws straight into memory that the server owns. In the recordings only menu bar windows (1280×24) do this. [mac] The [internals note](../notes.md#window-backing-how-the-client-draws-into-server-memory) has the evidence.
 
 1. `GetWindowBackingInfo` gives a page whose first `u32` is a generation. `GetWindowBackingPort` gives the pixels. [binary]
 2. To draw, the client calls `SynchronizeWindowBackingStore`, draws, and then calls `FlushRegion`. [binary]

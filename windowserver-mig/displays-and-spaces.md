@@ -22,7 +22,7 @@ Our server: answered. One display in one mode, with the session's size, refresh 
 
 #### Display state
 
-What `GetDisplaySystemState` returns: every display and its modes, field by field, little-endian and without alignment. The code is [`display_state.rs`](../../../crates/skylight-protocol/displays/src/display_state.rs), and what our server puts in it is chosen in the [server's module of the same name](../../../crates/windowserver-base/src/skylight/displays/display_state.rs). Offsets and types are [binary]: CoreDisplay writes them and SkyLight reads them. Read this way, the recorded 2534 bytes end exactly at the last field.
+What `GetDisplaySystemState` returns: every display and its modes, field by field, little-endian and without alignment. The code is [`display_state.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/displays/src/display_state.rs), and what our server puts in it is chosen in the [server's module of the same name](https://github.com/SugarplumProject/sugarplum/blob/main/crates/windowserver-base/src/skylight/displays/display_state.rs). Offsets and types are [binary]: CoreDisplay writes them and SkyLight reads them. Read this way, the recorded 2534 bytes end exactly at the last field.
 
 | Offset | Type | Meaning | Recorded |
 | --- | --- | --- | --- |
@@ -290,7 +290,7 @@ Registers a color space and gets its id. The server keeps one list for all clien
 | request | 52 | u32 | byte count | [mac] |
 | reply | 36 | u32 | color space id, 0x7ba06ee3 in every sample; never 0 | [binary] |
 
-- How the id is derived is [not known](../../internals/windowserver-mig.md#smaller-routines).
+- How the id is derived is [not known](../notes.md#smaller-routines).
 
 Our server: answered. The recorded plists keep their ids; any other gets a small id of our own, which is provisional ([#108](https://github.com/SugarplumProject/sugarplum/issues/108)). At most 64 color spaces and 1 MiB for the session, never freed. A plist it cannot read, or one past a limit, gets 1000.
 
@@ -646,7 +646,7 @@ Our server: stored. No effect: the connection is told nothing.
 
 `29490` · connection port · request 112 bytes · one-way, no reply · 42 samples
 
-Describes the app's menu bar to the server: the two arguments of `SLSSetMenuBars(cid, bars, attributes)`, flattened. The server draws the bar ([Menu bar](../../internals/events-and-menus.md#menu-bar)).
+Describes the app's menu bar to the server: the two arguments of `SLSSetMenuBars(cid, bars, attributes)`, flattened. The server draws the bar ([Menu bar](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#menu-bar)).
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
@@ -752,7 +752,7 @@ Our server: answered. There is one display, and it is the main one.
 
 `29370` · connection port · request 24 bytes · reply 40 bytes · 2 samples (`goal27-mig-status-items`)
 
-Gets whether the session has a menu bar. SystemUIServer waits for one before it loads its menu extras ([more](../../internals/events-and-menus.md#status-items-and-menu-extras)).
+Gets whether the session has a menu bar. SystemUIServer waits for one before it loads its menu extras ([more](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#status-items-and-menu-extras)).
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |

@@ -252,7 +252,7 @@ Sets or clears tag bits on a list of windows.
 | request | after | u32 | 0 to set (232 samples), 1 to clear (204) | [mac] |
 
 - With no windows the stub answers 0 and changes nothing. [binary]
-- Bits 15, 16, 19, 20 and 21 decide how a click activates the app; [`WindowTags`](../../../crates/models/src/window.rs) names them. [binary] The other bits are not decoded here.
+- Bits 15, 16, 19, 20 and 21 decide how a click activates the app; [`WindowTags`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/models/src/window.rs) names them. [binary] The other bits are not decoded here.
 
 Our server: answered. Changes the windows that the sender owns and skips the rest; status 1000 if the list names windows and it owns none.
 
@@ -416,7 +416,7 @@ Our server: stored. No effect.
 
 `29442` · connection port · request 88 bytes · reply 36 bytes, status only · 92 samples
 
-Sets a window's size and shape. The region is in window coordinates, and the window's origin stays. [Details](../../internals/windowserver-mig.md#window-geometry-on-the-wire).
+Sets a window's size and shape. The region is in window coordinates, and the window's origin stays. [Details](../notes.md#window-geometry-on-the-wire).
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
@@ -595,7 +595,7 @@ Our server: stored. Removes the stored region.
 
 `29212` · connection port · request 40 bytes · one-way, no reply · 8 samples
 
-Sets a window's level. The window moves to the top of its new level; a level it already has changes nothing ([ordering](../../internals/events-and-menus.md#ordering-on-real-macos)). [mac]
+Sets a window's level. The window moves to the top of its new level; a level it already has changes nothing ([ordering](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#ordering-on-real-macos)). [mac]
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
@@ -657,7 +657,7 @@ Orders one window in or out. Calculator closes a menu with it.
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
 | request | 32 | u32 | window id | [mac] |
-| request | 36 | i32 | order mode: 0 out (every sample), 1 above, -1 below, 2 on top; [others are refused](../../internals/events-and-menus.md#ordering-on-real-macos) | [mac] |
+| request | 36 | i32 | order mode: 0 out (every sample), 1 above, -1 below, 2 on top; [others are refused](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#ordering-on-real-macos) | [mac] |
 | request | 40 | u32 | the window it is placed against, 0 for none (every sample) | [binary] |
 
 - A window that does not exist, or that the sender may not order, gets 1000. [binary]
@@ -670,7 +670,7 @@ Our server: answered, by the same code as TransactionCommitAsync. Only the owner
 
 `29368` · connection port · request 68 bytes · one-way, no reply · 29 samples
 
-Finishes the ordering that a click on an inactive window put off. [inferred] [How WindowServer decides](../../internals/windowserver-mig.md#smaller-routines).
+Finishes the ordering that a click on an inactive window put off. [inferred] [How WindowServer decides](../notes.md#smaller-routines).
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
@@ -702,7 +702,7 @@ Our server: provisional. Always 0: it has no such counter. A number other than 0
 
 `29629` · connection port · request 60 to 16444 bytes (68 to 120 recorded) · one-way, no reply · 84 samples, 6 in `goal27-mig-dock` and 29 in `goal27-mig-status-items`
 
-Applies a list of operations on windows as one step ([how AppKit uses it](../../internals/events-and-menus.md#window-levels-and-ordering-through-transactions)).
+Applies a list of operations on windows as one step ([how AppKit uses it](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#window-levels-and-ordering-through-transactions)).
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
@@ -746,7 +746,7 @@ The operands of 0x3a (`SLSTransactionSystemStatusBarRegisterSortedWindow`), in o
 | packed `f32` | preferred position: points from the right end of the bar, or the largest `f32` for none | [mac] |
 | packed | appearance, 0 in every sample | [mac] |
 
-What the server does with them is in [Status items and menu extras](../../internals/events-and-menus.md#status-items-and-menu-extras).
+What the server does with them is in [Status items and menu extras](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#status-items-and-menu-extras).
 
 Our server: 0x3a and 0x3c are applied, and the app is told of its item's place by [events](formats.md#status-item-events). The display of an item is not looked at, because there is one. 0x3d changes nothing: it says which part of an item is highlighted while its menu is open, and this server draws no highlight there.
 
@@ -942,7 +942,7 @@ The options are [binary].
 
 ## Surfaces
 
-A surface is a layer of a window that shows something of its own, such as what CoreAnimation draws in a context. Dock draws all of its windows with one. [mac] The [internals note](../../internals/skylight-windows.md) has the client's side.
+A surface is a layer of a window that shows something of its own, such as what CoreAnimation draws in a context. Dock draws all of its windows with one. [mac] The [internals note](https://github.com/SugarplumProject/macos-internals/blob/main/skylight-windows.md) has the client's side.
 
 ### AddSurface
 

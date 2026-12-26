@@ -64,7 +64,7 @@ Our server: stored. Event routing does not use it.
 
 `29253` · connection port · request 64 bytes · one-way, no reply · 88 samples
 
-Asks for events wherever the app's own windows are: on the whole screen, or only inside a shape. `SLSSetBackgroundEventMask` sends it to change the mask alone, `SLSSetBackgroundEventMaskAndShape` to change both. [binary] [How the mask works](../../internals/events-and-menus.md#background-event-mask-and-shape).
+Asks for events wherever the app's own windows are: on the whole screen, or only inside a shape. `SLSSetBackgroundEventMask` sends it to change the mask alone, `SLSSetBackgroundEventMaskAndShape` to change both. [binary] [How the mask works](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#background-event-mask-and-shape).
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ Our server: answered, by the rules above. A connection that has named an empty l
 
 ## Finding the window at a point
 
-[How the server searches](../../internals/events-and-menus.md#which-window-is-at-a-point).
+[How the server searches](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#which-window-is-at-a-point).
 
 ### FindWindow
 
@@ -370,7 +370,7 @@ Gives the server the table that turns key codes into characters.
 | request | 28 | ool | keyboard layout, 5032 bytes in every sample: `uchr` data as `UCKeyTranslate` reads it. Empty clears the table | [binary] |
 | request | 52 | u32 | byte count | [mac] |
 
-- The server keeps one table for the session, whichever client sent it, and fills the character fields of key events from it. [Key characters](../../internals/windowserver-mig.md#key-characters) has the rules. [binary]
+- The server keeps one table for the session, whichever client sent it, and fills the character fields of key events from it. [Key characters](../notes.md#key-characters) has the rules. [binary]
 
 Our server: stored, one table for the session as Apple's, and used for the characters of every key event. The table's outline is checked when it arrives, and one that fails leaves the session without a table. Damage deeper inside is found by the first key that reaches it, which drops the table. Both log a warning. At most 64 KiB. Differences from Apple's: a key with no output has 0 in fields 77 and 78, where Apple's sends uninitialized memory; and with no table at all, some Control and Command with Caps Lock combinations may give other characters, because Apple's has a separate Control map. [binary]
 

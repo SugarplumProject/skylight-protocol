@@ -1,8 +1,8 @@
 # WindowServer's Mach protocol: reference
 
-How to read and answer the Mach messages that Apple's SkyLight sends to WindowServer. Use it to look up one routine: its id, port, layout, how sure we are, and what our server does with it. How we found things out, and how the parts work together, is in the [internals note](../internals/windowserver-mig.md).
+How to read and answer the Mach messages that Apple's SkyLight sends to WindowServer. Use it to look up one routine: its id, port, layout, how sure we are, and what our server does with it. How we found things out, and how the parts work together, is in the [internals note](notes.md).
 
-Build: Big Sur `20G1443`, Intel `x86_64`. Written December 22, 2026. "Our server" describes the commit this file is part of.
+Build: Big Sur `20G1443`, Intel `x86_64`. Written December 22, 2026. "Our server" is [Sugarplum](https://github.com/SugarplumProject/sugarplum)'s WindowServer, at the commit that pins this one as its `skylight-protocol` submodule.
 
 - [Terms and tags](#terms-and-tags)
 - [Wire rules](#wire-rules)
@@ -15,7 +15,7 @@ Build: Big Sur `20G1443`, Intel `x86_64`. Written December 22, 2026. "Our server
 
 ## Terms and tags
 
-The tags are those of the [internals notes](../internals/README.md):
+The tags are those of the [internals notes](https://github.com/SugarplumProject/macos-internals/blob/main/README.md):
 
 - **[mac]** seen on the Big Sur reference VM.
 - **[binary]** read from Apple's binary.
@@ -26,7 +26,7 @@ A tag in a table covers the meaning in that row. Offsets, types and the sample c
 
 **Samples** are requests in the four recordings of the `paired` scenario (`goal27-mig-paired`, `-2`, `-3` and `-nohost`, December 21, 2026): 24,450 requests of 155 routines. "Every sample" means these. A few routines are only in a fifth one, `goal27-mig-menu3` (December 23, 2026: Calculator's View menu opened and closed three times by mouse), a sixth one, `goal27-mig-dock` (December 25, 2026: Dock restarted twice, an app launched and another activated from it, and the app switcher opened with Command-Tab), or a seventh one, `goal27-mig-status-items` (December 25, 2026: SystemUIServer and ControlCenter restarted, and the menus of their items opened), and there "every sample" means that one; their sample count names it. The recordings cover one scenario on one VM with a 1280×800 display and no GPU, so a constant here may vary elsewhere.
 
-A routine is **typed** when [`sugarplum-skylight-protocol`](../../crates/skylight-protocol/meta/src/lib.rs) decodes its request. "Our server" starts with one of these words:
+A routine is **typed** when [`sugarplum-skylight-protocol`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/meta/src/lib.rs) decodes its request. "Our server" starts with one of these words:
 
 | Word | Meaning |
 | --- | --- |
@@ -36,15 +36,15 @@ A routine is **typed** when [`sugarplum-skylight-protocol`](../../crates/skyligh
 | provisional | Answers with a stand-in, such as a zeroed page or an empty list ([#108](https://github.com/SugarplumProject/sugarplum/issues/108)). |
 | unhandled | Not typed, or typed and not acted on yet. The request gets -303, and the server logs the first one of each id. |
 
-The server's log uses its own labels for some of these: a recorded answer is logged as `answered` or `provisional`. To list the gaps, search for the word: `grep -rn "Our server: provisional" docs/reference`.
+The server's log uses its own labels for some of these: a recorded answer is logged as `answered` or `provisional`. To list the gaps, search for the word: `grep -rn "Our server: provisional" windowserver-mig`.
 
 ## Wire rules
 
-These hold for every routine, and the entries do not repeat them. The code is [`message.rs`](../../crates/skylight-protocol/base/src/message.rs) and [`body.rs`](../../crates/skylight-protocol/base/src/body.rs).
+These hold for every routine, and the entries do not repeat them. The code is [`message.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/base/src/message.rs) and [`body.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/skylight-protocol/base/src/body.rs).
 
 ### Ports and ids
 
-An id belongs to a subsystem, and each subsystem is served on one port. [`20G1443.tsv`](../../config/skylight-mig/20G1443.tsv) lists all 660 routines with their ids, sizes and whether they are complex.
+An id belongs to a subsystem, and each subsystem is served on one port. [`20G1443.tsv`](20G1443.tsv) lists all 660 routines with their ids, sizes and whether they are complex.
 
 | Subsystem | Ids | Port |
 | --- | --- | --- |
@@ -327,7 +327,7 @@ The 185 routines that are typed. All but nine of them are in the recordings, eig
 | 29340 | GetTypingFocusProcess | connection | 34 | 24, 40 | Reply: a pid @36 |
 | 29386 | SetWindowOriginRelativeToWindow | connection | 24 | 52, one-way | Window id @32, another window id @36, `f32` x and y @40, 0 @48 |
 | 29459 | HWCaptureWindowListToIOSurface | connection | 44 | 80, 52 | Request: a count of 1 @64, window id @68, options 0xa00 or 0x30900 @72. Reply: one port (`MOVE_SEND`), a byte 0 @48 |
-| 29464 | SetWindowLayerContext | connection | 36 | 40, one-way | Window id @32, layer context id @36. Under Darling the readback library takes this call over in the client ([why](../internals/windowserver-mig.md#layer-contexts-without-a-render-server)) |
+| 29464 | SetWindowLayerContext | connection | 36 | 40, one-way | Window id @32, layer context id @36. Under Darling the readback library takes this call over in the client ([why](notes.md#layer-contexts-without-a-render-server)) |
 | 29563 | CopyPackagesPersistenceDictionary | connection | 8 | 24, 56 | Reply: binary plist (`Management Data`, `Space Properties`), byte count @52 |
 | 29633 | WindowSetResizeRegionShape | connection | 4 | 60, one-way | Out-of-line [region](windowserver-mig/formats.md#regions), empty in every sample; window id @52, byte count @56 |
 | 29673 | WindowQuery | connection | 16 | 48, 156 to 176 | 2 @32, 0 @36, byte count 4 @40, a packed query @44. Reply: a packed answer; neither is decoded |
@@ -342,7 +342,7 @@ One more was seen only when Calculator ran on our server, and is in no recording
 
 | Id | Routine | Request, largest reply (bytes) | What is known |
 | --- | --- | --- | --- |
-| 29443 | CreateLayerContext | 24, 52 | Sent only when no render server is registered. The reply has a context id and a port. [binary] The readback library takes the call over in the client ([why](../internals/windowserver-mig.md#layer-contexts-without-a-render-server)). |
+| 29443 | CreateLayerContext | 24, 52 | Sent only when no render server is registered. The reply has a context id and a port. [binary] The readback library takes the call over in the client ([why](notes.md#layer-contexts-without-a-render-server)). |
 
 ## Known unknowns
 
@@ -385,15 +385,15 @@ GetPortStreamOutofline is a sub-issue too ([#120](https://github.com/SugarplumPr
 
 ## Keeping this current
 
-Change the entry in the same commit as the code or the note that made it out of date.
+Change the entry in the same task as the code or the note that made it out of date. The code is in another repository, so commit and push the entry first, then commit the code together with the new pin of this repository.
 
 | When | Change |
 | --- | --- |
 | A new recording | The sample counts, any "in every sample" that no longer holds, and the recordings named under [Terms and tags](#terms-and-tags) |
-| A finding in the binary | The row's meaning and its tag. Put how you found it in the [internals note](../internals/windowserver-mig.md) |
+| A finding in the binary | The row's meaning and its tag. Put how you found it in the [internals note](notes.md) |
 | A routine is typed | Add an entry in the file for its subject, add it to [Routines by id](#routines-by-id), and remove it from [Recorded but not typed](#recorded-but-not-typed) |
 | A handler changes | The "Our server" line, and the lists under [Known unknowns](#known-unknowns) if its first word changes |
 | A routine is typed, or its "Our server" status changes | Its row and the counts in the pinned issue [#132](https://github.com/SugarplumProject/sugarplum/issues/132), which lists every call |
 | An issue closes | The "Our server" line, its row under [Known unknowns](#known-unknowns), and the constants in the entry that we now understand |
 
-For a new entry, copy one of a similar shape. Its heading is the routine's name exactly as in the TSV, because issues link to it. Take the sizes from the TSV and the offsets from a recording ([`mig-samples.py`](../../harness/macos-probe/mig-samples.py) `--routine NAME`). Write "unknown" when we do not know, and use [inferred] for a guess with a reason. Then run `just check-links`.
+For a new entry, copy one of a similar shape. Its heading is the routine's name exactly as in the TSV, because issues link to it. Take the sizes from the TSV and the offsets from a recording ([`mig-samples.py`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/macos-probe/mig-samples.py) `--routine NAME`). Write "unknown" when we do not know, and use [inferred] for a guess with a reason. Then run `just check-links`.
