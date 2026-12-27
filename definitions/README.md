@@ -138,6 +138,6 @@ python3 tools/protospec.py verify definitions RECORDING...        # count again,
 python3 tools/protospec.py verify --write definitions RECORDING... # write counts/ first
 ```
 
-From the texts, `export` has the `summary` of a routine, the `code` and `when` of its errors, and the `meaning`, `unknown`, `ignored` and `note` of its fields. Of the evidence it has only what is `inferred`: `"summary_inferred": true` on such a routine, and `"inferred": true` on such a field, for its meaning, or its name and type. The rest, such as the facts, is only here and in the book.
+From the texts, `export` has the `summary` of a routine, the `code` and `when` of its errors, and the `meaning`, `unknown`, `ignored` and `note` of its fields and of those of a structure. Of the evidence it has only what is `inferred`: `"summary_inferred": true` on such a routine, and `"inferred": true` on such a field, for its meaning, or its name and type. The rest, such as the facts, is only here and in the book.
 
 `verify` needs the recordings, which are not public. It needs all files of a recording, and leaves alone the ones it is not given.

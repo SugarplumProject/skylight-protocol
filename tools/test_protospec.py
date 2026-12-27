@@ -334,6 +334,12 @@ class Layouts(Case):
         self.assertIs(routine["request"]["fields"][0]["inferred"], True)
         self.assertNotIn("inferred", routine["reply"]["fields"][0])
 
+    def test_the_export_has_the_texts_of_a_structures_fields(self):
+        file = "types/Point.toml"
+        self.write(file, POINTS[file].replace('name = "x"\n', 'name = "x"\n        meaning = "In points."\n'))
+        fields = protospec.export(self.load())["types"]["Point"]["fields"]
+        self.assertEqual(fields, [{"name": "x", "type": "i32", "meaning": "In points."}, {"name": "y", "type": "i32"}])
+
 
 class Checks(Case):
     def test_the_layout_is_compared_with_the_table(self):

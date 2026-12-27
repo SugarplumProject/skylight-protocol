@@ -1289,6 +1289,10 @@ def export(definitions):
     """Everything a program needs to build, read and test the messages, and the texts that code can have as comments. The
     facts and the rules stay in the definitions, and so does the evidence, except that it says what is inferred."""
 
+    def texts(field):
+        told = {key: field[key] for key in ("meaning", "unknown", "ignored", "note") if key in field}
+        return told | ({"inferred": True} if field.get("evidence") == "inferred" else {})
+
     def message(name, way):
         found = layout(definitions, name, way)
         if found is None:
@@ -1305,9 +1309,7 @@ def export(definitions):
             else:
                 entry["wire"] = part.role if part.role in ("text", "bytes") else on_wire(part.field["type"], definitions.types)
             entry |= {key: part.field[key] for key in ("list", "times", "size_of", "length_of", "count_of", "max") if key in part.field}
-            entry |= {key: part.field[key] for key in ("meaning", "unknown", "ignored", "note") if key in part.field}
-            entry |= {"inferred": True} if part.field.get("evidence") == "inferred" else {}
-            fields.append(entry)
+            fields.append(entry | texts(part.field))
         return {"size": found.least if found.least == found.most else [found.least, found.most], "fields": fields}
 
     def vector(name, one):
@@ -1345,7 +1347,9 @@ def export(definitions):
         types[name] = {"kind": definition["kind"]}
         if definition["kind"] == "struct":
             types[name]["size"] = size_of(name, definitions.types)
-            types[name]["fields"] = [{key: field[key] for key in ("name", "type", "times") if key in field} for field in definition["field"]]
+            types[name]["fields"] = [
+                {key: field[key] for key in ("name", "type", "times") if key in field} | texts(field) for field in definition["field"]
+            ]
             continue
         types[name]["wire"] = definition["wire"]
         key = "bit" if definition["kind"] == "flags" else "value"
