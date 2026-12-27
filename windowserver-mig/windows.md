@@ -445,6 +445,26 @@ Moves a window, unless the display configuration changed since the client worked
 
 Our server: answered. Moves the window only if the seed is current.
 
+### SetWindowOriginRelativeToWindow
+
+`29386` · connection port · request 52 bytes · one-way, no reply · 24 samples
+
+Moves a window to a place that is given from the top left of another window. [binary]
+
+| | Offset | Type | Meaning | Tag |
+| --- | --- | --- | --- | --- |
+| request | 32 | u32 | window id of the other window, the reference | [binary] |
+| request | 36 | u32 | window id of the window that moves | [binary] |
+| request | 40 | f32 | x from the reference's origin, points | [binary] |
+| request | 44 | f32 | y from the reference's origin, points | [binary] |
+| request | 48 | u32 | not 0 also makes the reference the movement parent of the window that moves; 0 in every sample. All 32 bits are read | [binary] |
+
+- Without the reference window, the place is counted from the desktop's origin. Without the window that moves, nothing happens. [binary]
+- The sender must be allowed to change the window that moves, but not the reference. [binary]
+- With the flag and a reference of 0, the window is detached from its movement parent. [binary]
+
+Our server: answered. The place is rounded to whole points, and one that is not on the desktop's scale, such as a NaN, is refused. The flag attaches the window as [AddWindowToWindowMovementGroup](#addwindowtowindowmovementgroup) does, so only if the sender may change both windows, and it never detaches one.
+
 ### GetWindowShapeBounds
 
 `29259` · connection port · request 36 bytes · reply 52 bytes · 207 samples
@@ -676,8 +696,8 @@ Finishes the ordering that a click on an inactive window put off. [inferred] [Ho
 | --- | --- | --- | --- | --- |
 | request | 32 | u32 | psn, high word | [mac] |
 | request | 36 | u32 | psn, low word | [mac] |
-| request | 40 | u32 | force flag, 0 in every sample | [binary] |
-| request | 44 | u32 | activate flag: 1 in 14 samples, 0 in 15 | [binary] |
+| request | 40 | u32 | force flag, 0 in every sample. All 32 bits are read | [binary] |
+| request | 44 | u32 | activate flag: 1 in 14 samples, 0 in 15. All 32 bits are read | [binary] |
 | request | 48 | u32 | window id | [mac] |
 | request | 52 | u64 | event time | [binary] |
 | request | 60 | u32 | event number, 0 in every sample | [binary] |

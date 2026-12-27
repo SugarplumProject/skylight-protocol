@@ -153,6 +153,78 @@ Sends a notification to every connection of the session.
 
 Our server: answered, by the rules above. A connection that has named an empty list counts as one that named none.
 
+## Event taps
+
+A tap gets the events of all apps before the apps do. Each location has a chain of taps, and an event passes through them in order. Our server keeps taps but does not send them events yet ([#159](https://github.com/SugarplumProject/sugarplum/issues/159)).
+
+### PlaceTap
+
+`29828` · session port · request 68 bytes · reply 44 bytes · 12 samples
+
+Adds an event tap. It is enabled from the start. `CGEventTapCreate` sends it. FinderKit places one for a save or open panel.
+
+| | Offset | Type | Meaning | Tag |
+| --- | --- | --- | --- | --- |
+| request | 28 | port | where the events go (`MOVE_SEND`) | [binary] |
+| request | 48 | u32 | location: 0 HID, 1 session, 2 annotated session; 1 in every sample | [binary] |
+| request | 52 | u32 | priority; taps with a higher one come first. 0 in every sample | [binary] |
+| request | 56 | u32 | placement among the taps with the same location and priority: 0 before them, else after them; 0 in every sample | [binary] |
+| request | 60 | u32 | options; bit 0 is listen-only, and is set in every sample | [binary] |
+| request | 64 | u32 | the low word of the event mask: 0x80000000, 0xffffffff or 0x1000 (flags changed, FinderKit's) | [mac] |
+| reply | 36 | u32 | tap id, never 0; it looks random | [binary] |
+| reply | 40 | u32 | the events the tap gets; the mask of the request in every sample | [binary] |
+
+- Status 1007 for a location above 2. [binary]
+- Status 1002 for a tap that is not listen-only, if the client does not have the right to change events. [binary]
+- Without the right to see keys (Input Monitoring), the key bits 0xc00 are taken out of the mask of a listen-only tap. If nothing is left, the status is 1007. Clients with uid 0 have the right. [binary]
+- The server releases the taps of a port that dies. [binary]
+
+Our server: stored. No client has either right. A process may have 256 taps, and they are gone once it has no connection left; the server is not told when a port dies. Tap ids are counted up.
+
+### ReleaseEventTap
+
+`29830` · session port · request 36 bytes · reply 36 bytes, status only · 8 samples
+
+Removes an event tap, and every other tap that was placed with the same port. [binary]
+
+| | Offset | Type | Meaning | Tag |
+| --- | --- | --- | --- | --- |
+| request | 32 | u32 | tap id | [mac] |
+
+- Status 1007 for a tap that does not exist. The tap may be another client's. [binary]
+
+Our server: answered. Removes only the tap itself: it does not know which taps have the same port.
+
+### EnableEventTap
+
+`29831` · session port · request 40 bytes · reply 36 bytes, status only · 12 samples
+
+Switches an event tap on or off. `CGEventTapEnable` sends it.
+
+| | Offset | Type | Meaning | Tag |
+| --- | --- | --- | --- | --- |
+| request | 32 | u32 | tap id; 0 for every tap in every chain | [binary] |
+| request | 36 | u32 | not 0 to switch it on; 1 or 0 in the samples. All 32 bits are read | [binary] |
+
+- Status 1007 for a tap that does not exist. The tap may be another client's. [binary]
+
+Our server: stored. No effect while taps get no events.
+
+### EventTapIsEnabled
+
+`29832` · session port · request 36 bytes · reply 40 bytes · no samples
+
+Asks whether an event tap is on.
+
+| | Offset | Type | Meaning | Tag |
+| --- | --- | --- | --- | --- |
+| request | 32 | u32 | tap id | [binary] |
+| reply | 36 | u32 | 1 if it is on, else 0 | [binary] |
+
+- Status 1007 for a tap that does not exist. [binary]
+
+Our server: answered.
+
 ## Finding the window at a point
 
 [How the server searches](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#which-window-is-at-a-point).

@@ -83,7 +83,7 @@ An inline string is an offset word, a length that counts the NUL, and the bytes 
 
 Port dispositions are 17 `MOVE_SEND`, 19 `COPY_SEND` and 20 `MAKE_SEND`. Out-of-line memory is sent with copy option 1 (virtual copy). An empty region has address 0 and size 0. [mac]
 
-A request with descriptors is refused by these rules, in this order. All 28 typed routines that take descriptors follow them. [binary]
+A request with descriptors is refused by these rules, in this order. All 29 typed routines that take descriptors follow them. [binary]
 
 1. -304 if the message is not complex, has another number of descriptors than the routine takes, or has the wrong size.
 2. -300 if a descriptor is of another kind: not `ool`, or not a port sent with `MOVE_SEND`.
@@ -126,7 +126,7 @@ What the region holds is checked after that, and the error for it varies.
 
 ## Routines by id
 
-The 185 routines that are typed. All but nine of them are in the recordings, eight only in `goal27-mig-menu3`, 19 only in `goal27-mig-dock` and nine only in `goal27-mig-status-items`. RemoveSurface, RemoveAllSurfaces and ClearWindowMovementGroup are known from the binary, and the other six from the binary and from our runs: GetNextToFrontProcess with Dock and other apps, SetWindowListAlpha and ConnectionSetSpinning with TextEdit, ManagedDisplaySetRoleWindow and TrackingRegionSetForceConfig with Finder, SetSurfaceResolution with Dock.
+The 190 routines that are typed. All but ten of them are in the recordings, eight only in `goal27-mig-menu3`, 19 only in `goal27-mig-dock` and nine only in `goal27-mig-status-items`. RemoveSurface, RemoveAllSurfaces, ClearWindowMovementGroup and EventTapIsEnabled are known from the binary, and the other six from the binary and from our runs: GetNextToFrontProcess with Dock and other apps, SetWindowListAlpha and ConnectionSetSpinning with TextEdit, ManagedDisplaySetRoleWindow and TrackingRegionSetForceConfig with Finder, SetSurfaceResolution with Dock.
 
 | Id | Routine |
 | --- | --- |
@@ -208,6 +208,7 @@ The 185 routines that are typed. All but nine of them are in the recordings, eig
 | 29380 | [ReorderWindows](windowserver-mig/windows.md#reorderwindows) |
 | 29381 | [SetConnectionProperty](windowserver-mig/connections.md#setconnectionproperty) |
 | 29382 | [GetConnectionProperty](windowserver-mig/connections.md#getconnectionproperty) |
+| 29386 | [SetWindowOriginRelativeToWindow](windowserver-mig/windows.md#setwindoworiginrelativetowindow) |
 | 29387 | [GetWindowMovementGroup](windowserver-mig/windows.md#getwindowmovementgroup) |
 | 29388 | [GetWindowOrderingGroup](windowserver-mig/windows.md#getwindoworderinggroup) |
 | 29389 | [ClearWindowMovementGroup](windowserver-mig/windows.md#clearwindowmovementgroup) |
@@ -306,6 +307,10 @@ The 185 routines that are typed. All but nine of them are in the recordings, eig
 | 29817 | [ShowCursor](windowserver-mig/events.md#showcursor) |
 | 29818 | [ObscureCursor](windowserver-mig/events.md#obscurecursor) |
 | 29822 | [GetSymbolicHotKeyRepresentation](windowserver-mig/events.md#getsymbolichotkeyrepresentation) |
+| 29828 | [PlaceTap](windowserver-mig/events.md#placetap) |
+| 29830 | [ReleaseEventTap](windowserver-mig/events.md#releaseeventtap) |
+| 29831 | [EnableEventTap](windowserver-mig/events.md#enableeventtap) |
+| 29832 | [EventTapIsEnabled](windowserver-mig/events.md#eventtapisenabled) |
 | 29853 | [RegisterColorSpace](windowserver-mig/displays-and-spaces.md#registercolorspace) |
 | 29854 | [CopyColorSpace](windowserver-mig/displays-and-spaces.md#copycolorspace) |
 | 29863 | [GetWindowServerTimebase](windowserver-mig/connections.md#getwindowservertimebase) |
@@ -318,23 +323,19 @@ The 185 routines that are typed. All but nine of them are in the recordings, eig
 
 ## Recorded but not typed
 
-15 routines are in the four recordings of `paired`, but our server does not handle them (`unhandled`). `@` marks an offset. Everything here is [mac] unless a cell says otherwise.
+11 routines are in the four recordings of `paired`, but our server does not handle them (`unhandled`). `@` marks an offset. Everything here is [mac] unless a cell says otherwise.
 
 | Id | Routine | Port | Samples | Request, reply (bytes) | What is known |
 | --- | --- | --- | --- | --- | --- |
 | 29003 | CopySessionList | service | 8 | 24, 56 | Binary plist: a list of session dictionaries, each like CopySessionClientDictionary's |
 | 29320 | PostEventRecordTo | connection | 8 | 404, 36 | psn @32, byte count 360 @40, then an event in the [event stream](windowserver-mig/formats.md#event-stream) format @44 |
 | 29340 | GetTypingFocusProcess | connection | 34 | 24, 40 | Reply: a pid @36 |
-| 29386 | SetWindowOriginRelativeToWindow | connection | 24 | 52, one-way | Window id @32, another window id @36, `f32` x and y @40, 0 @48 |
 | 29459 | HWCaptureWindowListToIOSurface | connection | 44 | 80, 52 | Request: a count of 1 @64, window id @68, options 0xa00 or 0x30900 @72. Reply: one port (`MOVE_SEND`), a byte 0 @48 |
 | 29464 | SetWindowLayerContext | connection | 36 | 40, one-way | Window id @32, layer context id @36. Under Darling the readback library takes this call over in the client ([why](notes.md#layer-contexts-without-a-render-server)) |
 | 29563 | CopyPackagesPersistenceDictionary | connection | 8 | 24, 56 | Reply: binary plist (`Management Data`, `Space Properties`), byte count @52 |
 | 29633 | WindowSetResizeRegionShape | connection | 4 | 60, one-way | Out-of-line [region](windowserver-mig/formats.md#regions), empty in every sample; window id @52, byte count @56 |
 | 29673 | WindowQuery | connection | 16 | 48, 156 to 176 | 2 @32, 0 @36, byte count 4 @40, a packed query @44. Reply: a packed answer; neither is decoded |
 | 29825 | PostFilteredEventTapData | session | 514 | 52 to 432, one-way | Sent by the recording probe's event tap. Carries an event in the [event stream](windowserver-mig/formats.md#event-stream) format |
-| 29828 | PlaceTap | session | 12 | 68, 44 | One port (`MOVE_SEND`); 1, 0, 0, 1 from 48; the low word of an event mask @64 [inferred]. Reply: tap id @36 |
-| 29830 | ReleaseEventTap | session | 8 | 36, 36 | Tap id @32 |
-| 29831 | EnableEventTap | session | 12 | 40, 36 | Tap id @32, 1 on or 0 off @36 |
 | 29833 | EventTapSendDataProcessedAck | session | 1116 | 44, one-way | Tap id @40 |
 | 29841 | CopyWindowDescriptionList | session | 103 | 40, 56 | 1 or 0 @32, 0 @36. Reply: binary plist, a list of dictionaries with the `kCGWindow…` keys; byte count @52 |
 
@@ -365,7 +366,7 @@ GetPortStreamOutofline is a sub-issue too ([#120](https://github.com/SugarplumPr
 
 **Other stand-ins**, in [#108](https://github.com/SugarplumProject/sugarplum/issues/108): [SessionDeathWatchPort](windowserver-mig/connections.md#sessiondeathwatchport), [ReorderWindows](windowserver-mig/windows.md#reorderwindows), [EnsureSpaceSwitchToActiveProcess](windowserver-mig/displays-and-spaces.md#ensurespaceswitchtoactiveprocess), [GetRealtimeDisplayDataShmemPort](windowserver-mig/displays-and-spaces.md#getrealtimedisplaydatashmemport), [GetEventShmem](windowserver-mig/events.md#geteventshmem), [GetRealtimeDisplayInfoShmem](windowserver-mig/displays-and-spaces.md#getrealtimedisplayinfoshmem), [GetDisplayShmem](windowserver-mig/displays-and-spaces.md#getdisplayshmem).
 
-**Accepted and not acted on:** [SetMouseFocusWindow](windowserver-mig/events.md#setmousefocuswindow), [ForceWaitCursorActive](windowserver-mig/events.md#forcewaitcursoractive), [ShowCursor](windowserver-mig/events.md#showcursor), [BlockWindowOrdering](windowserver-mig/windows.md#blockwindowordering), [SetActiveMenuBarDisplayIdentifier](windowserver-mig/displays-and-spaces.md#setactivemenubardisplayidentifier), [SetPressureConfigurationOverride](windowserver-mig/events.md#setpressureconfigurationoverride), [TrackingRegionSetForceConfig](windowserver-mig/events.md#trackingregionsetforceconfig), [InterruptMenuBarReveal](windowserver-mig/displays-and-spaces.md#interruptmenubarreveal), [ReassociateWindowsSpacesByGeometry](windowserver-mig/displays-and-spaces.md#reassociatewindowsspacesbygeometry). [ManagedDisplayCurrentSpaceAllowsWindow](windowserver-mig/displays-and-spaces.md#manageddisplaycurrentspaceallowswindow) always allows.
+**Accepted and not acted on:** [SetMouseFocusWindow](windowserver-mig/events.md#setmousefocuswindow), [ForceWaitCursorActive](windowserver-mig/events.md#forcewaitcursoractive), [ShowCursor](windowserver-mig/events.md#showcursor), [BlockWindowOrdering](windowserver-mig/windows.md#blockwindowordering), [SetActiveMenuBarDisplayIdentifier](windowserver-mig/displays-and-spaces.md#setactivemenubardisplayidentifier), [SetPressureConfigurationOverride](windowserver-mig/events.md#setpressureconfigurationoverride), [TrackingRegionSetForceConfig](windowserver-mig/events.md#trackingregionsetforceconfig), [InterruptMenuBarReveal](windowserver-mig/displays-and-spaces.md#interruptmenubarreveal), [ReassociateWindowsSpacesByGeometry](windowserver-mig/displays-and-spaces.md#reassociatewindowsspacesbygeometry). Event taps are kept and get no events ([PlaceTap](windowserver-mig/events.md#placetap), [#159](https://github.com/SugarplumProject/sugarplum/issues/159)). [ManagedDisplayCurrentSpaceAllowsWindow](windowserver-mig/displays-and-spaces.md#manageddisplaycurrentspaceallowswindow) always allows.
 
 **Where our server differs from Big Sur** in what it answers:
 
@@ -374,6 +375,9 @@ GetPortStreamOutofline is a sub-issue too ([#120](https://github.com/SugarplumPr
 - [GetNextToFrontProcess](windowserver-mig/connections.md#getnexttofrontprocess) knows neither which apps are hidden nor which are UI elements, and leaves out an app that was never in front.
 - [ReleaseKeyFocusWithID](windowserver-mig/connections.md#releasekeyfocuswithid) refuses the id of another connection, which Big Sur releases.
 - [SetWindowTransform](windowserver-mig/windows.md#setwindowtransform) keeps a transform that turns, shears or mirrors a window, but the window is then drawn as if it had none.
+- [PlaceTap](windowserver-mig/events.md#placetap) takes every client for one without the rights that some have on Big Sur, and a tap whose port is gone stays until its process leaves.
+- [ReleaseEventTap](windowserver-mig/events.md#releaseeventtap) removes one tap, where Big Sur also removes the others with the same port.
+- [SetWindowOriginRelativeToWindow](windowserver-mig/windows.md#setwindoworiginrelativetowindow) attaches a window only if the sender may change both, and never detaches one.
 
 **Not decoded:**
 

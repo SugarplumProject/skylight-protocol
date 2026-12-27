@@ -181,10 +181,10 @@ Turns on notifications about changes to the connection's windows. [inferred]
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
-| request | 32 | u32 | 1 to turn on (every sample) | [mac] |
+| request | 32 | u8 | 1 to turn on (every sample), 0 to turn off. The server clears bit 1 of the connection's flag byte and ORs twice the byte into it, so another value would set other bits. The other 3 bytes of the word are not read | [binary] |
 | reply | 36 | u8 | 1 in every sample | [mac] |
 
-Our server: stored. Replies 1; no notification is sent yet.
+Our server: stored. Any byte but 0 turns them on. Replies 1; no notification is sent yet.
 
 ### PackagesEnableConnectionOcclusionNotifications
 
@@ -194,10 +194,10 @@ Turns on notifications about windows being covered. [inferred]
 
 | | Offset | Type | Meaning | Tag |
 | --- | --- | --- | --- | --- |
-| request | 32 | u32 | 1 to turn on (every sample) | [mac] |
+| request | 32 | u8 | 1 to turn on (every sample), 0 to turn off. The server clears bit 0 of the connection's flag byte and ORs the byte into it, so another value would set other bits. The other 3 bytes of the word are not read | [binary] |
 | reply | 36 | u8 | 0 in every sample | [mac] |
 
-Our server: stored. Replies 0; no notification is sent yet.
+Our server: stored. Any byte but 0 turns them on. Replies 0; no notification is sent yet.
 
 ### SetUniversalOwner
 
