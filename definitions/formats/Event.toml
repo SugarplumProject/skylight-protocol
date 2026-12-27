@@ -2,7 +2,7 @@ kind = "record"
 sent_by = "server"
 summary = "A record of the [event stream](format:event-stream): a format word, then fields until the end of the record. Each field is a `u32` key and its values."
 summary_evidence = "mac"
-examples = ["GetPortStreamOutofline.entered"]
+examples = ["GetPortStreamOutofline.entered", "GetPortStreamOutofline.scroll"]
 
 [[panel]]
 title = "An event"
@@ -41,13 +41,13 @@ title = "The bits of a key"
 
 [[panel.field]]
 name = "field_id"
-bits = [0, 13]
+bits = [0, 11]
 meaning = "The id of the field."
 evidence = "mac"
 
 [[panel.field]]
 name = "value_type"
-bits = [14, 15]
+bits = [12, 15]
 evidence = "mac"
 
 [[panel.field.value]]
@@ -57,16 +57,16 @@ evidence = "mac"
 
 [[panel.field.value]]
 value = 1
+meaning = "A byte. No padding follows the last one."
+evidence = "mac"
+
+[[panel.field.value]]
+value = 4
 meaning = "A 4-byte integer."
 evidence = "mac"
 
 [[panel.field.value]]
-value = 2
-meaning = "Never occurs."
-evidence = "mac"
-
-[[panel.field.value]]
-value = 3
+value = 12
 meaning = "A 4-byte big-endian float."
 evidence = "mac"
 
@@ -148,6 +148,11 @@ evidence = "mac"
 [[panel.field.value]]
 value = 21
 meaning = "About another process, or the [key focus](format:key-focus-events)."
+evidence = "mac"
+
+[[panel.field.value]]
+value = 22
+meaning = "Scrolling."
 evidence = "mac"
 
 [[panel.field]]
@@ -292,6 +297,145 @@ key = 92
 type = "WindowId"
 meaning = "A window id, usually the same as field 51. In moves and drags (types 5 and 6) it can be another one."
 evidence = "mac"
+
+[[panel]]
+title = "Scrolling"
+summary = "An event of type 22. An amount is positive towards the top or the left of the document, after any inversion. The recorded ones are all of a mouse wheel."
+closed = true
+
+[[panel.field]]
+name = "device_event"
+key = 109
+type = "bytes"
+meaning = "The event of the device as IOKit serializes it, an `IOHIDEvent`."
+seen = "236 bytes in every sample"
+evidence = "inferred"
+
+[[panel.field]]
+name = "lines"
+key = 11
+type = "i32"
+meaning = "Whole lines, vertically. A smaller scroll of the wheel is still 1 or -1."
+evidence = "mac"
+
+[[panel.field]]
+name = "lines_horizontal"
+key = 12
+type = "i32"
+meaning = "Whole lines, horizontally."
+evidence = "mac"
+
+[[panel.field]]
+name = "lines_third"
+key = 13
+type = "i32"
+meaning = "Whole lines on a third axis."
+seen = "0 in every sample"
+evidence = "public"
+
+[[panel.field]]
+name = "is_continuous"
+key = 88
+type = "u32"
+meaning = "1 if the device measures in points, as a trackpad does, and 0 if in lines, as a wheel does."
+seen = "0 in every sample"
+evidence = "public"
+
+[[panel.field]]
+name = "is_inverted"
+key = 137
+type = "u32"
+meaning = "1 if the amounts are the opposite of the device's direction, as with natural scrolling."
+seen = "1 in every sample, and natural scrolling was on"
+evidence = "inferred"
+
+[[panel.field]]
+name = "fixed_lines"
+key = 93
+type = "i32"
+meaning = "The lines, vertically, as 16.16 fixed point."
+seen = "6554, a tenth of a line, for a slow notch, and up to 586832"
+evidence = "mac"
+
+[[panel.field]]
+name = "fixed_lines_horizontal"
+key = 94
+type = "i32"
+meaning = "The lines, horizontally, as 16.16 fixed point."
+evidence = "mac"
+
+[[panel.field]]
+name = "fixed_lines_third"
+key = 95
+type = "i32"
+meaning = "The lines on the third axis, as 16.16 fixed point."
+seen = "0 in every sample"
+evidence = "public"
+
+[[panel.field]]
+name = "points"
+key = 96
+type = "i32"
+meaning = "Points, vertically: ten times the lines of 93, rounded away from 0."
+evidence = "mac"
+
+[[panel.field]]
+name = "points_horizontal"
+key = 97
+type = "i32"
+meaning = "Points, horizontally."
+evidence = "mac"
+
+[[panel.field]]
+name = "points_third"
+key = 98
+type = "i32"
+meaning = "Points on the third axis."
+seen = "0 in every sample"
+evidence = "public"
+
+[[panel.field]]
+name = "momentum_phase"
+key = 123
+type = "u32"
+meaning = "Where the event is in the scrolling that goes on after a gesture."
+seen = "0 in every sample"
+evidence = "public"
+
+[[panel.field]]
+name = "phase"
+key = 99
+type = "u32"
+seen = "0 in every sample"
+evidence = "public"
+
+[[panel.field.value]]
+value = 0
+meaning = "No gesture, as with a wheel."
+evidence = "mac"
+
+[[panel.field.value]]
+value = 1
+meaning = "A gesture began."
+evidence = "public"
+
+[[panel.field.value]]
+value = 2
+meaning = "The fingers moved on."
+evidence = "public"
+
+[[panel.field.value]]
+value = 4
+meaning = "The gesture ended."
+evidence = "public"
+
+[[panel.field]]
+name = "count"
+key = 100
+type = "u32"
+meaning = "The scroll count (`kCGScrollWheelEventScrollCount`)."
+seen = "0 in every sample"
+evidence = "public"
 
 [[panel]]
 title = "Keys"
@@ -502,10 +646,18 @@ meaning = "The audit token of the process that posted the event."
 evidence = "mac"
 
 [[panel.field]]
+name = "device"
+key = 87
+type = "u64"
+events = "all"
+meaning = "The id of the device that made the event, or 0. The same number is in field 109."
+evidence = "inferred"
+
+[[panel.field]]
 name = "timestamp_again"
 key = 169
 type = "HostTime"
-events = "events the server made"
+events = "events the server or a device made"
 meaning = "The timestamp again."
 evidence = "mac"
 
@@ -522,15 +674,25 @@ text = "Key and flags-changed events have (0, 0) in field 57."
 evidence = "mac"
 
 [[fact]]
-text = "The fields of a type always come in the same order. Every event begins with 53 to 59, 51, 52, then 169 if the server made it, 41, 43, 44, 101, 42, 45, 102 to 104, 87, then 172 if a program posted it, 40, 39, 85 and 105 to 107."
+text = "The fields of a type always come in the same order. Every event begins with 53 to 59, 51, 52, then 169 if no program posted it, 41, 43, 44, 101, 42, 45, 102 to 104, 87, then 172 if a program posted it, 40, 39, 85 and 105 to 107."
 evidence = "mac"
 
 [[fact]]
-text = "After those, a mouse event has 7, 0 to 6, 89 to 92, 108 and 60 to 63. Entered and exited events have 60 to 63, key and flags-changed events 9, 8, 10, 76 to 81, 127, 128 and 82, type 13 has 83 and 84, and types 19 to 21 have 64 to 75."
+text = "After those, a mouse event has 7, 0 to 6, 89 to 92, 108 and 60 to 63, and a scroll event 109, 11 to 13, 88, 137, 93 to 98, 123, 99 and 100. Entered and exited events have 60 to 63, key and flags-changed events 9, 8, 10, 76 to 81, 127, 128 and 82, type 13 has 83 and 84, and types 19 to 21 have 64 to 75."
+evidence = "mac"
+
+[[fact]]
+text = "The scroll events of a device have 0 in the fields of the poster."
 evidence = "mac"
 
 [[unknown]]
-text = "Fields 101 to 104, and what hardware events have in the fields of the poster. The recorded mouse and key events were posted by a program."
+text = "Types of values other than these four. They never occur."
+
+[[unknown]]
+text = "Fields 45 and 101 to 104. In the scroll events of a device 45 is 1 and 101 is 60, which is also what 101 has if a program posted the event."
+
+[[unknown]]
+text = "What the mouse and key events of a device have. The recorded ones were posted by a program."
 
 [[unknown]]
 text = "What most events of type 21 report. Their field 64 is 0x2 or 0x10, and they probably say that a process was launched, quit or came to the front."
