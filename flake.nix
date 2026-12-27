@@ -1,4 +1,4 @@
-# Development shell with the link checker.
+# Development shell with the link checker and Python for the definitions.
 {
   description = "The Mach protocol between Big Sur's SkyLight and WindowServer";
 
@@ -21,6 +21,7 @@
             git
             just
             lychee
+            python3
           ];
         };
       });
