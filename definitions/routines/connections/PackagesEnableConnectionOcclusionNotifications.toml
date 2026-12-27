@@ -10,10 +10,15 @@ meaning = "1 to turn them on, 0 to turn them off."
 evidence = "binary"
 
 [[reply]]
+name = "covered"
 type = "u8"
-unknown = ""
-evidence = "mac"
+meaning = "Probably whether a window of the connection is covered."
+evidence = "inferred"
 
 [[fact]]
 text = "The server clears bit 0 of the connection's flag byte and ORs the byte into it, so another value than 0 or 1 would set other bits."
+evidence = "binary"
+
+[[fact]]
+text = "The reply is 1 if a word that the server keeps for the connection is not 0."
 evidence = "binary"

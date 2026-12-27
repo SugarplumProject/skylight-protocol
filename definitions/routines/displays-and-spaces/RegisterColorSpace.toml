@@ -19,7 +19,7 @@ evidence = "mac"
 [[reply]]
 name = "color_space"
 type = "ColorSpaceId"
-meaning = "Never 0."
+meaning = "The id that the color space has now, never 0."
 evidence = "binary"
 
 [[fact]]

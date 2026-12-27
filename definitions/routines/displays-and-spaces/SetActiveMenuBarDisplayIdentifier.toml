@@ -14,9 +14,13 @@ evidence = "mac"
 [[request]]
 name = "time"
 type = "HostTime"
-meaning = "When."
-evidence = "inferred"
+meaning = "When. The server ignores a request that is older than the last one it took."
+evidence = "binary"
 
 [[fact]]
 text = "Calculator sends it when it opens a menu."
 evidence = "mac"
+
+[[fact]]
+text = "A `time` in the future counts as now. The status of a request that is ignored is 0."
+evidence = "binary"

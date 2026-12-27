@@ -16,7 +16,7 @@ evidence = "mac"
 
 [[error]]
 code = -600
-when = "For `HIDE` and both kinds of `SHOW`: the process is not the type of app that can be hidden, or telling it failed. For `HIDE` also when no other such app is visible."
+when = "For `HIDE`, `SHOW` and 7, which shows too: the process is not the type of app that can be hidden, or telling it failed. For `HIDE` also when no other such app is visible."
 evidence = "binary"
 
 [[error]]

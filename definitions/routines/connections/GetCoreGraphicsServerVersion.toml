@@ -18,8 +18,8 @@ evidence = "inferred"
 
 [[reply]]
 type = "u32"
-unknown = ""
-evidence = "mac"
+unknown = "The server writes it together with `version`, as one 64-bit number."
+evidence = "binary"
 
 [[reply]]
 type = "u8"
@@ -29,3 +29,7 @@ evidence = "mac"
 [[fact]]
 text = "Clients call it on both ports: 24 times on the service port and 72 times on the session port in the seven recordings."
 evidence = "mac"
+
+[[fact]]
+text = "The version is always 600."
+evidence = "binary"
