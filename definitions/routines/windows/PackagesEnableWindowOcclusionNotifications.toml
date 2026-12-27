@@ -10,7 +10,7 @@ evidence = "mac"
 
 [[request]]
 name = "enable"
-type = "u32"
+type = "u8"
 meaning = "1 to turn them on."
 evidence = "mac"
 
@@ -19,3 +19,7 @@ name = "covered"
 type = "u8"
 meaning = "Probably whether the window is covered now."
 evidence = "inferred"
+
+[[fact]]
+text = "The server reads only the first byte of `enable`."
+evidence = "binary"

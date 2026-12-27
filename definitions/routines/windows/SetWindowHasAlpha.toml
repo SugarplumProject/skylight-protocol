@@ -10,12 +10,16 @@ evidence = "mac"
 
 [[request]]
 name = "has_alpha"
-type = "u32"
+type = "u8"
 meaning = "1 for an alpha channel."
 evidence = "mac"
 
 [[fact]]
 text = "SkyLight's `SLSSetWindowOpacity` sends it. That takes the opposite, whether the window is opaque."
+evidence = "binary"
+
+[[fact]]
+text = "The server reads only the first byte of `has_alpha`."
 evidence = "binary"
 
 [[unknown]]

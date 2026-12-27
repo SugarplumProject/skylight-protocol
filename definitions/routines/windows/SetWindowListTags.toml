@@ -24,10 +24,14 @@ evidence = "mac"
 
 [[request]]
 name = "clear"
-type = "u32"
+type = "u8"
 meaning = "0 to set the bits, 1 to clear them."
 evidence = "mac"
 
 [[fact]]
 text = "With no windows the server answers 0 and changes nothing."
+evidence = "binary"
+
+[[fact]]
+text = "The server reads only the first byte of `clear`."
 evidence = "binary"
