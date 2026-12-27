@@ -32,8 +32,9 @@ SERVED_ON = {"service", "session", "connection"}
 KINDS = {"id", "enum", "flags", "number", "struct", "bytes"}
 FORMAT_KINDS = {"message", "record", "data", "memory", "sequence"}
 SENDERS = {"server", "client", "both"}
-# The types of the values in an event's field, by the number in its key: the type's name, and whether it is big-endian.
-EVENT_VALUES = {0: ("u64", False), 1: ("u32", False), 3: ("f32", True)}
+# The types of the values in an event's field, by the number in its key: the type's name, and whether it is big-endian. A key
+# does not say whether an integer has a sign, so a definition can have `i32` for `u32`. The bytes (`u8`) have no padding.
+EVENT_VALUES = {0: ("u64", False), 1: ("u8", False), 4: ("u32", False), 12: ("f32", True)}
 # The letters for lengths that vary, in the order in which a message has them.
 LETTERS = "nmkj"
 
@@ -547,22 +548,28 @@ def read_event(definitions, name, data):
     pieces, at, known = [Piece(first, data[:4], struct.unpack(">I", data[:4])[0])], 4, event_fields(definitions)
     while at < len(data):
         key = word(data, at)
-        number, kind, count = key & 0x3FFF, key >> 14 & 3, key >> 16
+        number, kind, count = key & 0xFFF, key >> 12 & 15, key >> 16
         if kind not in EVENT_VALUES:
             raise DefinitionError(f"field {number} has values of type {kind}")
         wire, is_big = EVENT_VALUES[kind]
         end = at + 4 + struct.calcsize(NUMBERS[wire]) * count
         if end > len(data):
             raise DefinitionError(f"the event ends before its field {number} does")
-        values = [short(wire, value) for value in struct.unpack(f"{'>' if is_big else '<'}{count}{NUMBERS[wire]}", data[at + 4 : end])]
         field = known.get(number)
         if field:
-            declared, times = members(field["type"], definitions.types)
+            declared, times = ("u8", count) if is_bytes(field, definitions.types) else members(field["type"], definitions.types)
             times = count if field.get("list") else times * field.get("times", 1)
+            if (declared, wire) == ("i32", "u32"):
+                wire = declared
             if (declared, times, field.get("big_endian", False)) != (wire, count, is_big):
                 raise DefinitionError(f"field {number} has {count} {wire}, and its definition says {times} {declared}")
         part = Part(field["name"] if field else f"field_{number}", "key", number, size=end - at, field=field)
-        pieces.append(Piece(part, data[at:end], values[0] if count == 1 else values))
+        if wire == "u8":
+            value = data[at + 4 : end].hex()
+        else:
+            values = [short(wire, value) for value in struct.unpack(f"{'>' if is_big else '<'}{count}{NUMBERS[wire]}", data[at + 4 : end])]
+            value = values[0] if count == 1 else values
+        pieces.append(Piece(part, data[at:end], value))
         at = end
     return pieces
 

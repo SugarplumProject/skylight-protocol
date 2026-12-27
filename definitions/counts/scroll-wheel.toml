@@ -1,0 +1,1082 @@
+# What was seen in the recording `scroll-wheel`. Written by `protospec.py verify --write`: do not edit.
+# `values` has each value and the number of samples with it. A field with more than 8 has only their number, `distinct`.
+
+[AcceleratorForDisplayNumber]
+samples = 5
+
+[AcceleratorForDisplayNumber.request]
+display = { values = [[0x3f003d, 1], [0x3f003e, 1], [0x3f003f, 1], [0x3f0040, 1], [0x5b81c5c0, 1]] }
+unit = { values = [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1]] }
+
+[AcceleratorForDisplayNumber.reply]
+id = { values = [[0, 1], [1, 1], [2, 1], [3, 1], [4, 1]] }
+
+[AddStructuralRegionOfType]
+samples = 201
+
+[AddStructuralRegionOfType.request]
+shape = { distinct = 80 }
+type = { values = [[1, 201]] }
+parent = { values = [[0, 201]] }
+y_points_up = { values = [[0, 201]] }
+
+[AddSurface]
+samples = 0
+
+[AddWindowToWindowMovementGroup]
+samples = 0
+
+[AddWindowToWindowOrderingGroup]
+samples = 0
+
+[AddWindowsToSpaces]
+samples = 1
+
+[AddWindowsToSpaces.request]
+spaces = { values = [[[10], 1]] }
+window_count = { values = [[1, 1]] }
+space_count = { values = [[1, 1]] }
+
+[AppShowHideOp]
+samples = 2
+
+[AppShowHideOp.request]
+operation = { values = [[7, 2]] }
+
+[BindSurface]
+samples = 0
+
+[BlockWindowOrdering]
+samples = 0
+
+[ClearWindowMovementGroup]
+samples = 0
+
+[CoalesceEventsInMask]
+samples = 11
+
+[CoalesceEventsInMask.request]
+mask = { values = [[0x20000000, 11]] }
+
+[CompleteServiceReq]
+samples = 2
+
+[CompleteServiceReq.request]
+result = { values = [[0, 2]] }
+
+[ConnectionGetPIDAndVersion]
+samples = 0
+
+[ConnectionSetSpinning]
+samples = 0
+
+[CopyActiveMenuBarDisplayIdentifier]
+samples = 0
+
+[CopyColorSpace]
+samples = 14
+
+[CopyColorSpace.request]
+color_space = { values = [[0x7ba06ee3, 11], [0xdf7d28d9, 3]] }
+
+[CopyDisplayInfoDictionary]
+samples = 0
+
+[CopyManagedDisplayForWindow]
+samples = 2
+
+[CopyManagedDisplayForWindow.reply]
+display = { values = [["FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF", 2]] }
+
+[CopyManagedDisplaySpaces]
+samples = 0
+
+[CopySessionClientDictionary]
+samples = 4
+
+[CopySessionClientDictionary.request]
+session = { values = [[100006, 4]] }
+user = { values = [[501, 4]] }
+unknown_40 = { values = [[0, 4]] }
+
+[CopySpaces]
+samples = 10
+
+[CopySpaces.request]
+mask = { values = [[0x80007, 10]] }
+
+[CopySpaces.reply]
+spaces = { values = [[[1], 10]] }
+count = { values = [[1, 10]] }
+
+[CopySpacesForWindows]
+samples = 4
+
+[CopySpacesForWindows.request]
+mask = { values = [[0x10007, 4]] }
+count = { values = [[1, 4]] }
+
+[CopySpacesForWindows.reply]
+spaces = { values = [[[1], 4]] }
+space_count = { values = [[1, 4]] }
+
+[CopySystemStatusBarMetrics]
+samples = 0
+
+[CopyWindowsWithOptionsAndTags]
+samples = 10
+
+[CopyWindowsWithOptionsAndTags.request]
+spaces = { values = [[[1], 10]] }
+space_count = { values = [[1, 10]] }
+options = { values = [[0x2a2, 10]] }
+any_set = { values = [[0, 10]] }
+all_clear = { values = [[0, 10]] }
+
+[CopyWindowsWithOptionsAndTags.reply]
+count = { values = [[1, 4], [2, 4], [0, 2]] }
+
+[CreateApplication]
+samples = 11
+sizes = [84, 88, 96, 124]
+
+[CreateApplication.request]
+session = { values = [[100006, 11]] }
+unknown_44 = { values = [[8240, 11]] }
+unknown_48 = { values = [[3, 11]] }
+pid = { distinct = 11 }
+name_offset = { values = [[0, 11]] }
+unknown_64 = { values = [[0, 11]] }
+unknown_68 = { values = [[0, 11]] }
+unknown_72 = { values = [[16, 11]] }
+
+[CreateWindow]
+samples = 15
+
+[CreateWindow.request]
+shape = { values = [["1280×24 at (0, 0)", 10], ["empty", 3], ["1×1 at (0, 0)", 2]] }
+backing = { values = [[2, 12], [5, 3]] }
+flags = { values = [[0x94, 10], [0, 3], [0x20d, 2]] }
+tags = { values = [[0, 15]] }
+unknown_72 = { values = [[0, 15]] }
+
+[CreateWindow.reply]
+unknown_56 = { values = [[0x30007, 15]] }
+unknown_60 = { values = [[1, 15]] }
+color_space = { values = [[0xdf7d28d9, 15]] }
+
+[DeleteWindowProperty]
+samples = 4
+sizes = [68]
+
+[DeleteWindowProperty.request]
+key_offset = { values = [[0, 4]] }
+key = { values = [["kCGSActiveWindowLevel", 2], ["kCGSInactiveWindowLevel", 2]] }
+
+[DeleteWindowRegion]
+samples = 11
+sizes = [60, 64, 68, 72]
+
+[DeleteWindowRegion.request]
+name_offset = { values = [[0, 11]] }
+name = { values = [["kCGSSpecialCommandRegion", 6], ["kPkgDragRegion", 3], ["kPkgActivationRegion", 1], ["kPkgButtonRegion", 1]] }
+
+[DequeueHideOrShowServiceReq]
+samples = 2
+
+[DequeueHideOrShowServiceReq.reply]
+operation = { values = [[3, 2]] }
+
+[DisableUpdateForConnection]
+samples = 17
+
+[DisableUpdateForConnection.request]
+begin_transaction = { values = [[1, 17]] }
+
+[DisplayChangedSeedCheckValidity]
+samples = 7
+
+[DisplayChangedSeedCheckValidity.request]
+seed = { values = [[4, 7]] }
+
+[DisplayChangedSeedCheckValidity.reply]
+current = { values = [[1, 7]] }
+
+[DisplayGetPresetCount]
+samples = 0
+
+[DisplayGetRefreshTiming]
+samples = 636
+
+[DisplayGetRefreshTiming.request]
+display = { values = [[0x5b81c5c0, 636]] }
+
+[DisplayGetRefreshTiming.reply]
+unknown_36 = { values = [[0, 636]] }
+unknown_40 = { values = [[0, 636]] }
+interval = { values = [[33333333, 636]] }
+unknown_48 = { values = [[0, 636]] }
+
+[DisplayIsThermallyLimited]
+samples = 0
+
+[DoDeferredOrdering]
+samples = 2
+
+[DoDeferredOrdering.request]
+force = { values = [[0, 2]] }
+activate = { values = [[0, 2]] }
+event_number = { values = [[0, 2]] }
+
+[EnableEventTap]
+samples = 3
+
+[EnableEventTap.request]
+enable = { values = [[1, 2], [0, 1]] }
+
+[EnsureSpaceSwitchToActiveProcess]
+samples = 2
+
+[EventAppUnresponsiveStatus]
+samples = 11
+refused = { 1001 = 11 }
+
+[EventTapIsEnabled]
+samples = 0
+
+[ExitSpecialKeyMode]
+samples = 0
+
+[FindWindow]
+samples = 2
+
+[FindWindow.request]
+start = { values = [[0, 2]] }
+relation = { values = [[1, 2]] }
+x = { values = [[508, 1], [819, 1]] }
+y = { values = [[68, 1], [204, 1]] }
+unknown_48 = { values = [[0, 2]] }
+unknown_52 = { values = [[0, 2]] }
+
+[FindWindow.reply]
+x = { values = [[116, 1], [390, 1]] }
+y = { values = [[8, 1], [135, 1]] }
+
+[FlushRegion]
+samples = 12
+
+[FlushRegion.request]
+region = { values = [["1280×24 at (0, 0)", 12]] }
+
+[ForceWaitCursorActive]
+samples = 0
+
+[GetAppearanceTheme]
+samples = 22
+
+[GetAppearanceTheme.reply]
+theme = { values = [[0, 22]] }
+
+[GetConnectionProperty]
+samples = 1
+sizes = [68]
+
+[GetConnectionProperty.request]
+key_offset = { values = [[0, 1]] }
+key = { values = [["ConnectionDefaultSpace", 1]] }
+
+[GetCoreGraphicsServerVersion]
+samples = 13
+
+[GetCoreGraphicsServerVersion.reply]
+version = { values = [[600, 13]] }
+unknown_52 = { values = [[0, 13]] }
+unknown_56 = { values = [[1, 13]] }
+
+[GetCursorScale]
+samples = 0
+
+[GetDebugOptions]
+samples = 3
+
+[GetDebugOptions.reply]
+options = { values = [[0, 3]] }
+
+[GetDevices]
+samples = 12
+
+[GetDisplayShmem]
+samples = 12
+
+[GetDisplaySystemState]
+samples = 788
+
+[GetDisplaySystemState.request]
+seed = { values = [[8, 776], [0, 12]] }
+
+[GetDockRectWithReason]
+samples = 11
+
+[GetDockRectWithReason.reply]
+dock = { values = [[[43.0, 730.0, 1193.0, 70.0, 5, 2], 11]] }
+
+[GetEventShmem]
+samples = 12
+
+[GetKeyFocusProcess]
+samples = 8
+
+[GetKeyFocusProcess.reply]
+valid = { values = [[1, 8]] }
+
+[GetMenuBarAutohideEnabled]
+samples = 1
+
+[GetMenuBarAutohideEnabled.reply]
+hides = { values = [[0, 1]] }
+
+[GetMenuBarUsesRTLLayoutOnDisplayLegacy]
+samples = 0
+
+[GetNextToFrontProcess]
+samples = 0
+
+[GetOnScreenWindowCount]
+samples = 6
+
+[GetOnScreenWindowCount.reply]
+count = { values = [[0, 6]] }
+
+[GetPortStreamOutofline]
+samples = 1274
+
+[GetRealtimeDisplayDataShmemPort]
+samples = 636
+
+[GetRealtimeDisplayDataShmemPort.request]
+display = { values = [[0x5b81c5c0, 636]] }
+
+[GetRealtimeDisplayInfoShmem]
+samples = 11
+
+[GetRevealedMenuBarBounds]
+samples = 0
+
+[GetSessionPort]
+samples = 23
+
+[GetSpaceManagementMode]
+samples = 13
+
+[GetSpaceManagementMode.reply]
+mode = { values = [[1, 13]] }
+
+[GetSymbolicHotKeyRepresentation]
+samples = 3
+
+[GetSymbolicHotKeyRepresentation.request]
+hot_key = { values = [[0xa4, 3]] }
+
+[GetSymbolicHotKeyRepresentation.reply]
+hot_key = { values = [[0xa4, 3]] }
+words = { values = [[[0xfffbffff, 0x40000, 0], 3]] }
+zeros = { values = [[[0, 0, 0, 0, 0, 0], 3]] }
+unknown_76 = { values = [[8, 3]] }
+kind = { values = [[3, 3]] }
+is_mouse_button = { values = [[0, 3]] }
+
+[GetSymbolicHotKeyValue]
+samples = 9
+
+[GetSymbolicHotKeyValue.request]
+hot_key = { values = [[0x32, 9]] }
+
+[GetSymbolicHotKeyValue.reply]
+character = { values = [[0x20, 9]] }
+key = { values = [[0x31, 9]] }
+modifiers = { values = [[0x140000, 9]] }
+
+[GetSymbolicHotKeyValuesAndStates]
+samples = 1
+sizes = [96]
+reply_sizes = [292]
+
+[GetSymbolicHotKeyValuesAndStates.request]
+count = { values = [[15, 1]] }
+hot_keys = { values = [[[0x7, 0xd, 0x9, 0xb, 0xa, 0x1b, 0x33, 0x34, 0x61, 0x62, 0x3c, 0x3d, 0x5f, 0x60, 0xa4], 1]] }
+
+[GetSymbolicHotKeyValuesAndStates.reply]
+character_count = { values = [[15, 1]] }
+characters = { values = [[[0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0x60, 0x27, 0x64, 0xf746, 0x2f, 0x20, 0x20, 0xffff, 0xffff, 0xffff], 1]] }
+key_count = { values = [[15, 1]] }
+keys = { values = [[[0x78, 0x62, 0x76, 0x61, 0x60, 0x32, 0x32, 0x2, 0x72, 0x2c, 0x31, 0x31, 0x68, 0x66, 0], 1]] }
+modifier_count = { values = [[15, 1]] }
+modifiers = { values = [[[0x840000, 0x840000, 0x840000, 0x840000, 0x840000, 0x100000, 0x180000, 0x180000, 0x800000, 0x120000, 0x40000, 0xc0000, 0, 0, 0], 1]] }
+state_count = { values = [[15, 1]] }
+states = { values = [[[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 1]] }
+
+[GetSystemUIHasRTLDirection]
+samples = 4
+
+[GetSystemUIHasRTLDirection.reply]
+right_to_left = { values = [[0, 4]] }
+
+[GetWindowBackingInfo]
+samples = 12
+
+[GetWindowBackingPort]
+samples = 24
+
+[GetWindowBackingPort.reply]
+size = { values = [[122880, 24]] }
+row_bytes = { values = [[5120, 24]] }
+has_alpha = { values = [[1, 24]] }
+
+[GetWindowColorProfile]
+samples = 3
+
+[GetWindowColorProfile.reply]
+color_space = { values = [[0xdf7d28d9, 3]] }
+
+[GetWindowDepth]
+samples = 12
+
+[GetWindowDepth.reply]
+depth = { values = [[4, 12]] }
+
+[GetWindowHasAlpha]
+samples = 12
+
+[GetWindowHasAlpha.reply]
+has_alpha = { values = [[1, 10], [0, 2]] }
+
+[GetWindowLevel]
+samples = 75
+
+[GetWindowLevel.reply]
+level = { distinct = 10 }
+
+[GetWindowListWithTags]
+samples = 0
+
+[GetWindowMovementGroup]
+samples = 5
+
+[GetWindowOrderingGroup]
+samples = 0
+
+[GetWindowOwner]
+samples = 212
+refused = { 1000 = 2 }
+
+[GetWindowOwner.reply]
+access = { values = [[0x10000, 210]] }
+sharing = { values = [[1, 210]] }
+
+[GetWindowResolution]
+samples = 5
+
+[GetWindowResolution.reply]
+resolution = { values = [[1.0, 5]] }
+
+[GetWindowRightHolder]
+samples = 2
+
+[GetWindowRightHolder.request]
+right = { values = [[1, 2]] }
+
+[GetWindowServerTimebase]
+samples = 6
+
+[GetWindowServerTimebase.reply]
+numerator = { values = [[1, 6]] }
+denominator = { values = [[1, 6]] }
+
+[GetWindowShapeBounds]
+samples = 34
+
+[GetWindowShapeBounds.reply]
+x = { distinct = 14 }
+y = { values = [[0, 20], [60, 11], [69, 2], [157, 1]] }
+width = { values = [[1280, 12], [232, 11], [0, 6], [1, 2], [326, 1], [586, 1], [601, 1]] }
+height = { values = [[24, 12], [321, 11], [0, 6], [1, 2], [215, 1], [476, 1], [491, 1]] }
+
+[GetWindowSnappingRects2]
+samples = 0
+
+[GetWindowTags]
+samples = 35
+
+[GetWindowTags.reply]
+tags = { values = [[0, 10], [0x300000000480001, 9], [0x4001380400, 6], [0x480001, 5], [0x300000000080000, 2], [0x380c00, 1], [0x200000080000, 1], [0x300000000080001, 1]] }
+
+[GetWindowTransform]
+samples = 0
+
+[InitialEnableOfDisplayUpdates]
+samples = 0
+
+[InterruptMenuBarReveal]
+samples = 0
+
+[IsCursorRegistered]
+samples = 5
+sizes = [72]
+
+[IsCursorRegistered.request]
+name_offset = { values = [[0, 5]] }
+name = { values = [["com.apple.coregraphics.Arrow", 4], ["com.apple.coregraphics.IBeam", 1]] }
+
+[IsCursorRegistered.reply]
+known = { values = [[1, 5]] }
+
+[IsSymbolicHotKeyEnabled]
+samples = 6
+
+[IsSymbolicHotKeyEnabled.request]
+hot_key = { values = [[0x3c, 4], [0xa4, 2]] }
+
+[IsSymbolicHotKeyEnabled.reply]
+enabled = { values = [[1, 6]] }
+
+[ManagedDisplayCurrentSpaceAllowsWindow]
+samples = 0
+
+[ManagedDisplayGetCurrentSpace]
+samples = 3
+
+[ManagedDisplayGetCurrentSpace.request]
+display = { values = [["FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF", 3]] }
+
+[ManagedDisplayGetCurrentSpace.reply]
+space = { values = [[1, 3]] }
+
+[ManagedDisplaySetRoleWindow]
+samples = 0
+
+[MenuBarExists]
+samples = 0
+
+[MoveWindowOnMatchingDisplayChangedSeed]
+samples = 5
+
+[MoveWindowOnMatchingDisplayChangedSeed.request]
+x = { values = [[118, 2], [0, 1], [171, 1], [703, 1]] }
+y = { values = [[69, 2], [0, 1], [60, 1], [157, 1]] }
+seed = { values = [[4, 5]] }
+
+[NewConnectionPort]
+samples = 16
+sizes = [84, 88, 92, 96, 100, 108, 116]
+
+[NewConnectionPort.request]
+bundle_offset = { values = [[0, 16]] }
+unknown_56 = { values = [[0, 12], [1, 4]] }
+unknown_60 = { values = [[0, 15], [1, 1]] }
+unknown_64 = { values = [[1, 11], [0, 5]] }
+
+[ObscureCursor]
+samples = 200
+
+[OrderFrontConditionally]
+samples = 5
+
+[OrderSurface]
+samples = 0
+
+[OrderWindow]
+samples = 0
+
+[PackagesEnableConnectionOcclusionNotifications]
+samples = 22
+
+[PackagesEnableConnectionOcclusionNotifications.request]
+enable = { values = [[1, 22]] }
+
+[PackagesEnableConnectionOcclusionNotifications.reply]
+unknown_36 = { values = [[0, 22]] }
+
+[PackagesEnableConnectionWindowModificationNotifications]
+samples = 11
+
+[PackagesEnableConnectionWindowModificationNotifications.request]
+enable = { values = [[1, 11]] }
+
+[PackagesEnableConnectionWindowModificationNotifications.reply]
+unknown_36 = { values = [[1, 11]] }
+
+[PackagesEnableWindowOcclusionNotifications]
+samples = 3
+
+[PackagesEnableWindowOcclusionNotifications.request]
+enable = { values = [[1, 3]] }
+
+[PackagesEnableWindowOcclusionNotifications.reply]
+covered = { values = [[0, 3]] }
+
+[PackagesSetWindowConstraints]
+samples = 7
+
+[PackagesSetWindowConstraints.request]
+min_width = { values = [[220.0, 3], [141.0, 2], [1.0, 1], [155.0, 1]] }
+min_height = { values = [[170.0, 3], [70.0, 2], [1.0, 1], [24.0, 1]] }
+max_width = { values = [[100000.0, 6], [155.0, 1]] }
+max_height = { values = [[100000.0, 6], [24.0, 1]] }
+width = { values = [[232.0, 3], [601.0, 2], [155.0, 1], [1280.0, 1]] }
+height = { values = [[321.0, 3], [491.0, 2], [24.0, 1], [800.0, 1]] }
+
+[PlaceTap]
+samples = 2
+
+[PlaceTap.request]
+location = { values = [[1, 2]] }
+priority = { values = [[0, 2]] }
+placement = { values = [[0, 2]] }
+options = { values = [[0x1, 2]] }
+events = { values = [[0x80000000, 1], [0xffffffff, 1]] }
+
+[PlaceTap.reply]
+events = { values = [[0x80000000, 1], [0xffffffff, 1]] }
+
+[PostBroadcastNotification]
+samples = 0
+
+[ReassociateWindowsSpacesByGeometry]
+samples = 1
+
+[ReassociateWindowsSpacesByGeometry.request]
+count = { values = [[1, 1]] }
+
+[ReenableUpdateForConnectionSync]
+samples = 17
+
+[RegisterColorSpace]
+samples = 2
+
+[RegisterColorSpace.reply]
+color_space = { values = [[0x7ba06ee3, 2]] }
+
+[RegisterCursorImages]
+samples = 0
+
+[RegisterForKey]
+samples = 0
+
+[ReleaseEventTap]
+samples = 1
+
+[ReleaseKeyFocusWithID]
+samples = 0
+
+[RemoveAllSurfaces]
+samples = 0
+
+[RemoveHotKey]
+samples = 0
+
+[RemoveStructuralRegion]
+samples = 138
+
+[RemoveSurface]
+samples = 0
+
+[RemoveWindowFromWindowMovementGroup]
+samples = 0
+
+[RemoveWindowFromWindowOrderingGroup]
+samples = 0
+
+[ReorderWindows]
+samples = 2
+
+[ReserveStructuralRegionIDRange]
+samples = 2
+
+[ReserveStructuralRegionIDRange.request]
+count = { values = [[1000, 2]] }
+unknown_36 = { values = [[0, 2]] }
+
+[ServerMightHaveAcceleration]
+samples = 3
+
+[ServerMightHaveAcceleration.reply]
+accelerated = { values = [[0, 3]] }
+
+[ServiceForDisplayNumber]
+samples = 0
+
+[SessionDeathWatchPort]
+samples = 11
+
+[SetActiveMenuBarDisplayIdentifier]
+samples = 0
+
+[SetAuxConn]
+samples = 4
+
+[SetBackgroundEventMaskAndShape]
+samples = 5
+
+[SetBackgroundEventMaskAndShape.request]
+shape = { values = [["no bytes", 2], ["1240×1 at (20, 0)", 1], ["1280×800 at (0, 0)", 1], ["1×800 at (0, 0) and 1×800 at (1279, 0)", 1]] }
+mask = { values = [[0, 2], [0xa, 1], [0x300, 1], [0x340, 1]] }
+sets_shape = { values = [[1, 5]] }
+
+[SetConnectionNotifyInterests]
+samples = 193
+sizes = [40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132]
+
+[SetConnectionNotifyInterests.request]
+count = { distinct = 24 }
+kinds = { distinct = 55 }
+
+[SetConnectionProperty]
+samples = 11
+sizes = [84]
+
+[SetConnectionProperty.request]
+key_offset = { values = [[0, 11]] }
+key = { values = [["suspendResume", 11]] }
+
+[SetDockRectWithReason]
+samples = 0
+
+[SetEventCapture]
+samples = 0
+
+[SetFrontProcess]
+samples = 5
+
+[SetFrontProcess.request]
+unknown_40 = { values = [[0, 5]] }
+window = { values = [[0, 5]] }
+
+[SetGestureEventSubmask]
+samples = 171
+
+[SetGestureEventSubmask.request]
+mask = { distinct = 12 }
+
+[SetGlobalHotKeyOperatingMode]
+samples = 0
+
+[SetHotKey]
+samples = 0
+
+[SetKeyTranslationTable]
+samples = 4
+
+[SetMenuBars]
+samples = 6
+
+[SetMenuBars.request]
+count = { values = [[1, 6]] }
+full_screen_fill_window = { values = [[0, 6]] }
+full_screen_apple_window = { values = [[0, 6]] }
+filter = { values = [[0, 6]] }
+active_material = { values = [[-1, 6]] }
+inactive_material = { values = [[-1, 6]] }
+title_material = { values = [[-1, 6]] }
+title_tint = { values = [[[0.0, 0.4392157, 0.9607843, 1.0], 6]] }
+has_hidden_bar = { values = [[0, 6]] }
+right_to_left = { values = [[0, 6]] }
+increased_contrast = { values = [[0, 6]] }
+reduce_transparency = { values = [[1, 6]] }
+
+[SetMouseFocusWindow]
+samples = 2
+
+[SetNotificationConnectionForWorkspaces]
+samples = 0
+
+[SetNotifications]
+samples = 32
+
+[SetNotifications.request]
+set = { values = [[0xd000, 11], [0x20d000, 11], [0, 6], [0x2, 2], [0xc000, 2]] }
+clear = { values = [[0, 26], [0xd000, 6]] }
+
+[SetNotifications.reply]
+bits = { values = [[0xd010, 11], [0x20d010, 11], [0x200010, 6], [0xd012, 2], [0x20d012, 2]] }
+
+[SetPreferencesForWorkspaces]
+samples = 0
+
+[SetPressureConfigurationOverride]
+samples = 0
+
+[SetProcessNotifyInterests]
+samples = 77
+sizes = [112, 116, 120, 124, 128, 132, 136, 140, 144]
+
+[SetProcessNotifyInterests.request]
+unknown_32 = { values = [[2, 61], [0, 16]] }
+count = { distinct = 9 }
+kinds = { distinct = 17 }
+
+[SetRegisteredCursor]
+samples = 13
+sizes = [72]
+
+[SetRegisteredCursor.request]
+name_offset = { values = [[0, 13]] }
+name = { values = [["com.apple.coregraphics.Arrow", 8], ["com.apple.coregraphics.IBeam", 5]] }
+
+[SetSurfaceOpacity]
+samples = 0
+
+[SetSurfaceResolution]
+samples = 0
+
+[SetSymbolicHotKeyEnabled]
+samples = 2
+
+[SetSymbolicHotKeyEnabled.request]
+hot_key = { values = [[0x9c, 2]] }
+enabled = { values = [[0, 2]] }
+
+[SetSymbolicHotKeyWithOption]
+samples = 27
+
+[SetSymbolicHotKeyWithOption.request]
+hot_key = { values = [[0x46, 11], [0xb0, 11], [0xa4, 2], [0xa3, 1], [0xaf, 1], [0xbd, 1]] }
+option = { values = [[0, 24], [1, 3]] }
+
+[SetUniversalOwner]
+samples = 0
+
+[SetWindowColorProfile]
+samples = 2
+
+[SetWindowColorProfile.request]
+color_space = { values = [[0x7ba06ee3, 2]] }
+
+[SetWindowCornerMask]
+samples = 2
+
+[SetWindowCornerMask.request]
+width = { values = [[23, 2]] }
+height = { values = [[23, 2]] }
+corners = { values = [[15, 2]] }
+stretch = { values = [[[0.43478260869565216, 0.43478260869565216, 0.13043478260869565, 0.13043478260869565], 2]] }
+
+[SetWindowEventMask]
+samples = 17
+
+[SetWindowEventMask.request]
+mask = { values = [[0xee5cffde, 7], [0xee5effde, 4], [0xee5cfffe, 2], [0xee5efffe, 2], [0xffffffff, 2]] }
+
+[SetWindowEventShape]
+samples = 4
+
+[SetWindowEventShape.request]
+shape = { values = [["240×329 at (-4, -4)", 1], ["334×223 at (-4, -4)", 1], ["594×484 at (-4, -4)", 1], ["609×499 at (-4, -4)", 1]] }
+
+[SetWindowHasAlpha]
+samples = 2
+
+[SetWindowHasAlpha.request]
+has_alpha = { values = [[1, 2]] }
+
+[SetWindowHasKeyAppearance]
+samples = 7
+
+[SetWindowHasKeyAppearance.request]
+key = { values = [[1, 4], [0, 3]] }
+
+[SetWindowHasMainAppearance]
+samples = 8
+
+[SetWindowHasMainAppearance.request]
+main = { values = [[0, 4], [1, 4]] }
+
+[SetWindowIsOneShot]
+samples = 2
+
+[SetWindowIsOneShot.request]
+one_shot = { values = [[1, 2]] }
+
+[SetWindowLevel]
+samples = 2
+
+[SetWindowLevel.request]
+level = { values = [[24, 2]] }
+
+[SetWindowListAlpha]
+samples = 0
+
+[SetWindowListTags]
+samples = 40
+sizes = [52]
+
+[SetWindowListTags.request]
+window_count = { values = [[1, 40]] }
+tags = { distinct = 21 }
+clear = { values = [[0, 21], [1, 19]] }
+
+[SetWindowOpaqueShape]
+samples = 22
+
+[SetWindowOpaqueShape.request]
+shape = { values = [["empty", 20], ["566×10 at (10, 0) and 586×456 at (0, 10) and 566×10 at (10, 466)", 1], ["581×10 at (10, 0) and 601×471 at (0, 10) and 581×10 at (10, 481)", 1]] }
+
+[SetWindowOriginRelativeToWindow]
+samples = 0
+
+[SetWindowProperty]
+samples = 13
+sizes = [84, 92]
+
+[SetWindowProperty.request]
+key_offset = { values = [[0, 13]] }
+key = { values = [["kCGSWindowTitle", 6], ["SpacesUnmovable", 4], ["SetsCursorInBackground", 2], ["CaptureOnlyEventRegion", 1]] }
+
+[SetWindowRegionInline]
+samples = 17
+sizes = [100, 112, 164, 188, 220, 236, 268, 292]
+
+[SetWindowRegionInline.request]
+name_offset = { values = [[0, 17]] }
+name = { values = [["kPkgDragRegion", 7], ["kPkgActivationRegion", 5], ["kPkgButtonRegion", 5]] }
+region = { values = [["14×16 at (7, 6) and 14×16 at (27, 6)", 5], ["13 rectangles", 3], ["1280×24 at (0, 0)", 2], ["17 rectangles", 2], ["6 rectangles", 2], ["11 rectangles", 1], ["20 rectangles", 1], ["9 rectangles", 1]] }
+
+[SetWindowResolution]
+samples = 15
+
+[SetWindowResolution.request]
+resolution = { values = [[1.0, 15]] }
+
+[SetWindowShadowParametersWithStretch]
+samples = 2
+
+[SetWindowShadowParametersWithStretch.request]
+unknown_36 = { values = [[[0, 0, 0, 0, 0, 0], 2]] }
+unknown_60 = { values = [[4, 2]] }
+
+[SetWindowTransform]
+samples = 0
+
+[ShapeSurfaceInline]
+samples = 0
+
+[ShapeWindow]
+samples = 7
+
+[ShapeWindow.request]
+shape = { values = [["1280×24 at (0, 0)", 2], ["1280×800 at (0, 0)", 1], ["232×321 at (0, 0)", 1], ["326×215 at (0, 0)", 1], ["586×476 at (0, 0)", 1], ["601×491 at (0, 0)", 1]] }
+second_shape = { values = [["no bytes", 7]] }
+unknown_72 = { values = [[5, 5], [1, 2]] }
+unknown_76 = { values = [[1, 5], [0, 2]] }
+
+[ShowCursor]
+samples = 0
+
+[ShowSpaces]
+samples = 2
+
+[ShowSpaces.request]
+spaces = { values = [[[10], 2]] }
+count = { values = [[1, 2]] }
+
+[SpaceCopyManagedShape]
+samples = 0
+
+[SpaceCopyName]
+samples = 4
+reply_sizes = [48]
+
+[SpaceCopyName.request]
+space = { values = [[1, 4]] }
+
+[SpaceCopyName.reply]
+name_offset = { values = [[2863311530, 4]] }
+name = { values = [["", 4]] }
+
+[SpaceCreate]
+samples = 1
+
+[SpaceCreate.request]
+options = { values = [[0x1, 1]] }
+
+[SpaceCreate.reply]
+space = { values = [[10, 1]] }
+
+[SpaceDestroy]
+samples = 0
+
+[SpaceGetType]
+samples = 7
+
+[SpaceGetType.request]
+space = { values = [[1, 7]] }
+
+[SpaceGetType.reply]
+type = { values = [[0, 7]] }
+
+[StealKeyFocusReturningID]
+samples = 0
+
+[StructuralRegionSetClippedByWindow]
+samples = 37
+
+[StructuralRegionSetClippedByWindow.request]
+unknown_40 = { values = [[0, 37]] }
+
+[StructuralRegionSetEventMask]
+samples = 162
+
+[StructuralRegionSetEventMask.request]
+mask = { values = [[0x4400034, 162]] }
+
+[StructuralRegionSetShape]
+samples = 16
+
+[StructuralRegionSetShape.request]
+shape = { distinct = 16 }
+
+[SynchronizeWindowBackingStore]
+samples = 230
+
+[SystemStatusBarGetWindowPreferredPosition]
+samples = 0
+
+[TerminateWindow]
+samples = 0
+
+[TrackingRegionSetForceConfig]
+samples = 0
+
+[TrackingRegionSetIsEnabled]
+samples = 238
+
+[TrackingRegionSetIsEnabled.request]
+enabled = { values = [[1, 145], [0, 93]] }
+
+[TransactionCommitAsync]
+samples = 2
+sizes = [68]
+
+[WindowIsOrderedIn]
+samples = 84
+
+[WindowIsOrderedIn.reply]
+ordered_in = { values = [[0, 58], [1, 26]] }
+
+[WindowRoutingRecordsForScreenLocation]
+samples = 7
+
+[WindowRoutingRecordsForScreenLocation.request]
+x = { values = [[508, 4], [956, 2], [640, 1]] }
+y = { values = [[204, 4], [68, 2], [400, 1]] }
+
+[WindowSetActiveShadowLegacy]
+samples = 8
+
+[WindowSetActiveShadowLegacy.request]
+active = { values = [[0, 4], [1, 4]] }
+
+[WindowSetShadowProperties]
+samples = 3
+
+[WindowSetTrustedForObscuring]
+samples = 0

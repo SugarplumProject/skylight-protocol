@@ -131,7 +131,7 @@ meaning = "A gesture."
 evidence = "public"
 
 [[fact]]
-text = "The bits are those of AppKit's public event types (`NSEvent.h`), which has a few more. The types in the [event stream](format:event-stream) agree with it for 1 to 13."
+text = "The bits are those of AppKit's public event types (`NSEvent.h`), which has a few more. The types in the [event stream](format:event-stream) agree with it for 1 to 13 and 22."
 evidence = "inferred"
 
 [[fact]]

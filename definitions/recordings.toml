@@ -20,3 +20,8 @@ about = "Dock restarted twice, an app launched and another activated from it, an
 files = ["goal27-mig-status-items"]
 recorded = 2026-12-25
 about = "SystemUIServer and ControlCenter restarted, and the menus of their items opened."
+
+[scroll-wheel]
+files = ["scroll-wheel-1"]
+recorded = 2026-12-27
+about = "The wheel of the virtual machine's emulated mouse turned over TextEdit, with TextEdit in front and then with Calculator."

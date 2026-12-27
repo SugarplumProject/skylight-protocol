@@ -429,10 +429,22 @@ class Formats(unittest.TestCase):
         self.assertIsNone(pieces["field_53"].part.field)
         with self.assertRaisesRegex(protospec.DefinitionError, "ends before its field"):
             protospec.read_format(self.definitions, "Event", data[:-1])
-        with self.assertRaisesRegex(protospec.DefinitionError, "values of type 2"):
+        with self.assertRaisesRegex(protospec.DefinitionError, "values of type 8"):
             protospec.read_format(self.definitions, "Event", data[:4] + bytes.fromhex("35800100 03000000"))
         with self.assertRaisesRegex(protospec.DefinitionError, "middle of a record"):
             protospec.read_format(self.definitions, "EventStream", bytes(7))
+
+    def test_an_event_can_have_bytes_and_signed_integers(self):
+        data = next(data for vector, data in protospec.format_examples(self.definitions, "Event") if vector["name"] == "scroll")
+        pieces = {piece.part.name: piece for piece in protospec.read_format(self.definitions, "Event", data)}
+        self.assertEqual((pieces["type"].value, pieces["lines"].value, pieces["fixed_lines"].value, pieces["points"].value), (22, -1, -6554, -1))
+        self.assertEqual(len(pieces["device_event"].data), 4 + 236)
+        self.assertEqual(pieces["device_event"].value, pieces["device_event"].data[4:].hex())
+        # The bytes have no padding, whatever their number.
+        event = bytes.fromhex("00000003 6d100300 010203 0b400100 ffffffff")
+        self.assertEqual([piece.value for piece in protospec.read_format(self.definitions, "Event", event)], [3, "010203", -1])
+        with self.assertRaisesRegex(protospec.DefinitionError, "field 109 has 1 u32, and its definition says 1 u8"):
+            protospec.read_format(self.definitions, "Event", bytes.fromhex("00000003 6d400100 01000000"))
 
     def test_a_page_has_gaps(self):
         page = self.definitions.formats["EventSource"]
