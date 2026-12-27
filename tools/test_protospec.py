@@ -309,11 +309,30 @@ class Layouts(Case):
         self.assertEqual(protospec.region_text(bytes.fromhex("00000080 02000000 ffffff7f")), "empty")
         self.assertIsNone(protospec.region_text(b"abcd"))
 
-    def test_the_export_has_layouts_and_no_prose(self):
+    def test_the_export_has_layouts_and_the_texts_for_comments(self):
+        self.write("routines/things/SetThings.toml", FILES["routines/things/SetThings.toml"] + 'note = "Always 1."\n')
         text = json.dumps(protospec.export(self.load()))
-        self.assertEqual(json.loads(text)["format"], protospec.EXPORT_FORMAT)
-        self.assertEqual(json.loads(text)["routines"]["GetThing"]["reply"]["fields"][0]["at"], 36)
-        self.assertNotIn("Gets a thing", text)
+        export = json.loads(text)
+        self.assertEqual(export["format"], protospec.EXPORT_FORMAT)
+        routine = export["routines"]["GetThing"]
+        self.assertEqual(routine["summary"], "Gets a thing.")
+        self.assertEqual(routine["errors"], [{"code": 1000, "when": "No such `thing`."}])
+        self.assertEqual(routine["reply"]["fields"][0], {"name": "mode", "at": 36, "type": "Mode", "wire": "u8", "meaning": "How it is, see [Mode]."})
+        self.assertNotIn("meaning", routine["request"]["fields"][0])
+        last = export["routines"]["SetThings"]["request"]["fields"][-1]
+        self.assertEqual((last["unknown"], last["note"]), ("", "Always 1."))
+        self.assertIn("does not read it", export["routines"]["SetName"]["request"]["fields"][1]["ignored"])
+        for stays in ("It answers.", "The client waits.", "evidence", "inferred"):
+            self.assertNotIn(stays, text)
+
+    def test_the_export_says_what_is_inferred(self):
+        file = "routines/things/GetThing.toml"
+        text = FILES[file].replace('"Gets a thing."', '"Gets a thing."\nsummary_evidence = "inferred"')
+        self.write(file, text.replace('type = "ThingId"\n        evidence = "mac"', 'type = "ThingId"\n        evidence = "inferred"'))
+        routine = protospec.export(self.load())["routines"]["GetThing"]
+        self.assertIs(routine["summary_inferred"], True)
+        self.assertIs(routine["request"]["fields"][0]["inferred"], True)
+        self.assertNotIn("inferred", routine["reply"]["fields"][0])
 
 
 class Checks(Case):

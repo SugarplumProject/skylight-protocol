@@ -133,9 +133,11 @@ This repository is public. Take no message with a user's name, file names, a pic
 
 ```bash
 python3 tools/protospec.py check definitions 20G1443.tsv       # every rule above
-python3 tools/protospec.py export definitions                     # layouts, values, formats and vectors as JSON, without the texts
+python3 tools/protospec.py export definitions                     # layouts, values, formats and vectors as JSON, with the texts for comments
 python3 tools/protospec.py verify definitions RECORDING...        # count again, and compare counts/, `holds` and the vectors
 python3 tools/protospec.py verify --write definitions RECORDING... # write counts/ first
 ```
+
+From the texts, `export` has the `summary` of a routine, the `code` and `when` of its errors, and the `meaning`, `unknown`, `ignored` and `note` of its fields. Of the evidence it has only what is `inferred`: `"summary_inferred": true` on such a routine, and `"inferred": true` on such a field, for its meaning, or its name and type. The rest, such as the facts, is only here and in the book.
 
 `verify` needs the recordings, which are not public. It needs all files of a recording, and leaves alone the ones it is not given.
