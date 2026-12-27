@@ -57,3 +57,7 @@ evidence = "mac"
 holds = [
     { in = "status-items", when = { max_width = 36.0 }, then = { min_width = 36.0, width = 36.0, min_height = 24.0, max_height = 24.0, height = 24.0 }, count = 28 },
 ]
+
+[[fact]]
+text = "The server reads the six numbers as doubles."
+evidence = "binary"

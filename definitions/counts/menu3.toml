@@ -190,7 +190,7 @@ operation = { values = [[3, 1]] }
 samples = 12
 
 [DisableUpdateForConnection.request]
-unknown_32 = { values = [[1, 12]] }
+begin_transaction = { values = [[1, 12]] }
 
 [DisplayChangedSeedCheckValidity]
 samples = 3

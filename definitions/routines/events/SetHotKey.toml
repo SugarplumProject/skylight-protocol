@@ -55,3 +55,7 @@ evidence = "binary"
 [[fact]]
 text = "Calculator registers Control-F4 and Control-F6 while a menu is open. In another recording an app also registers Control-F2."
 evidence = "mac"
+
+[[fact]]
+text = "The server uses only the low 16 bits of the key code."
+evidence = "binary"

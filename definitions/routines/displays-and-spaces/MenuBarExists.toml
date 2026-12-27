@@ -19,3 +19,7 @@ evidence = "mac"
 [[fact]]
 text = "SystemUIServer waits for a menu bar before it loads its [menu extras](note:status-items)."
 evidence = "mac"
+
+[[fact]]
+text = "The server writes all 4 bytes of `exists`."
+evidence = "binary"
