@@ -25,3 +25,7 @@ evidence = "mac"
 [[fact]]
 text = "Every shape that was saved is 4 points larger than the window on each side. Four are 0 bytes long."
 evidence = "mac"
+
+[[fact]]
+text = "The 4 points are the margin in which AppKit lets the user resize the window."
+evidence = "inferred"

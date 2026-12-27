@@ -30,3 +30,7 @@ name = "height"
 type = "i32"
 meaning = "In points."
 evidence = "mac"
+
+[[fact]]
+text = "A window that has no shape yet has a frame of four zeros."
+evidence = "mac"

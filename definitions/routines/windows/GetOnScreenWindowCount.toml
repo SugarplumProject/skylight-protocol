@@ -13,3 +13,7 @@ name = "count"
 type = "u32"
 meaning = "0 for an unknown connection."
 evidence = "binary"
+
+[[fact]]
+text = "The server does not check who asks, so a client can ask about any connection."
+evidence = "binary"

@@ -57,5 +57,9 @@ evidence = "binary"
 text = "If neither holds, `activate` counts only for a window with a certain attribute."
 evidence = "binary"
 
+[[fact]]
+text = "Where `activation_number` is not 0, it counts up from one message to the next."
+evidence = "mac"
+
 [[unknown]]
 text = "Which attribute that is."
