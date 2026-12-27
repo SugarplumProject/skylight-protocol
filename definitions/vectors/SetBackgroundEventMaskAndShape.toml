@@ -1,0 +1,38 @@
+[[vector]]
+name = "screen"
+title = "events of the whole screen, with a shape"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110080 40000000 00000000 00000000 00000000 45720000
+01000000 00000000 00000000 01010001 24000000 00000000
+01000000 0a000000 24000000 01000000
+"""
+request_memory = ["""
+00000080 02000000 00000000 04000000 00000000 00050000
+20030000 02000000 ffffff7f
+"""]
+
+[[vector]]
+name = "mask"
+title = "the mask alone"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110080 40000000 00000000 00000000 00000000 45720000
+01000000 00000000 00000000 01010001 00000000 00000000
+01000000 14000004 00000000 00000000
+"""
+request_memory = [""]
+
+[[vector]]
+name = "none"
+title = "no mask and no shape"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110080 40000000 00000000 00000000 00000000 45720000
+01000000 00000000 00000000 01010001 00000000 00000000
+01000000 00000000 00000000 01000000
+"""
+request_memory = [""]

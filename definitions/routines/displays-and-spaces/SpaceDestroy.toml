@@ -1,0 +1,22 @@
+id = 29529
+port = "connection"
+one_way = true
+summary = "Destroys a Space."
+
+[[request]]
+name = "space"
+type = "SpaceId"
+evidence = "mac"
+
+[[error]]
+code = 1001
+when = "The Space does not exist."
+evidence = "binary"
+
+[[fact]]
+text = "Only a connection of the process that made it can destroy it. For any other the status is 0 and nothing changes."
+evidence = "binary"
+
+[[fact]]
+text = "Dock destroys the app switcher's Space 320 ms after making it, when the switcher has closed."
+evidence = "mac"

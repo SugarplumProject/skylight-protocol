@@ -1,0 +1,25 @@
+id = 29700
+port = "connection"
+summary = "Gets the displays that have a status bar, and the appearances that items are to be drawn for on each."
+
+[[reply]]
+name = "metrics"
+type = "PropertyList"
+in = "memory"
+meaning = "A dictionary with `activeDisplayIdentifier` and `displays`."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "metrics"
+meaning = "Byte count of `metrics`. It was 226 in the recordings."
+evidence = "mac"
+
+[[fact]]
+text = "`activeDisplayIdentifier` is a display's UUID as text. `displays` is a list of dictionaries with `identifier`, the same kind of text, `appearances`, a list of integers, and `currentAppearance`, an integer."
+evidence = "mac"
+
+[[fact]]
+text = "The recordings have one display, all F, with appearances [0] and current appearance 0."
+evidence = "mac"

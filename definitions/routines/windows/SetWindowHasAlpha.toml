@@ -1,0 +1,22 @@
+id = 29261
+port = "connection"
+one_way = true
+summary = "Sets whether a window has an alpha channel."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "has_alpha"
+type = "u32"
+meaning = "1 for an alpha channel."
+evidence = "mac"
+
+[[fact]]
+text = "SkyLight's `SLSSetWindowOpacity` sends it. That takes the opposite, whether the window is opaque."
+evidence = "binary"
+
+[[unknown]]
+text = "What takes the alpha channel away. By the function that sends it, that would be 0."

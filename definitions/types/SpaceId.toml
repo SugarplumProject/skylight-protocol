@@ -1,0 +1,20 @@
+kind = "id"
+wire = "u64"
+apple = { name = "CGSSpaceID", source = "community", where = "NUIKit/CGSInternal, CGSSpace.h" }
+summary = "Names a Space."
+evidence = "mac"
+
+[[value]]
+value = 1
+name = "USER"
+meaning = "The user Space of the recordings, which was there from the start."
+evidence = "mac"
+
+[life]
+made_by = "The server, in the reply to [SpaceCreate]."
+ends_with = "[SpaceDestroy], or the end of the connection that made it."
+evidence = "binary"
+
+[[fact]]
+text = "Ids count up across the session. The Spaces that were made got 0xa to 0x12 in the recordings."
+evidence = "mac"

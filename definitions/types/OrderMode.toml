@@ -1,0 +1,31 @@
+kind = "enum"
+wire = "i32"
+apple = { name = "CGSWindowOrderingMode", source = "community", where = "NUIKit/CGSInternal, CGSWindow.h" }
+summary = "Where a window goes in the order of the windows."
+evidence = "binary"
+other_values = "[Refused](note:ordering)."
+other_values_evidence = "mac"
+
+[[value]]
+value = -1
+name = "BELOW"
+meaning = "Below another window, or at the bottom of its level."
+evidence = "mac"
+
+[[value]]
+value = 0
+name = "OUT"
+meaning = "Out: the window is no longer on screen."
+evidence = "mac"
+
+[[value]]
+value = 1
+name = "ABOVE"
+meaning = "Above another window, or at the top of its level."
+evidence = "mac"
+
+[[value]]
+value = 2
+name = "FRONT"
+meaning = "On top, whatever other window is named."
+evidence = "mac"

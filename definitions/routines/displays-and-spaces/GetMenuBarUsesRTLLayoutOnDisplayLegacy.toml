@@ -1,0 +1,22 @@
+id = 29639
+port = "connection"
+summary = "Gets whether the menu bar on a display is laid out from right to left."
+
+[[request]]
+name = "display"
+type = "str"
+max = 128
+counted = true
+meaning = "The display's UUID as text. All F is the main display."
+evidence = "mac"
+
+[[reply]]
+name = "right_to_left"
+type = "u8"
+meaning = "1 if it is."
+evidence = "mac"
+
+[[error]]
+code = 1001
+when = "The text is empty, or the display does not exist."
+evidence = "binary"

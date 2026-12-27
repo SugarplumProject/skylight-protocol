@@ -1,0 +1,34 @@
+id = 30023
+port = "connection"
+summary = "Gets a display's refresh timing."
+
+[[request]]
+name = "display"
+type = "DisplayId"
+evidence = "mac"
+
+[[reply]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[reply]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[reply]]
+name = "interval"
+type = "u32"
+hex = false
+meaning = "A refresh interval in nanoseconds. 33,333,333 is 1/30 s."
+evidence = "inferred"
+
+[[reply]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[fact]]
+text = "It always comes right after [GetRealtimeDisplayDataShmemPort]."
+evidence = "mac"

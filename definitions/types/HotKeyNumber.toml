@@ -1,0 +1,16 @@
+kind = "id"
+wire = "u64"
+hex = true
+counted = false
+summary = "A process's own number for a hot key it asks for."
+evidence = "mac"
+
+[life]
+made_by = "The client, in [SetHotKey] or [SetSymbolicHotKeyWithOption]."
+ends_with = "For a hot key of its own, [RemoveHotKey]."
+after = "The client can use the number again."
+evidence = "mac"
+
+[[fact]]
+text = "The numbers of a process count up from 1. Both routines, and all its connections, share the count."
+evidence = "mac"

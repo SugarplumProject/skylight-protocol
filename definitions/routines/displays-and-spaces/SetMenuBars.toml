@@ -1,0 +1,96 @@
+id = 29490
+port = "connection"
+one_way = true
+summary = "Describes the app's menu bar to the server, which [draws the bar](note:menu-bar)."
+
+[[request]]
+name = "bars"
+type = "MenuBar"
+in = "memory"
+list = true
+meaning = "One bar in the recordings."
+evidence = "binary"
+
+[[request]]
+name = "count"
+type = "u32"
+count_of = "bars"
+meaning = "Number of bars, not of bytes."
+evidence = "binary"
+
+[[request]]
+name = "full_screen_fill_window"
+type = "WindowId"
+counted = true
+meaning = "`menuBarFullScreenFillWindow`."
+evidence = "binary"
+
+[[request]]
+name = "full_screen_apple_window"
+type = "WindowId"
+counted = true
+meaning = "`menuBarFullScreenAppleWindow`."
+evidence = "binary"
+
+[[request]]
+name = "filter"
+type = "u32"
+meaning = "`menuBarFilter`."
+evidence = "binary"
+
+[[request]]
+name = "active_material"
+type = "i32"
+meaning = "`menuBarActiveMaterial`, or -1 for none."
+evidence = "binary"
+
+[[request]]
+name = "inactive_material"
+type = "i32"
+meaning = "`menuBarInactiveMaterial`, or -1 for none."
+evidence = "binary"
+
+[[request]]
+name = "title_material"
+type = "i32"
+meaning = "`menuBarTitleMaterial`, or -1 for none."
+evidence = "binary"
+
+[[request]]
+name = "title_tint"
+type = "f32"
+times = 4
+meaning = "`menuBarTitleMaterialTintColor` as red, green, blue and alpha in sRGB. All 0 without one."
+evidence = "binary"
+
+[[request]]
+name = "has_hidden_bar"
+type = "u8"
+meaning = "`kSLSMenuBarHasHiddenUserspaceBarKey`, a boolean."
+evidence = "binary"
+
+[[request]]
+name = "right_to_left"
+type = "u8"
+meaning = "`menuBarRTL`, a boolean."
+evidence = "binary"
+
+[[request]]
+name = "increased_contrast"
+type = "u8"
+meaning = "`kSLSMenuBarIncreasedContrast`, a boolean."
+evidence = "binary"
+
+[[request]]
+name = "reduce_transparency"
+type = "u8"
+meaning = "`kSLSMenuBarReduceTransparency`, a boolean."
+evidence = "binary"
+
+[[fact]]
+text = "The message is the two arguments of `SLSSetMenuBars(cid, bars, attributes)`, flattened. The names in code above are the keys of the `attributes`."
+evidence = "binary"
+
+[[fact]]
+text = "With no bars the server forgets what the connection said before."
+evidence = "binary"

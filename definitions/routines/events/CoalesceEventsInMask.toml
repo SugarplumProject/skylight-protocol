@@ -1,0 +1,10 @@
+id = 29408
+port = "connection"
+status_only = true
+summary = "Names the event types that may be merged."
+summary_evidence = "inferred"
+
+[[request]]
+name = "mask"
+type = "EventMask"
+evidence = "mac"

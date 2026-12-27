@@ -1,0 +1,27 @@
+id = 29818
+port = "session"
+status_only = true
+summary = "Hides the cursor until the pointer moves."
+
+[[request]]
+name = "connection"
+type = "ConnectionId"
+meaning = "The sender's in the recordings."
+evidence = "mac"
+
+[[error]]
+code = 1001
+when = "The connection is 0, or does not exist."
+evidence = "binary"
+
+[[fact]]
+text = "AppKit asks while the user types in TextEdit."
+evidence = "mac"
+
+[[fact]]
+text = "Nothing is hidden for a connection that may not set the cursor, and the status is still 0."
+evidence = "binary"
+
+[[fact]]
+text = "Nothing changes if the cursor is hidden already."
+evidence = "binary"

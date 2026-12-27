@@ -1,0 +1,28 @@
+id = 29388
+port = "connection"
+summary = "Gets the windows that are ordered together with a window."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "windows"
+type = "WindowId"
+in = "memory"
+list = true
+meaning = "The whole group, from top to bottom."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "windows"
+counted = true
+meaning = "Byte count of `windows`, not their number. 0 for a window with no group."
+evidence = "mac"
+
+[[fact]]
+text = "It is the whole group, whichever window of it is asked about. With 0x47 and 0x48 attached above 0x3f, asking about 0x48 gave 0x48, 0x47, 0x3f. With 0x49 above 0x3f and 0x4b above 0x49, asking about 0x4b gave 0x4b, 0x49, 0x3f."
+evidence = "mac"

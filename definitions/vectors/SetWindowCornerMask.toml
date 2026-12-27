@@ -1,0 +1,16 @@
+[[vector]]
+name = "square"
+title = "a mask of 23×23 pixels, of which only the first row is here"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+cut = true
+request = """
+00110080 68000000 00000000 00000000 00000000 2b720000
+01000000 00000000 00000000 01010001 11020000 00000000
+01000000 3f000000 11020000 17000000 17000000 0f000000
+bde94d6f 7ad3db3f bde94d6f 7ad3db3f 0b59c842 16b2c03f
+0b59c842 16b2c03f
+"""
+request_memory = ["""
+00000000 0001428e c0e3ffff ffe3c08e 42010000 000000
+"""]

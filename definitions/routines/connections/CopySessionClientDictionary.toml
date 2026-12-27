@@ -1,0 +1,33 @@
+id = 29016
+port = "service"
+summary = "Gets the login session's description."
+
+[[request]]
+name = "session"
+type = "AuditSessionId"
+evidence = "mac"
+
+[[request]]
+name = "user"
+type = "u32"
+meaning = "The user id."
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[reply]]
+name = "description"
+type = "PropertyList"
+in = "memory"
+meaning = "A dictionary of 11 session keys."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "description"
+meaning = "Byte count of `description`. It was 427 in the recordings."
+evidence = "mac"

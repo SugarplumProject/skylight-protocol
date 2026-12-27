@@ -1,0 +1,9 @@
+[[vector]]
+name = "reset"
+title = "the count set to 0"
+from = "recorded"
+recording = "goal27-mig-menu3"
+request = """
+00110000 28000000 00000000 00000000 00000000 79740000
+00000000 01000000 07fa0100 01000000
+"""

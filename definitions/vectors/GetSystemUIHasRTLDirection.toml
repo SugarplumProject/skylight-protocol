@@ -1,0 +1,12 @@
+[[vector]]
+name = "no"
+title = "an interface that runs left to right"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 18000000 00000000 00000000 00000000 c9730000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 2d740000
+00000000 01000000 00000000 00aaaaaa
+"""

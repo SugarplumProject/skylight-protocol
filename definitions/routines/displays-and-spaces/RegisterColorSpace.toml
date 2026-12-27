@@ -1,0 +1,34 @@
+id = 29853
+port = "session"
+summary = "Registers a color space and gets its id."
+
+[[request]]
+name = "plist"
+type = "PropertyList"
+in = "memory"
+meaning = "The same kind of plist as [CopyColorSpace] returns. It was 3834 bytes in the recordings."
+evidence = "mac"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "plist"
+meaning = "Byte count of `plist`."
+evidence = "mac"
+
+[[reply]]
+name = "color_space"
+type = "ColorSpaceId"
+meaning = "Never 0."
+evidence = "binary"
+
+[[fact]]
+text = "The server keeps one list for all clients."
+evidence = "binary"
+
+[[unknown]]
+text = "How the id is derived. It is not the start of an MD5, SHA-1 or SHA-256 digest, a CRC-32 or an Adler-32 of the profile or the list."
+
+[[fact]]
+text = "The same profile had the same id in every sample."
+evidence = "mac"

@@ -1,0 +1,7 @@
+kind = "memory"
+sent_by = "server"
+size = 0x1781c
+from = "GetDisplayShmem.callbacks"
+mapped = 0x2f1c
+access = "read"
+evidence = "binary"

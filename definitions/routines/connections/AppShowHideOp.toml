@@ -1,0 +1,41 @@
+id = 29343
+port = "connection"
+status_only = true
+summary = "Asks another process to show or hide itself. The target collects the request with [DequeueHideOrShowServiceReq]."
+
+[[request]]
+name = "operation"
+type = "ShowHideOperation"
+evidence = "binary"
+
+[[request]]
+name = "process"
+type = "ProcessSerialNumber"
+meaning = "The target."
+evidence = "mac"
+
+[[error]]
+code = -600
+when = "For `HIDE` and both kinds of `SHOW`: the process is not the type of app that can be hidden, or telling it failed. For `HIDE` also when no other such app is visible."
+evidence = "binary"
+
+[[error]]
+code = 1011
+when = "For `HIDE_OTHERS` and `SHOW_ALL`: no app was asked. For `HIDE_OTHERS` this includes a process that does not exist."
+evidence = "binary"
+
+[[fact]]
+text = "No reply is in the recordings, because the probe misses this stub. Every request has a reply port."
+evidence = "mac"
+
+[[fact]]
+text = "For `HIDE` and both kinds of `SHOW`, the status is 0 for a process that does not exist."
+evidence = "binary"
+
+[[fact]]
+text = "There is no queue. One request waits for each process, and a newer one replaces it. A second hide while a hide waits is 0, without telling the process again."
+evidence = "binary"
+
+[[fact]]
+text = "The process is told with a notification of kind 16 on all its connections."
+evidence = "binary"

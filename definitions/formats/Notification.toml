@@ -1,0 +1,45 @@
+kind = "record"
+sent_by = "server"
+summary = "A record of the [event stream](format:event-stream): a type and a payload."
+examples = ["GetPortStreamOutofline.notification"]
+
+[[panel]]
+title = "Notification"
+
+[[panel.field]]
+name = "type"
+type = "NotificationKind"
+evidence = "mac"
+
+[[panel.field]]
+name = "sequence"
+type = "u32"
+meaning = "A sequence number, counted across the whole session. The payload starts with it."
+evidence = "mac"
+
+[[panel.field]]
+name = "zero"
+type = "u32"
+meaning = "0."
+evidence = "mac"
+
+[[panel.field]]
+name = "rest"
+type = "bytes"
+meaning = "The rest of the payload. 912, 913 and 1310 carry a window id, and 1200 to 1202 the bytes of the broadcast they come from ([PostBroadcastNotification])."
+evidence = "mac"
+
+[[fact]]
+text = "Types recorded: 700, 765, 766, 818, 904 to 907, 912, 913, 1200 to 1202, 1310, 1411, 1412, 1507 and 1508."
+evidence = "mac"
+
+[[unknown]]
+text = "What each type reports, except [1310 and 1311](format:status-item-events)."
+
+[[fact]]
+text = "Every connection gets 1507 and 1508 when the front app changes, with the same sequence number. Nothing follows the number."
+evidence = "mac"
+
+[[fact]]
+text = "1411 and 1412 have 72 bytes of payload, with a window id and the connection id."
+evidence = "mac"

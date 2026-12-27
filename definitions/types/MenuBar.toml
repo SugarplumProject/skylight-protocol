@@ -1,0 +1,88 @@
+kind = "struct"
+counted = false
+summary = "One menu bar, as `SLSSetMenuBars` flattens its dictionary. The names in code are the dictionary's keys."
+evidence = "binary"
+
+[[field]]
+name = "image_window"
+type = "WindowId"
+meaning = "`menuBarImageWindow`, the window with the titles."
+evidence = "binary"
+
+[[field]]
+name = "image_window_light"
+type = "WindowId"
+meaning = "`kSLMenuBarImageWindowLight`. It was 0 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "image_window_dark"
+type = "WindowId"
+meaning = "`kSLMenuBarImageWindowDark`. It was 0 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "inactive_image_window"
+type = "WindowId"
+meaning = "`menuBarInactiveImageWindow`."
+evidence = "binary"
+
+[[field]]
+name = "inactive_image_window_light"
+type = "WindowId"
+meaning = "`kSLMenuBarInactiveImageWindowLight`. It was 0 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "inactive_image_window_dark"
+type = "WindowId"
+meaning = "`kSLMenuBarInactiveImageWindowDark`. It was 0 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "flags"
+type = "u32"
+unknown = "`menuBarFlags`. It was 2 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "display"
+type = "DisplayId"
+meaning = "`menuBarDisplayID`."
+evidence = "binary"
+
+[[field]]
+name = "space"
+type = "SpaceId"
+meaning = "`menuBarSpaceID`. It was 0 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "revealed"
+type = "f32"
+meaning = "How far the bar is revealed: 1 or 0 from `kSLMenuBarIsRevealedKey`, else `menuBarReveal`. It was 1 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "reveal_duration"
+type = "f32"
+meaning = "`kSLMenuBarRevealDurationKey`. It was 0 in the recordings."
+evidence = "binary"
+
+[[field]]
+name = "status_bar_space"
+type = "i32"
+meaning = "`menuBarStatusBarAvailableSpace`, or -1 if it is absent. It was 758 for Calculator and 844 for TextEdit."
+evidence = "binary"
+
+[[field]]
+name = "title"
+type = "Rect"
+meaning = "The first rectangle of `menuBarMenuTitlesArray`, in points of the bar: the highlighted title. `CGRectNull` when no menu is open."
+evidence = "binary"
+
+[[field]]
+name = "second_title"
+type = "Rect"
+meaning = "The second one, if the array has exactly two. Otherwise `CGRectNull`, as in the recordings."
+evidence = "binary"

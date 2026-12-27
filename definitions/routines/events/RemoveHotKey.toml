@@ -1,0 +1,14 @@
+id = 29403
+port = "connection"
+status_only = true
+summary = "Removes a hot key of the client's own."
+
+[[request]]
+name = "number"
+type = "HotKeyNumber"
+evidence = "mac"
+
+[[error]]
+code = 1007
+when = "The connection has not registered the number."
+evidence = "binary"

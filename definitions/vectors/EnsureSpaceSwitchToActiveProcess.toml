@@ -1,0 +1,8 @@
+[[vector]]
+name = "call"
+title = "a request without arguments"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 18000000 00000000 00000000 00000000 d2730000
+"""

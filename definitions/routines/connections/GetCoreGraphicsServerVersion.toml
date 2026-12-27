@@ -1,0 +1,31 @@
+id = 29000
+port = ["service", "session"]
+summary = "Gets the server's version."
+
+[[reply]]
+name = "session"
+type = "port"
+in = "port"
+right = "MAKE_SEND"
+meaning = "The session port."
+evidence = "mac"
+
+[[reply]]
+name = "version"
+type = "u32"
+meaning = "The version, by the routine's name."
+evidence = "inferred"
+
+[[reply]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[reply]]
+type = "u8"
+unknown = ""
+evidence = "mac"
+
+[[fact]]
+text = "Clients call it on both ports: 24 times on the service port and 72 times on the session port in the seven recordings."
+evidence = "mac"

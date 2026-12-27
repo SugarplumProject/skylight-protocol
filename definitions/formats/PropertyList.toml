@@ -1,0 +1,4 @@
+kind = "data"
+sent_by = "both"
+summary = "Property values, color spaces, device lists and session dictionaries are binary property lists (`bplist00`), out of line, with the byte count in the message."
+summary_evidence = "mac"

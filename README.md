@@ -1,23 +1,16 @@
 # SkyLight protocol
 
-The Mach messages that Apple's SkyLight framework sends to WindowServer in macOS Big Sur 11.7.11 (`20G1443`, Intel), as far as we understand them. Apple does not document this protocol. We learned it by recording a real WindowServer and reading its binary, to write a server for [Sugarplum](https://github.com/SugarplumProject/sugarplum), which runs Mac apps on Linux.
+The Mach messages that Apple's SkyLight framework sends to WindowServer in macOS Big Sur 11.7.11 (`20G1443`, Intel), as data that programs can read. Apple does not document this protocol. We learned it by recording a real WindowServer and reading its binary, to write a server for [Sugarplum](https://github.com/SugarplumProject/sugarplum), which runs the macOS UI on Linux using [Darling](https://www.darlinghq.org/).
 
-This repository is documentation only. The Rust types are in Sugarplum's [`crates/skylight-protocol`](https://github.com/SugarplumProject/rust/tree/main/crates/skylight-protocol), and the tools that recorded Big Sur are in its [`harness/macos-probe`](https://github.com/SugarplumProject/sugarplum/tree/main/harness/macos-probe).
+**To read about the protocol, see the book [Inside the macOS Desktop](https://github.com/SugarplumProject/macos-internals)**, which has a guide and a reference made from this data. The pages that used to be here, such as `windowserver-mig.md` and `notes.md`, are [part of it](https://github.com/SugarplumProject/macos-internals/blob/main/src/SUMMARY.md) now.
 
-## Where to look
-
-| File | Holds |
+| Path | Holds |
 | --- | --- |
-| [`windowserver-mig.md`](windowserver-mig.md) | The reference: wire rules, and an index of the routines by id. Start here. |
-| [`formats.md`](windowserver-mig/formats.md) | Formats that several routines share: regions, property lists, the event stream, shared pages |
-| [`connections.md`](windowserver-mig/connections.md) | Sessions, connections and processes |
-| [`windows.md`](windowserver-mig/windows.md) | Windows, their order, surfaces and transactions |
-| [`displays-and-spaces.md`](windowserver-mig/displays-and-spaces.md) | Displays, color, Spaces and the menu bar |
-| [`events.md`](windowserver-mig/events.md) | Events and input |
-| [`notes.md`](notes.md) | The evidence, and how the parts work together |
-| [`20G1443.tsv`](20G1443.tsv) | All 660 routines with their ids and sizes, generated from SkyLight's message tables by [`skylight-mig-table.py`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/tools/skylight-mig-table.py). Do not edit it by hand. |
+| [`definitions/`](definitions/README.md) | One file for each routine, type and shared format we understand, recorded examples, and how often each value was seen. Its README explains the format. |
+| [`20G1443.tsv`](20G1443.tsv) | All 660 routines with their ids and sizes. [`skylight-mig-table.py`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/tools/skylight-mig-table.py) generates it from SkyLight's message tables, so do not edit it by hand. |
+| [`tools/`](tools/protospec.py) | The program that checks the definitions, compares them with recordings and writes them as JSON |
 
-Every fact has a tag that says how we know it, and unknowns are named as such ([terms and tags](windowserver-mig.md#terms-and-tags)). More about how macOS works is in the [macOS internals notes](https://github.com/SugarplumProject/macos-internals).
+Every fact says how we know it, and what we don't know is named as such. The Rust types are in Sugarplum's [`crates/skylight-protocol`](https://github.com/SugarplumProject/rust/tree/main/crates/skylight-protocol), and the tools that recorded Big Sur are in its [`harness/macos-probe`](https://github.com/SugarplumProject/sugarplum/tree/main/harness/macos-probe).
 
 ## Issues
 
@@ -25,7 +18,7 @@ Issues are kept in one place, the [Sugarplum repository](https://github.com/Suga
 
 ## Checks
 
-`just check` checks the links between the files. The dev shell (`nix develop`, or direnv) has what it needs.
+`just check` checks the definitions, tests the program and checks the links. `just export` writes the definitions as JSON. `just verify RECORDING...` compares the definitions with the recordings, and `just count RECORDING...` writes their counts. Both need the recordings, which are not public. The dev shell (`nix develop`, or direnv) has what it needs.
 
 ## License
 

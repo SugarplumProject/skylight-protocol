@@ -1,0 +1,34 @@
+id = 29241
+port = "connection"
+one_way = true
+one_way_evidence = "run"
+summary = "Sets how opaque a window is, at once or over a time."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "binary"
+
+[[request]]
+name = "opacity"
+type = "f32"
+meaning = "The opacity. The server takes less than 0 as 0, and more than 1 as 1."
+evidence = "binary"
+
+[[request]]
+name = "duration"
+type = "f32"
+meaning = "How long the change takes in seconds. 0 is at once."
+evidence = "binary"
+
+[[fact]]
+text = "TextEdit sends it."
+evidence = "run"
+
+[[fact]]
+text = "A change at once ends a fade that is running. Otherwise the window fades from the opacity it has now."
+evidence = "binary"
+
+[[fact]]
+text = "A window that does not exist, or that the sender has no right to, is passed over."
+evidence = "binary"

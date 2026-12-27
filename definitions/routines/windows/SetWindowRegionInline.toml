@@ -1,0 +1,31 @@
+id = 29462
+port = "connection"
+one_way = true
+summary = "Sets a named region of a window. The region is inline, not in memory of its own."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "name"
+type = "str"
+max = 128
+counted = true
+meaning = "`kPkgDragRegion`, `kPkgButtonRegion` or `kPkgActivationRegion`."
+evidence = "mac"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "region"
+max = 16384
+meaning = "Byte count of `region`."
+evidence = "binary"
+
+[[request]]
+name = "region"
+type = "Region"
+meaning = "In window coordinates."
+evidence = "mac"

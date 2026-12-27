@@ -1,0 +1,9 @@
+kind = "number"
+wire = "u32"
+apple = { name = "SLSDisplayChangedSeed", source = "binary", where = "in SkyLight" }
+summary = "Changes when the displays do. A client sends the one it knows, so that the server can tell whether the client is out of date."
+evidence = "binary"
+
+[life]
+made_by = "The server, in the [display state](format:display-state)."
+evidence = "binary"

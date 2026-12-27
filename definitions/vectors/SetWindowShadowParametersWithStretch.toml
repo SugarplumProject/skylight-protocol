@@ -1,0 +1,10 @@
+[[vector]]
+name = "window"
+title = "the shadow of a menu bar's image window"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 40000000 00000000 00000000 00000000 0a730000
+00000000 01000000 39000000 00000000 00000000 00000000
+00000000 00000000 00000000 04000000
+"""

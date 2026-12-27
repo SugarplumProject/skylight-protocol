@@ -1,0 +1,22 @@
+id = 29579
+port = "connection"
+status_only = true
+summary = "Names the notification kinds the connection wants."
+
+[[request]]
+name = "count"
+type = "u32"
+count_of = "kinds"
+max = 1024
+meaning = "Number of kinds. The request's size sets the limit."
+evidence = "mac"
+
+[[request]]
+name = "kinds"
+type = "NotificationKind"
+list = true
+evidence = "mac"
+
+[[fact]]
+text = "The client sends the whole list again each time it grows."
+evidence = "mac"

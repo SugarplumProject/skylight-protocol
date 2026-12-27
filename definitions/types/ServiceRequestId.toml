@@ -1,0 +1,10 @@
+kind = "id"
+wire = "u32"
+counted = false
+summary = "Names one request to hide or to show, so that the app can say that it is done: a counter times 4, plus 1 for a hide."
+evidence = "binary"
+
+[life]
+made_by = "The server, in the reply to [DequeueHideOrShowServiceReq]."
+ends_with = "[CompleteServiceReq]."
+evidence = "binary"

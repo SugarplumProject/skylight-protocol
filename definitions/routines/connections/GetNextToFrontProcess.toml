@@ -1,0 +1,21 @@
+id = 29349
+port = "connection"
+summary = "Gets the app that would come to the front if the front one left."
+
+[[reply]]
+name = "process"
+type = "ProcessSerialNumber"
+meaning = "The app, or 0:0 if there is none."
+evidence = "binary"
+
+[[fact]]
+text = "Dock, Finder, TextEdit and Calculator ask for it, mostly as an app quits."
+evidence = "run"
+
+[[fact]]
+text = "It is the first app after the front one in LaunchServices' front to back order that is not hidden. If there is none, the status is 0 all the same."
+evidence = "binary"
+
+[[fact]]
+text = "If the front process is not an ordinary app, the answer is the owner of the menu bar."
+evidence = "binary"

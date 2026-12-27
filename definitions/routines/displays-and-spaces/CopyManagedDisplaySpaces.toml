@@ -1,0 +1,25 @@
+id = 29556
+port = "connection"
+summary = "Gets the displays and the Spaces that each can switch to."
+
+[[reply]]
+name = "displays"
+type = "PropertyList"
+in = "memory"
+meaning = "A list with a dictionary for each display."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "displays"
+meaning = "Byte count of `displays`. It was 214 in the recordings."
+evidence = "mac"
+
+[[fact]]
+text = "A display has `Display Identifier` (its UUID, all F for the main one), `Current Space` and `Spaces`. A Space has `id64`, `ManagedSpaceID` and `wsid`, all 1, `type` 0, and an empty `uuid`."
+evidence = "mac"
+
+[[fact]]
+text = "Only the user Space was in the list, although Dock had made one of its own 7 ms before."
+evidence = "mac"

@@ -1,0 +1,5 @@
+kind = "bytes"
+wire = "i32[]"
+counted = true
+summary = "An area made of rectangles, in the layout that [Region](format:region) describes."
+evidence = "mac"

@@ -1,0 +1,55 @@
+kind = "message"
+sent_by = "server"
+summary = "A message that the server sends to the client's event port, the one from [NewConnectionPort]. It tells the client to call [GetPortStreamOutofline]."
+
+[[panel]]
+title = "Message"
+
+[[panel.field]]
+name = "header_bits"
+type = "u32"
+hex = true
+meaning = "The disposition of the remote port is `COPY_SEND`."
+evidence = "mac"
+
+[[panel.field]]
+name = "size"
+type = "u32"
+meaning = "24: the message is only a header."
+evidence = "mac"
+
+[[panel.field]]
+name = "remote_port"
+type = "u32"
+meaning = "The client's event port."
+evidence = "mac"
+
+[[panel.field]]
+name = "local_port"
+type = "u32"
+meaning = "0."
+evidence = "mac"
+
+[[panel.field]]
+name = "voucher"
+type = "u32"
+meaning = "A voucher port, the same one for every wakeup of a recording."
+evidence = "mac"
+
+[[panel.field]]
+name = "id"
+type = "i32"
+meaning = "0."
+evidence = "mac"
+
+[[fact]]
+text = "Big Sur sends it with a send timeout (option 0x11)."
+evidence = "mac"
+
+[[fact]]
+text = "It makes a client fetch: 185 of the 235 replies that were not empty, in one recording, came after a wakeup of that client. The others went to a client that was running already."
+evidence = "mac"
+
+[[fact]]
+text = "Notifications have no messages of their own. They are in the [event stream](format:event-stream) too."
+evidence = "mac"

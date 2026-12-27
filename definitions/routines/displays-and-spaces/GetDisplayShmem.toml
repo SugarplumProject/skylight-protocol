@@ -1,0 +1,27 @@
+id = 32006
+port = "session"
+summary = "Gets the [shared pages](format:shared-pages) of display state."
+
+[[reply]]
+name = "state"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "The display state page."
+evidence = "binary"
+
+[[reply]]
+name = "read_only_info"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "The read-only display info page."
+evidence = "binary"
+
+[[reply]]
+name = "callbacks"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "The callbacks page."
+evidence = "binary"

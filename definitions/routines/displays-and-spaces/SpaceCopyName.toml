@@ -1,0 +1,26 @@
+id = 29533
+port = "connection"
+summary = "Gets the name of a Space."
+
+[[request]]
+name = "space"
+type = "SpaceId"
+evidence = "mac"
+
+[[reply]]
+name = "name"
+type = "str"
+max = 1024
+counted = true
+meaning = "The name in UTF-8. It was empty in the recordings."
+evidence = "mac"
+
+[[error]]
+code = 1010
+when = "The Space does not exist."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The Space has no name object."
+evidence = "binary"

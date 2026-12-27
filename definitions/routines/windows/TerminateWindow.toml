@@ -1,0 +1,17 @@
+id = 29205
+port = "connection"
+one_way = true
+summary = "Releases a window. It leaves the screen, and what the server keeps for it goes."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[fact]]
+text = "The status is 0 also for a window that does not exist, or that the sender may not release. Nothing happens then."
+evidence = "binary"
+
+[[fact]]
+text = "SkyLight's `SLSReleaseWindow` sends it."
+evidence = "binary"

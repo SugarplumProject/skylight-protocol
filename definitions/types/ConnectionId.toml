@@ -1,0 +1,21 @@
+kind = "id"
+wire = "u32"
+counted = false
+hex = true
+apple = { name = "CGSConnectionID", source = "community", where = "NUIKit/CGSInternal, CGSConnection.h" }
+summary = "Names a client's connection to the server. It is the name that the connection's port has inside WindowServer."
+evidence = "mac"
+
+[[value]]
+value = 0
+name = "NONE"
+meaning = "No client. [GetWindowOwner] gives it as the owner of the server's own windows."
+evidence = "mac"
+
+[[fact]]
+text = "The client gets it in the reply to [NewConnectionPort]. A request on the connection's port does not name the connection, because the port does."
+evidence = "mac"
+
+[[fact]]
+text = "A client also works with a number that is not a port name. It took 65538 and got its own process id back for it."
+evidence = "run"

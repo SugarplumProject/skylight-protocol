@@ -1,0 +1,20 @@
+id = 29645
+port = "connection"
+summary = "Reserves ids for structural regions."
+
+[[request]]
+name = "count"
+type = "u32"
+meaning = "Number of ids."
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[reply]]
+name = "first"
+type = "StructuralRegionId"
+meaning = "The first id of the range."
+evidence = "mac"

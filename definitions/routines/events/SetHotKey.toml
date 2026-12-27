@@ -1,0 +1,57 @@
+id = 29400
+port = "connection"
+status_only = true
+summary = "Registers a hot key of the client's own."
+
+[[request]]
+name = "number"
+type = "HotKeyNumber"
+evidence = "mac"
+
+[[request]]
+name = "character"
+type = "u16"
+hex = true
+meaning = "The character in UTF-16, or 0xffff for any."
+evidence = "binary"
+
+[[request]]
+name = "key"
+type = "KeyCode"
+evidence = "binary"
+
+[[request]]
+name = "modifiers"
+type = "EventFlags"
+meaning = "0xffffffff is for any."
+evidence = "binary"
+
+[[request]]
+name = "options"
+type = "u32"
+hex = true
+meaning = "Bit 0 asks for the key alone."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "There are modifiers outside 0xbe0000, not counting bit 21."
+evidence = "binary"
+
+[[error]]
+code = 1010
+when = "The key code is 0x7f and there is no character."
+evidence = "binary"
+
+[[error]]
+code = 1011
+when = "Another client has the key alone."
+evidence = "binary"
+
+[[fact]]
+text = "A number that is used again replaces the hot key it had."
+evidence = "binary"
+
+[[fact]]
+text = "Calculator registers Control-F4 and Control-F6 while a menu is open. In another recording an app also registers Control-F2."
+evidence = "mac"

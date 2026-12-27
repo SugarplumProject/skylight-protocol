@@ -1,0 +1,24 @@
+id = 29304
+port = "connection"
+one_way = true
+summary = "Says whether a surface is opaque."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "surface"
+type = "SurfaceId"
+evidence = "mac"
+
+[[request]]
+name = "opaque"
+type = "u8"
+meaning = "1 for opaque, 0 for not."
+evidence = "mac"
+
+[[fact]]
+text = "The status is 0, whatever the server makes of it."
+evidence = "binary"

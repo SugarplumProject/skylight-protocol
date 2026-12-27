@@ -1,0 +1,20 @@
+id = 29367
+port = "connection"
+summary = "Asks whether orderings are still to come."
+summary_evidence = "inferred"
+
+[[request]]
+name = "number"
+type = "i32"
+meaning = "The server compares it with a counter of the session."
+evidence = "binary"
+
+[[reply]]
+name = "pending"
+type = "i32"
+meaning = "1 if the counter is below `number`, otherwise 0."
+evidence = "binary"
+
+[[fact]]
+text = "When it is 1, the server also clears two flags for pending orderings."
+evidence = "binary"

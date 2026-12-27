@@ -1,0 +1,39 @@
+kind = "struct"
+counted = true
+apple = { name = "CGAffineTransform", source = "public", where = "CGAffineTransform.h" }
+summary = "An affine transform. A point (x, y) becomes (a·x + c·y + tx, b·x + d·y + ty)."
+evidence = "public"
+
+[[field]]
+name = "a"
+type = "f32"
+evidence = "public"
+
+[[field]]
+name = "b"
+type = "f32"
+evidence = "public"
+
+[[field]]
+name = "c"
+type = "f32"
+evidence = "public"
+
+[[field]]
+name = "d"
+type = "f32"
+evidence = "public"
+
+[[field]]
+name = "tx"
+type = "f32"
+evidence = "public"
+
+[[field]]
+name = "ty"
+type = "f32"
+evidence = "public"
+
+[[fact]]
+text = "Apple's public structure has `f64` numbers. The messages have `f32`."
+evidence = "mac"

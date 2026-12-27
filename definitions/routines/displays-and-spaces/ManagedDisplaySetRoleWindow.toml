@@ -1,0 +1,48 @@
+id = 29577
+port = "connection"
+one_way = true
+summary = "Names the window that has a role on a display."
+
+[[request]]
+name = "display"
+type = "str"
+max = 128
+counted = true
+meaning = "The display's UUID as text. `Main` or a UUID of zeros is the main one, and an empty text the one that the window is on."
+evidence = "binary"
+
+[[request]]
+name = "role"
+type = "u64"
+meaning = "1 is the desktop window. The server knows no other role."
+evidence = "inferred"
+
+[[request]]
+name = "window"
+type = "WindowId"
+meaning = "The window, or 0 to end the role."
+evidence = "binary"
+
+[[fact]]
+text = "Finder calls it once when it launches, with role 1 and its desktop window."
+evidence = "mac"
+
+[[fact]]
+text = "In the Dock recording it sends the same message twice while it runs, 1.5 s apart, with the UUID of all F."
+evidence = "mac"
+
+[[fact]]
+text = "The status is 0 even when nothing changes: for another role, a window that does not exist, or a text that names no display."
+evidence = "binary"
+
+[[fact]]
+text = "There is no check of who asks: any connection may name any window."
+evidence = "binary"
+
+[[fact]]
+text = "A display has one window of the role. The role ends when the window does."
+evidence = "binary"
+
+[[fact]]
+text = "`ManagedDisplaysCopyRoleWindows` (29576) reads it back: for a list of displays, or all, the window ids of the role. Nothing has been seen to call it, and our server does not handle it."
+evidence = "binary"

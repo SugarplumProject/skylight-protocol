@@ -1,0 +1,21 @@
+id = 29222
+port = "connection"
+summary = "Gets a window's depth."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "depth"
+type = "u32"
+meaning = "The depth, in a unit that is not known."
+evidence = "mac"
+
+[[fact]]
+text = "The unit could be bytes per pixel, which fits pixels of 32 bits."
+evidence = "inferred"
+
+[[unknown]]
+text = "The unit of the depth."

@@ -1,0 +1,18 @@
+id = 29201
+port = "connection"
+status_only = true
+summary = "Makes the connection the session's universal owner. Dock is it."
+
+[[error]]
+code = 1002
+when = "The process does not have the entitlement."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "Another connection is the universal owner."
+evidence = "binary"
+
+[[fact]]
+text = "The universal owner may change every window, and only it may broadcast ([PostBroadcastNotification])."
+evidence = "binary"

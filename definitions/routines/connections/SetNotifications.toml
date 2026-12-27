@@ -1,0 +1,40 @@
+id = 29319
+port = "connection"
+summary = "Changes a process's word of notification bits and returns the new word."
+
+[[request]]
+name = "process"
+type = "ProcessSerialNumber"
+evidence = "mac"
+
+[[request]]
+name = "set"
+type = "u32"
+hex = true
+meaning = "The bits to set."
+evidence = "mac"
+
+[[request]]
+name = "clear"
+type = "u32"
+hex = true
+meaning = "The bits to clear."
+evidence = "mac"
+
+[[reply]]
+name = "bits"
+type = "u32"
+hex = true
+meaning = "The new word."
+evidence = "mac"
+
+[[fact]]
+text = "The new word is `(set & 0x24d01e) | ((~clear | 0xffdb2fe1) & old)`. The first `old` is 0x10."
+evidence = "mac"
+
+[[fact]]
+text = "Each bit asks for one kind of type 21 event, which has the kind in field 64. Bit n is for the kind `1 << n`, and `0x10000 << n` for the kind `0xf100 + n`. The kinds that are known are the [key focus events](format:key-focus-events)."
+evidence = "binary"
+
+[[unknown]]
+text = "What the other bits are for."

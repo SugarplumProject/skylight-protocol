@@ -1,0 +1,51 @@
+id = 29284
+port = "connection"
+summary = "Gets a window's pixels."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "pixels"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "A memory entry. The client maps it for reading and writing."
+evidence = "binary"
+
+[[reply]]
+name = "size"
+type = "u64"
+meaning = "Size in bytes."
+evidence = "inferred"
+
+[[reply]]
+name = "row_bytes"
+type = "u32"
+meaning = "Bytes in a row."
+evidence = "mac"
+
+[[reply]]
+name = "has_alpha"
+type = "u8"
+meaning = "Whether the window has alpha, a boolean."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The caller may not write to the window."
+evidence = "binary"
+
+[[fact]]
+text = "The size is taken to be one 64-bit number, because its high word is 0 in every message."
+evidence = "inferred"
+
+[[fact]]
+text = "0x1400 × 24 is 0x1e000: every window here is a menu bar of 1280×24, with 4 bytes for each pixel."
+evidence = "mac"
+
+[[fact]]
+text = "If the call fails, the client draws nowhere and goes on."
+evidence = "binary"

@@ -1,0 +1,18 @@
+id = 29719
+port = "connection"
+summary = "By the name, asks whether a display is dimmed because it is too hot."
+summary_evidence = "inferred"
+
+[[request]]
+name = "display"
+type = "DisplayId"
+evidence = "mac"
+
+[[reply]]
+name = "limited"
+type = "u8"
+meaning = "1 if it is."
+evidence = "mac"
+
+[[unknown]]
+text = "What a display that does not exist gets."

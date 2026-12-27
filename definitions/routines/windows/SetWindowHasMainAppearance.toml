@@ -1,0 +1,15 @@
+id = 29379
+port = "connection"
+one_way = true
+summary = "Tells the server whether a window looks like the main window."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "main"
+type = "u32"
+meaning = "1 if it does."
+evidence = "mac"

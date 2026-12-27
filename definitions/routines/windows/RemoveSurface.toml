@@ -1,0 +1,23 @@
+id = 29291
+port = "connection"
+status_only = true
+summary = "Removes a surface."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "binary"
+
+[[request]]
+name = "surface"
+type = "SurfaceId"
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The sender may not change the window."
+evidence = "binary"
+
+[[fact]]
+text = "The status is 0 for a surface that the window does not have."
+evidence = "binary"

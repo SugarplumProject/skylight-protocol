@@ -1,0 +1,15 @@
+id = 29672
+port = "connection"
+summary = "Asks whether the display configuration is still the one with this seed."
+
+[[request]]
+name = "seed"
+type = "DisplayChangedSeed"
+meaning = "The seed that the client knows."
+evidence = "mac"
+
+[[reply]]
+name = "current"
+type = "u8"
+meaning = "1 if it is."
+evidence = "mac"

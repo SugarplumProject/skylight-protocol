@@ -1,0 +1,33 @@
+id = 29247
+port = "connection"
+one_way = true
+summary = "Sets or clears tag bits on a list of windows."
+
+[[request]]
+name = "window_count"
+type = "u32"
+count_of = "windows"
+max = 1024
+meaning = "Number of windows. The server takes 0 to 1024."
+evidence = "binary"
+
+[[request]]
+name = "windows"
+type = "WindowId"
+list = true
+evidence = "mac"
+
+[[request]]
+name = "tags"
+type = "WindowTags"
+evidence = "mac"
+
+[[request]]
+name = "clear"
+type = "u32"
+meaning = "0 to set the bits, 1 to clear them."
+evidence = "mac"
+
+[[fact]]
+text = "With no windows the server answers 0 and changes nothing."
+evidence = "binary"

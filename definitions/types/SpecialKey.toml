@@ -1,0 +1,24 @@
+kind = "enum"
+wire = "u32"
+hex = true
+summary = "One of the special keys, 0 to 6."
+evidence = "binary"
+
+[[value]]
+value = 1
+unknown = "Dock registers for it."
+evidence = "mac"
+
+[[value]]
+value = 2
+unknown = "Dock registers for it."
+evidence = "mac"
+
+[[value]]
+value = 0x3e7
+name = "ANY"
+meaning = "Any of them."
+evidence = "binary"
+
+[[unknown]]
+text = "Which key each number is."

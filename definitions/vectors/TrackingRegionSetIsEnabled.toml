@@ -1,0 +1,19 @@
+[[vector]]
+name = "on"
+title = "a region turned on"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 2c000000 00000000 00000000 00000000 a1730000
+00000000 01000000 ca0b0000 00000000 01000000
+"""
+
+[[vector]]
+name = "off"
+title = "a region turned off"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 2c000000 00000000 00000000 00000000 a1730000
+00000000 01000000 dc070000 00000000 00000000
+"""

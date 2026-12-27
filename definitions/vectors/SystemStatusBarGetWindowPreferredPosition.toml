@@ -1,0 +1,27 @@
+[[vector]]
+name = "placed"
+title = "an item that has a position"
+from = "recorded"
+recording = "goal27-mig-status-items"
+request = """
+12110000 24000000 00000000 00000000 00000000 5a720000
+00000000 01000000 23000000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 be720000
+00000000 01000000 00000000 00007643
+"""
+
+[[vector]]
+name = "none"
+title = "an item without one"
+from = "recorded"
+recording = "goal27-mig-status-items"
+request = """
+12110000 24000000 00000000 00000000 00000000 5a720000
+00000000 01000000 45000000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 be720000
+00000000 01000000 00000000 ffff7f7f
+"""

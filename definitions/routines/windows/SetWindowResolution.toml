@@ -1,0 +1,19 @@
+id = 29479
+port = "connection"
+one_way = true
+summary = "Sets the number of pixels per point of a window."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "resolution"
+type = "f32"
+meaning = "Pixels per point."
+evidence = "mac"
+
+[[fact]]
+text = "SkyLight's `SLSSetWindowResolution` sends it. That takes an `f64`."
+evidence = "binary"

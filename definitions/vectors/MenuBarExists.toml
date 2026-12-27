@@ -1,0 +1,12 @@
+[[vector]]
+name = "yes"
+title = "a session with a menu bar"
+from = "recorded"
+recording = "goal27-mig-dock"
+request = """
+12110000 18000000 00000000 00000000 00000000 ba720000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 1e730000
+00000000 01000000 00000000 01000000
+"""

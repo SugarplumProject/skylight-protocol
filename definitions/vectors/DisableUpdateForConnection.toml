@@ -1,0 +1,9 @@
+[[vector]]
+name = "disable"
+title = "holding back updates"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 24000000 00000000 00000000 00000000 34720000
+00000000 01000000 01000000
+"""

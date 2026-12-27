@@ -1,0 +1,21 @@
+[[vector]]
+name = "always"
+title = "a window without an event's time"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 34000000 00000000 00000000 00000000 b9720000
+00000000 01000000 00000000 2ff00200 3f000000 00000000
+00000000
+"""
+
+[[vector]]
+name = "event"
+title = "a window with the time of an event"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 34000000 00000000 00000000 00000000 b9720000
+00000000 01000000 00000000 2ff00200 3f000000 79cb197e
+12000000
+"""

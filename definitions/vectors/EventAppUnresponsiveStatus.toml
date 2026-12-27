@@ -1,0 +1,24 @@
+[[vector]]
+name = "fine"
+title = "an app that is fine"
+from = "recorded"
+recording = "goal27-mig-dock"
+request = """
+12110000 28000000 00000000 00000000 00000000 df720000
+00000000 01000000 00000000 13300100
+"""
+reply = """
+12000000 2c000000 00000000 00000000 00000000 43730000
+00000000 01000000 00000000 00000000 00000000
+"""
+
+[[vector]]
+name = "unknown"
+title = "an app that has not registered yet"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+status = 1001
+request = """
+12110000 28000000 00000000 00000000 00000000 df720000
+00000000 01000000 00000000 2ee00200
+"""

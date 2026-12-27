@@ -1,0 +1,25 @@
+id = 32004
+port = "session"
+summary = "Gets the IOKit service of one unit of a display."
+
+[[request]]
+name = "display"
+type = "DisplayId"
+evidence = "mac"
+
+[[request]]
+name = "unit"
+type = "DisplayUnit"
+evidence = "mac"
+
+[[reply]]
+name = "service"
+type = "port"
+in = "port"
+right = "COPY_SEND"
+meaning = "The IOKit service."
+evidence = "mac"
+
+[[fact]]
+text = "ControlCenter asks."
+evidence = "mac"

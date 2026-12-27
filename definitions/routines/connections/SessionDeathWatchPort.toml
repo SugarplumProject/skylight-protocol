@@ -1,0 +1,12 @@
+id = 29004
+port = "session"
+summary = "Gets a port, by the name one whose death tells the client that the session ended."
+summary_evidence = "inferred"
+
+[[reply]]
+name = "watch"
+type = "port"
+in = "port"
+right = "MAKE_SEND"
+meaning = "The watch port."
+evidence = "mac"

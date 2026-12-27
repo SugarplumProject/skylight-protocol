@@ -1,0 +1,9 @@
+id = 29594
+port = "connection"
+one_way = true
+summary = "Removes a structural region."
+
+[[request]]
+name = "region"
+type = "StructuralRegionId"
+evidence = "mac"

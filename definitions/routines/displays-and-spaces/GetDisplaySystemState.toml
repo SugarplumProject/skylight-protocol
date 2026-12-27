@@ -1,0 +1,31 @@
+id = 32003
+port = "session"
+summary = "Gets the state of all displays, unless the client's cached copy is current."
+
+[[request]]
+name = "seed"
+type = "u64"
+meaning = "Seed of the state that the client has cached, or 0 for none."
+evidence = "mac"
+
+[[reply]]
+name = "state"
+type = "bytes"
+in = "memory"
+meaning = "The [state](format:display-state), 2534 bytes in the recordings. It is empty when the client's copy is current."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "state"
+meaning = "Byte count of `state`."
+evidence = "mac"
+
+[[rule]]
+id = "full-state"
+who = "server"
+level = "MUST NOT"
+text = "send an empty `state` when `seed` is 0"
+why = "A client that never got a full state asks again on every use."
+evidence = "binary"

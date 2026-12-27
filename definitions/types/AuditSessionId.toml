@@ -1,0 +1,9 @@
+kind = "id"
+wire = "u32"
+apple = { name = "au_asid_t", source = "public", where = "bsm/audit.h" }
+summary = "Names the login session's audit session."
+evidence = "inferred"
+
+[[fact]]
+text = "It was 100006 in the recordings, and 100007 in `goal27-mig-dock`. In [CopySessionClientDictionary] the reply's `kCGSSessionAuditIDKey` repeats it."
+evidence = "mac"

@@ -1,0 +1,27 @@
+id = 29274
+port = "connection"
+summary = "Gets how far from the right end of the bar a status item wants to be."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "position"
+type = "f32"
+meaning = "In points, or the largest `f32` for none."
+evidence = "mac"
+
+[[error]]
+code = 1001
+when = "The window does not exist, or is no status item."
+evidence = "binary"
+
+[[fact]]
+text = "AppKit asks each time the item moved."
+evidence = "mac"
+
+[[fact]]
+text = "The server checks that the client has a right to the window."
+evidence = "binary"

@@ -1,0 +1,13 @@
+id = 29394
+port = "connection"
+one_way = true
+summary = "Detaches a window from its parent."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[fact]]
+text = "Clients also send it for a window that has no parent."
+evidence = "mac"

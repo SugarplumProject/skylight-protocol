@@ -1,0 +1,30 @@
+id = 29831
+port = "session"
+status_only = true
+summary = "Switches an event tap on or off."
+
+[[request]]
+name = "tap"
+type = "u32"
+counted = false
+meaning = "The id of the tap, or 0 for every tap in every chain."
+evidence = "binary"
+
+[[request]]
+name = "enable"
+type = "u32"
+meaning = "0 to switch it off, else on. All 32 bits are read."
+evidence = "binary"
+
+[[error]]
+code = 1007
+when = "There is no such tap."
+evidence = "binary"
+
+[[fact]]
+text = "`CGEventTapEnable` sends it."
+evidence = "inferred"
+
+[[fact]]
+text = "The tap may be another client's."
+evidence = "binary"

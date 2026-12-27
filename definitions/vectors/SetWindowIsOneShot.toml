@@ -1,0 +1,9 @@
+[[vector]]
+name = "on"
+title = "a window that gets the attribute"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 28000000 00000000 00000000 00000000 48720000
+00000000 01000000 39000000 01000000
+"""

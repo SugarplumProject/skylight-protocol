@@ -1,0 +1,21 @@
+id = 29471
+port = "connection"
+summary = "Turns on notifications about a window being covered."
+summary_evidence = "inferred"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "enable"
+type = "u32"
+meaning = "1 to turn them on."
+evidence = "mac"
+
+[[reply]]
+name = "covered"
+type = "u8"
+meaning = "Probably whether the window is covered now."
+evidence = "inferred"

@@ -1,0 +1,9 @@
+[[vector]]
+name = "mask"
+title = "the one mask that was recorded"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 2c000000 00000000 00000000 00000000 9e730000
+00000000 01000000 ca0b0000 00000000 34004004
+"""

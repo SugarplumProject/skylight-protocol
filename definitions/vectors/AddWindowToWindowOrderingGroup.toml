@@ -1,0 +1,9 @@
+[[vector]]
+name = "child"
+title = "a child window above its parent"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 2c000000 00000000 00000000 00000000 d1720000
+00000000 01000000 47000000 01000000 3f000000
+"""

@@ -1,0 +1,11 @@
+id = 29807
+port = "session"
+summary = "Gets the [shared page](format:shared-pages) of realtime display info."
+
+[[reply]]
+name = "info"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "The page, a memory entry."
+evidence = "mac"

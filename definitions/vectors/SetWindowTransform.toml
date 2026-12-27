@@ -1,0 +1,21 @@
+[[vector]]
+name = "start"
+title = "the start of the opening animation"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 44000000 00000000 00000000 00000000 31720000
+00000000 01000000 00000008 00000000 3f000000 00007a44
+00000000 00000000 00007a44 60ec8ec8 803068c8
+"""
+
+[[vector]]
+name = "end"
+title = "the identity, which ends the animation"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 44000000 00000000 00000000 00000000 31720000
+00000000 01000000 00000008 00000000 3f000000 0000803f
+00000000 00000000 0000803f 00000000 00000000
+"""

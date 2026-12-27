@@ -1,0 +1,13 @@
+[[vector]]
+name = "current"
+title = "a seed that is current"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 24000000 00000000 00000000 00000000 e8730000
+00000000 01000000 04000000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 4c740000
+00000000 01000000 00000000 01aaaaaa
+"""

@@ -1,0 +1,78 @@
+kind = "flags"
+wire = "u32"
+hex = true
+summary = "Which windows [CopyWindowsWithOptionsAndTags] lists."
+evidence = "binary"
+
+[[value]]
+bit = 0
+name = "NOT_ORDERED_IN"
+meaning = "Also windows that are not ordered in."
+evidence = "binary"
+
+[[value]]
+bit = 1
+name = "STICKY"
+meaning = "Also sticky windows."
+evidence = "binary"
+
+[[value]]
+bit = 2
+unknown = "Also one more kind of window that is not ordered in."
+evidence = "binary"
+
+[[value]]
+bit = 3
+name = "PARENTS"
+meaning = "Also the parent of a window with tag bit 7."
+evidence = "binary"
+
+[[value]]
+bit = 4
+name = "TAG_36"
+meaning = "Also windows with tag bit 36."
+evidence = "binary"
+
+[[value]]
+bit = 5
+name = "DESKTOP_ICONS"
+meaning = "Also windows at the level of the desktop icons."
+evidence = "binary"
+
+[[value]]
+bit = 6
+meaning = "Keep the windows on which the connection has a first kind of right, instead of those it owns."
+evidence = "binary"
+
+[[value]]
+bit = 7
+meaning = "The same for a second kind of right."
+evidence = "binary"
+
+[[value]]
+bit = 8
+meaning = "The same for a third kind of right."
+evidence = "binary"
+
+[[value]]
+bit = 9
+name = "TAG_44"
+meaning = "Also windows with tag bit 44, which also need 0x2."
+evidence = "binary"
+
+[[value]]
+bit = 10
+name = "ALL_SET"
+meaning = "A window needs all bits of the first mask, not one."
+evidence = "binary"
+
+[[value]]
+bit = 11
+name = "ANY_CLEAR"
+meaning = "A window is dropped if it has all bits of the second mask, not one."
+evidence = "binary"
+
+[[value]]
+bit = 31
+meaning = "Windows with tag bit 49 need no owner or right."
+evidence = "binary"

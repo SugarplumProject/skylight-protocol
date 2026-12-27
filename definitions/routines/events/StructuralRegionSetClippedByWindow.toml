@@ -1,0 +1,15 @@
+id = 29599
+port = "connection"
+one_way = true
+summary = "By the name, clips a structural region to its window."
+summary_evidence = "inferred"
+
+[[request]]
+name = "region"
+type = "StructuralRegionId"
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = "Our server reads it as a window id."
+evidence = "inferred"
