@@ -1,0 +1,25 @@
+[[vector]]
+name = "app"
+title = "an app with the keys"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 18000000 00000000 00000000 00000000 9b720000
+"""
+reply = """
+12000000 30000000 00000000 00000000 00000000 ff720000
+00000000 01000000 00000000 00000000 2ff00200 01aaaaaa
+"""
+
+[[vector]]
+name = "none"
+title = "no process"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 18000000 00000000 00000000 00000000 9b720000
+"""
+reply = """
+12000000 30000000 00000000 00000000 00000000 ff720000
+00000000 01000000 00000000 00000000 13300100 00aaaaaa
+"""

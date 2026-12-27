@@ -1,0 +1,10 @@
+[[vector]]
+name = "set"
+title = "two tag bits set on one window"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 34000000 00000000 00000000 00000000 3f720000
+00000000 01000000 01000000 38000000 00000800 00200000
+00000000
+"""

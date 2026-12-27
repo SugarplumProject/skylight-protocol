@@ -1,0 +1,14 @@
+[[vector]]
+name = "layout"
+title = "a keyboard layout, of which only the start is here"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+cut = true
+request = """
+00110080 38000000 00000000 00000000 00000000 f2720000
+01000000 00000000 00000000 01010001 a8130000 00000000
+01000000 a8130000
+"""
+request_memory = ["""
+02100001 ec000000
+"""]

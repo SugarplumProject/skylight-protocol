@@ -1,0 +1,9 @@
+[[vector]]
+name = "key"
+title = "a window that looks like the key window"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 28000000 00000000 00000000 00000000 c2720000
+00000000 01000000 3f000000 01000000
+"""

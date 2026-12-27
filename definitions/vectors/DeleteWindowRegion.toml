@@ -1,0 +1,10 @@
+[[vector]]
+name = "drag"
+title = "the region that drags the window"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 3c000000 00000000 00000000 00000000 ab720000
+00000000 01000000 38000000 00000000 0f000000 6b506b67
+44726167 52656769 6f6e0000
+"""

@@ -1,0 +1,9 @@
+[[vector]]
+name = "clear"
+title = "a surface that is not opaque"
+from = "recorded"
+recording = "goal27-mig-dock"
+request = """
+00110000 2c000000 00000000 00000000 00000000 78720000
+00000000 01000000 44000000 09100000 00000000
+"""

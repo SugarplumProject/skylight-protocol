@@ -1,0 +1,13 @@
+[[vector]]
+name = "empty"
+title = "the user Space, which has an empty name"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 28000000 00000000 00000000 00000000 5d730000
+00000000 01000000 01000000 00000000
+"""
+reply = """
+12000000 30000000 00000000 00000000 00000000 c1730000
+00000000 01000000 00000000 aaaaaaaa 01000000 00aaaaaa
+"""

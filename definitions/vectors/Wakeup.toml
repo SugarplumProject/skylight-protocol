@@ -1,0 +1,8 @@
+[[vector]]
+name = "wakeup"
+title = "a wakeup"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+message = """
+13001300 18000000 00000000 00000000 00000000 00000000
+"""

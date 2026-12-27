@@ -1,0 +1,21 @@
+[[vector]]
+name = "keep"
+title = "a click that does not activate the app"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 44000000 00000000 00000000 00000000 b8720000
+00000000 01000000 00000000 33300300 00000000 00000000
+40000000 cf2bcab7 0e000000 00000000 00000000
+"""
+
+[[vector]]
+name = "activate"
+title = "a click that activates it"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 44000000 00000000 00000000 00000000 b8720000
+00000000 01000000 00000000 2ff00200 00000000 01000000
+3f000000 cbc8aa91 0f000000 00000000 0a000000
+"""

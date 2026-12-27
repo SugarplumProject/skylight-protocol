@@ -1,0 +1,9 @@
+[[vector]]
+name = "bar"
+title = "a window that goes to the level of the menu bar"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 28000000 00000000 00000000 00000000 1c720000
+00000000 01000000 39000000 18000000
+"""

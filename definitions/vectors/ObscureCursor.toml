@@ -1,0 +1,13 @@
+[[vector]]
+name = "typing"
+title = "an app in which the user types"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 24000000 00000000 00000000 00000000 7a740000
+00000000 01000000 93370000
+"""
+reply = """
+12000000 24000000 00000000 00000000 00000000 de740000
+00000000 01000000 00000000
+"""

@@ -1,0 +1,9 @@
+[[vector]]
+name = "registered"
+title = "a color space that an app registered"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 28000000 00000000 00000000 00000000 0c730000
+00000000 01000000 39000000 e36ea07b
+"""

@@ -1,0 +1,17 @@
+[[vector]]
+name = "vm"
+title = "the devices of the reference VM. The list describes the hardware, so only its start is here"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+cut = true
+request = """
+12110000 18000000 00000000 00000000 00000000 d7730000
+"""
+reply = """
+12000080 38000000 00000000 00000000 00000000 3b740000
+01000000 00000000 00000000 00010001 3b030000 00000000
+01000000 3b030000
+"""
+reply_memory = ["""
+62706c69 73743030
+"""]

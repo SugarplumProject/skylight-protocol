@@ -1,0 +1,12 @@
+[[vector]]
+name = "normal"
+title = "a cursor of the normal size"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 18000000 00000000 00000000 00000000 97720000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 fb720000
+00000000 01000000 00000000 0000803f
+"""

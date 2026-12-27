@@ -1,0 +1,14 @@
+[[vector]]
+name = "margin"
+title = "a window with a margin of 4 points"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110080 3c000000 00000000 00000000 00000000 f1720000
+01000000 00000000 00000000 01010001 24000000 00000000
+01000000 3f000000 24000000
+"""
+request_memory = ["""
+00000080 02000000 fcffffff 04000000 fcffffff 4e020000
+e0010000 02000000 ffffff7f
+"""]

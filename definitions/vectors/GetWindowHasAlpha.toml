@@ -1,0 +1,27 @@
+[[vector]]
+name = "yes"
+title = "a window with an alpha channel"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 24000000 00000000 00000000 00000000 4e720000
+00000000 01000000 3a000000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 b2720000
+00000000 01000000 00000000 01aaaaaa
+"""
+
+[[vector]]
+name = "no"
+title = "a window without an alpha channel"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+12110000 24000000 00000000 00000000 00000000 4e720000
+00000000 01000000 39000000
+"""
+reply = """
+12000000 28000000 00000000 00000000 00000000 b2720000
+00000000 01000000 00000000 00aaaaaa
+"""

@@ -1,0 +1,25 @@
+[[vector]]
+name = "level"
+title = "the operation that sets a window's level, here to 23"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110080 44000000 00000000 00000000 00000000 bd730000
+01000000 00000000 00000000 01010001 00000000 00000000
+01000000 06000000 06103810 17ffaaaa 00000000
+"""
+request_memory = [""]
+
+[[vector]]
+name = "item"
+title = "the operation that makes a window a status item"
+from = "recorded"
+recording = "goal27-mig-status-items"
+request = """
+00110080 78000000 00000000 00000000 00000000 bd730000
+01000000 00000000 00000000 01010001 00000000 00000000
+01000000 3a000000 3a104220 03e80224 00000046 46464646
+4646462d 46464646 2d464646 462d4646 46462d46 46464646
+46464646 46464610 51100548 ffff7f7f 00ffaaaa 00000000
+"""
+request_memory = [""]

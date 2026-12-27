@@ -1,0 +1,9 @@
+[[vector]]
+name = "window"
+title = "TextEdit's window"
+from = "recorded"
+recording = "goal27-mig-paired-3"
+request = """
+00110000 28000000 00000000 00000000 00000000 43720000
+00000000 01000000 38000000 deff5cee
+"""
