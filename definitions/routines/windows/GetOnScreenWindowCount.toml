@@ -1,0 +1,15 @@
+id = 29268
+port = "connection"
+summary = "Counts the windows that are ordered in."
+
+[[request]]
+name = "connection"
+type = "ConnectionId"
+meaning = "The owner, or 0 for all connections."
+evidence = "binary"
+
+[[reply]]
+name = "count"
+type = "u32"
+meaning = "0 for an unknown connection."
+evidence = "binary"

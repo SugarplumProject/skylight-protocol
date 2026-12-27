@@ -1,0 +1,24 @@
+kind = "enum"
+wire = "u32"
+summary = "One of the rights to a window, which different connections can have."
+evidence = "binary"
+other_values = "Refused with status 1000."
+other_values_evidence = "binary"
+
+[[value]]
+value = 1
+meaning = "The owner's."
+evidence = "binary"
+
+[[value]]
+value = 2
+unknown = "Has a holder of its own in the window's record. It is the owner's when that is empty."
+evidence = "binary"
+
+[[value]]
+value = 4
+unknown = "Has a holder of its own in the window's record. It is the owner's when that is empty."
+evidence = "binary"
+
+[[unknown]]
+text = "What rights 2 and 4 allow, and what sets their holders."

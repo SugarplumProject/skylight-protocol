@@ -1,0 +1,15 @@
+id = 29452
+port = "connection"
+one_way = true
+summary = "Sets a window's color space."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "color_space"
+type = "ColorSpaceId"
+meaning = "The color space, from [RegisterColorSpace]."
+evidence = "mac"

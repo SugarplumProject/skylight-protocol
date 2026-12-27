@@ -1,0 +1,24 @@
+id = 29817
+port = "session"
+one_way = true
+summary = "Shows the cursor again after `HideCursor` (29816, not recorded)."
+
+[[request]]
+name = "connection"
+type = "ConnectionId"
+meaning = "The sender's in the recordings."
+evidence = "mac"
+
+[[request]]
+name = "reset"
+type = "u8"
+meaning = "1 to set the count to 0 and show the cursor, 0 to take one off a count above 0."
+evidence = "binary"
+
+[[fact]]
+text = "The server counts the hides of each connection."
+evidence = "binary"
+
+[[fact]]
+text = "Nothing happens for connection 0 or one that does not exist. The status is always 0."
+evidence = "binary"

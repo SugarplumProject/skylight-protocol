@@ -1,0 +1,9 @@
+id = 29374
+port = "connection"
+summary = "Gets whether the menu bar hides itself."
+
+[[reply]]
+name = "hides"
+type = "u8"
+meaning = "1 if it does."
+evidence = "mac"

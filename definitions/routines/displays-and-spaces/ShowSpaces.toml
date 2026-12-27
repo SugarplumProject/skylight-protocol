@@ -1,0 +1,28 @@
+id = 29522
+port = "connection"
+one_way = true
+summary = "Shows Spaces over the current one."
+
+[[request]]
+name = "spaces"
+type = "SpaceId"
+in = "memory"
+list = true
+counted = true
+meaning = "One Space in the recordings."
+evidence = "mac"
+
+[[request]]
+name = "count"
+type = "u32"
+count_of = "spaces"
+meaning = "Number of Spaces, not of bytes."
+evidence = "mac"
+
+[[fact]]
+text = "The number is the size of the memory divided by 8, without the remainder."
+evidence = "binary"
+
+[[fact]]
+text = "The status is 0, and a Space that does not exist is passed over."
+evidence = "binary"

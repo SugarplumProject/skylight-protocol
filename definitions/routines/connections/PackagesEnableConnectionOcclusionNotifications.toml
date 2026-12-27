@@ -1,0 +1,19 @@
+id = 29470
+port = "connection"
+summary = "Turns on notifications about windows being covered."
+summary_evidence = "inferred"
+
+[[request]]
+name = "enable"
+type = "u8"
+meaning = "1 to turn them on, 0 to turn them off."
+evidence = "binary"
+
+[[reply]]
+type = "u8"
+unknown = ""
+evidence = "mac"
+
+[[fact]]
+text = "The server clears bit 0 of the connection's flag byte and ORs the byte into it, so another value than 0 or 1 would set other bits."
+evidence = "binary"

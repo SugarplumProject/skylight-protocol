@@ -1,0 +1,13 @@
+kind = "id"
+wire = "i32"
+summary = "Names one taking of the keys."
+evidence = "mac"
+
+[life]
+made_by = "The server, in the reply to [StealKeyFocusReturningID]."
+ends_with = "[ReleaseKeyFocusWithID]."
+evidence = "binary"
+
+[[fact]]
+text = "Ids count up from 101, and start there again after the largest `i32`."
+evidence = "binary"

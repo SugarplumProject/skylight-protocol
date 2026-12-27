@@ -1,0 +1,13 @@
+id = 29246
+port = "connection"
+summary = "Gets a window's tag bits."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "tags"
+type = "WindowTags"
+evidence = "mac"

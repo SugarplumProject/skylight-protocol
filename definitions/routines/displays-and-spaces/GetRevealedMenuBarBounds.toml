@@ -1,0 +1,18 @@
+id = 29568
+port = "connection"
+summary = "Gets where the menu bar of a Space is when it is shown."
+
+[[request]]
+name = "space"
+type = "SpaceId"
+evidence = "mac"
+
+[[reply]]
+name = "bounds"
+type = "Rect"
+meaning = "In points of the desktop."
+evidence = "mac"
+
+[[fact]]
+text = "For a Space that does not exist the status is 0 as well, with `CGRectNull`."
+evidence = "binary"

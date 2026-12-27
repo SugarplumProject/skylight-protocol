@@ -1,0 +1,22 @@
+# The recordings, each with its counts in counts/NAME.toml. `files` are the names of their folders. They are private, so only
+# somebody who has them can run `protospec.py verify`.
+
+[paired]
+files = ["goal27-mig-paired", "goal27-mig-paired-2", "goal27-mig-paired-3", "goal27-mig-paired-nohost"]
+recorded = 2026-12-21
+about = "Four runs of one scenario with Calculator and TextEdit."
+
+[menu3]
+files = ["goal27-mig-menu3"]
+recorded = 2026-12-23
+about = "Calculator's View menu, opened and closed three times by mouse."
+
+[dock]
+files = ["goal27-mig-dock"]
+recorded = 2026-12-25
+about = "Dock restarted twice, an app launched and another activated from it, and the app switcher opened with Command-Tab."
+
+[status-items]
+files = ["goal27-mig-status-items"]
+recorded = 2026-12-25
+about = "SystemUIServer and ControlCenter restarted, and the menus of their items opened."

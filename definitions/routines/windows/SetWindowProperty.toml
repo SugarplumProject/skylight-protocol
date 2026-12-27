@@ -1,0 +1,34 @@
+id = 29248
+port = "connection"
+one_way = true
+summary = "Sets a named property of a window."
+
+[[request]]
+name = "value"
+type = "PropertyList"
+in = "memory"
+evidence = "mac"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "key"
+type = "str"
+max = 128
+counted = true
+meaning = "The property's name."
+evidence = "mac"
+
+[[request]]
+name = "value_size"
+type = "u32"
+size_of = "value"
+meaning = "Byte count of `value`."
+evidence = "mac"
+
+[[fact]]
+text = "The value of `kCGSWindowTitle` is a string, and that of `FadeDuration` a number. The other recorded keys have booleans."
+evidence = "mac"

@@ -1,0 +1,33 @@
+kind = "enum"
+wire = "i32"
+summary = "What kind of Space it is."
+evidence = "binary"
+
+[[value]]
+value = 0
+name = "USER"
+meaning = "A user Space, which the user can switch to."
+evidence = "mac"
+
+[[value]]
+value = 1
+unknown = "[SpaceCreate] takes it."
+evidence = "binary"
+
+[[value]]
+value = 2
+name = "SYSTEM"
+meaning = "A Space of the system."
+evidence = "binary"
+
+[[value]]
+value = 3
+name = "CONNECTION"
+meaning = "A Space that a connection made and that goes with it."
+evidence = "binary"
+
+[[value]]
+value = 4
+name = "FULL_SCREEN"
+meaning = "The Space of a full-screen app."
+evidence = "binary"

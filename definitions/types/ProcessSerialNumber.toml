@@ -1,0 +1,29 @@
+kind = "struct"
+counted = false
+apple = { name = "ProcessSerialNumber", source = "public", where = "MacTypes.h" }
+summary = "Names an app: the \"psn\"."
+evidence = "public"
+
+[[field]]
+name = "high"
+type = "u32"
+meaning = "Apple's name is `highLongOfPSN`."
+evidence = "public"
+
+[[field]]
+name = "low"
+type = "u32"
+meaning = "Apple's name is `lowLongOfPSN`."
+evidence = "public"
+
+[[fact]]
+text = "The high word was 0 in every message."
+evidence = "mac"
+
+[[fact]]
+text = "0:0 is no process (`kNoProcess`), and 0:2 the sender itself (`kCurrentProcess`)."
+evidence = "public"
+
+[life]
+made_by = "The client, in [CreateApplication]. LaunchServices can reserve one for a process before that."
+evidence = "mac"

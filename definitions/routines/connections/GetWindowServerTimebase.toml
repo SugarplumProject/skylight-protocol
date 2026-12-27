@@ -1,0 +1,16 @@
+id = 29863
+port = "session"
+summary = "Gets the factor that turns the server's times into nanoseconds."
+summary_evidence = "inferred"
+
+[[reply]]
+name = "numerator"
+type = "u32"
+meaning = "The number to multiply with."
+evidence = "mac"
+
+[[reply]]
+name = "denominator"
+type = "u32"
+meaning = "The number to divide by."
+evidence = "mac"

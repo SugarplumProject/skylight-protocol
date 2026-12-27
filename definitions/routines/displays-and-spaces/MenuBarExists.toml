@@ -1,0 +1,21 @@
+id = 29370
+port = "connection"
+summary = "Gets whether the session has a menu bar."
+
+[[reply]]
+name = "exists"
+type = "u32"
+meaning = "1 if it has one. It is a byte of the session's state."
+evidence = "mac"
+
+[[rule]]
+id = "has-bar"
+who = "server"
+level = "SHOULD"
+text = "answer 1 once it draws a menu bar"
+why = "SystemUIServer waits for that before it loads its menu extras. What it does without one is not known."
+evidence = "mac"
+
+[[fact]]
+text = "SystemUIServer waits for a menu bar before it loads its [menu extras](note:status-items)."
+evidence = "mac"

@@ -1,0 +1,18 @@
+id = 29571
+port = "connection"
+summary = "Gets the managed display that a window is on."
+summary_evidence = "inferred"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "display"
+type = "DisplayUuid"
+evidence = "mac"
+
+[[fact]]
+text = "Only the name says that it is about the window's display."
+evidence = "inferred"

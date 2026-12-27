@@ -1,0 +1,22 @@
+id = 29567
+port = "connection"
+one_way = true
+summary = "Says on which display the menu bar in use is."
+
+[[request]]
+name = "display"
+type = "str"
+max = 128
+counted = true
+meaning = "The display's UUID as text. All F is the main display."
+evidence = "mac"
+
+[[request]]
+name = "time"
+type = "HostTime"
+meaning = "When."
+evidence = "inferred"
+
+[[fact]]
+text = "Calculator sends it when it opens a menu."
+evidence = "mac"

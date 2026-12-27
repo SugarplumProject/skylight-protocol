@@ -1,0 +1,28 @@
+id = 29338
+port = "connection"
+status_only = true
+summary = "Gives back the keys that one [StealKeyFocusReturningID] took. They stay with the connection until its last id is released."
+
+[[request]]
+name = "id"
+type = "KeyFocusId"
+evidence = "mac"
+
+[[error]]
+code = -600
+when = "The sender has no application."
+evidence = "binary"
+
+[[error]]
+code = -50
+when = "The id is 0."
+evidence = "binary"
+
+[[error]]
+code = 1010
+when = "There is no such id."
+evidence = "binary"
+
+[[fact]]
+text = "There is no check of who asks. Any connection may release any id."
+evidence = "binary"

@@ -1,0 +1,33 @@
+id = 29679
+port = "connection"
+one_way = true
+summary = "Says that a window may cover others without counting as something that hides them."
+summary_evidence = "inferred"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "trusted"
+type = "u8"
+meaning = "Whether the window is trusted."
+evidence = "mac"
+
+[[error]]
+code = 1001
+when = "The window does not exist."
+evidence = "binary"
+
+[[error]]
+code = 1002
+when = "The process does not have the entitlement."
+evidence = "binary"
+
+[[fact]]
+text = "Dock said it of one of its windows each time it started."
+evidence = "mac"
+
+[[unknown]]
+text = "What it changes."

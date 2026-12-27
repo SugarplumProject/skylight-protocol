@@ -1,0 +1,26 @@
+id = 29426
+port = "connection"
+one_way = true
+summary = "Gives the server the table that turns key codes into characters."
+
+[[request]]
+name = "layout"
+type = "bytes"
+in = "memory"
+meaning = "A keyboard layout: `uchr` data, as `UCKeyTranslate` reads it. It was 5032 bytes in the recordings."
+evidence = "binary"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "layout"
+meaning = "Byte count of `layout`."
+evidence = "mac"
+
+[[fact]]
+text = "Empty memory clears the table."
+evidence = "binary"
+
+[[fact]]
+text = "The server keeps one table for the session, whichever client sent it, and fills the character fields of key events from it. [Key characters](note:key-characters) has the rules."
+evidence = "binary"

@@ -1,0 +1,30 @@
+id = 29382
+port = "connection"
+summary = "Reads a property of a connection."
+
+[[request]]
+name = "connection"
+type = "ConnectionId"
+evidence = "mac"
+
+[[request]]
+name = "key"
+type = "str"
+max = 128
+counted = true
+meaning = "The property's name."
+evidence = "mac"
+
+[[reply]]
+name = "value"
+type = "PropertyList"
+in = "memory"
+meaning = "The property's value. It was empty in the recordings."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "value"
+meaning = "Byte count of `value`."
+evidence = "mac"

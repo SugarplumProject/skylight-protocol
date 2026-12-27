@@ -1,0 +1,67 @@
+id = 29483
+port = "connection"
+status_only = true
+summary = "Registers the process as an app."
+
+[[request]]
+name = "process"
+type = "ProcessSerialNumber"
+evidence = "mac"
+
+[[request]]
+name = "session"
+type = "AuditSessionId"
+evidence = "inferred"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[request]]
+name = "pid"
+type = "i32"
+meaning = "The process id."
+evidence = "mac"
+
+[[request]]
+name = "name"
+type = "str"
+max = 128
+counted = false
+meaning = "The app's name."
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"
+
+[[error]]
+code = -50
+when = "`process` is registered already, also by the same connection."
+evidence = "binary"
+
+[[error]]
+code = -108
+when = "`process` is 0:0."
+evidence = "binary"
+
+[[fact]]
+text = "LaunchServices can reserve a serial number for a process id, and then no other process gets it. One that nobody reserved goes to whoever asks first."
+evidence = "binary"

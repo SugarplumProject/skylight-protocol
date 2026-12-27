@@ -1,0 +1,10 @@
+id = 29803
+port = "session"
+summary = "Gets the server's debug option bits."
+summary_evidence = "inferred"
+
+[[reply]]
+name = "options"
+type = "u32"
+meaning = "The bits."
+evidence = "mac"

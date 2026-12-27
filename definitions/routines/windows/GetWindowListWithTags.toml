@@ -1,0 +1,69 @@
+id = 29266
+port = "connection"
+summary = "Lists windows by owner and tag bits."
+
+[[request]]
+name = "connection"
+type = "ConnectionId"
+meaning = "The owner, or 0 for all connections."
+evidence = "binary"
+
+[[request]]
+name = "max"
+type = "u32"
+meaning = "The most windows to return. The server returns at most 1024."
+evidence = "binary"
+
+[[request]]
+name = "on_screen"
+type = "u8"
+meaning = "A boolean: 1 for windows on screen, 0 for the others only."
+evidence = "binary"
+
+[[request]]
+name = "any_set"
+type = "WindowTags"
+meaning = "At least one of these bits must be set, or 0 for any window."
+evidence = "binary"
+
+[[request]]
+name = "any_clear"
+type = "WindowTags"
+meaning = "At least one of these bits must be clear, or 0 for any window."
+evidence = "binary"
+
+[[reply]]
+name = "count"
+type = "u32"
+count_of = "windows"
+max = 1024
+meaning = "Number of windows."
+evidence = "binary"
+
+[[reply]]
+name = "windows"
+type = "WindowId"
+list = true
+meaning = "Front to back."
+evidence = "mac"
+
+[[reply]]
+name = "count_again"
+type = "u32"
+meaning = "The number of windows again."
+evidence = "binary"
+
+[[fact]]
+text = "The windows on screen come front to back: a child window is ahead of its parent, in the order that [GetWindowOrderingGroup] gives."
+evidence = "mac"
+
+[[fact]]
+text = "The number never exceeds `max`, so a client cannot tell that windows were left out."
+evidence = "binary"
+
+[[fact]]
+text = "In the recordings each one follows a [GetOnScreenWindowCount], whose count it passes as `max`."
+evidence = "mac"
+
+[[unknown]]
+text = "The order of the windows that are not on screen."

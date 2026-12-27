@@ -1,0 +1,20 @@
+id = 29832
+port = "session"
+summary = "Asks whether an event tap is on."
+
+[[request]]
+name = "tap"
+type = "u32"
+meaning = "The id of the tap."
+evidence = "binary"
+
+[[reply]]
+name = "enabled"
+type = "u32"
+meaning = "1 if it is on, else 0."
+evidence = "binary"
+
+[[error]]
+code = 1007
+when = "There is no such tap."
+evidence = "binary"

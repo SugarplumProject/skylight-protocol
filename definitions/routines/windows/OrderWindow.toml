@@ -1,0 +1,34 @@
+id = 29210
+port = "connection"
+status_only = true
+summary = "Orders one window in or out."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "mode"
+type = "OrderMode"
+evidence = "mac"
+
+[[request]]
+name = "against"
+type = "WindowId"
+counted = true
+meaning = "The window that it is placed against, or 0 for none."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The window does not exist, or the sender may not order it."
+evidence = "binary"
+
+[[fact]]
+text = "If the connection has a certain transaction open, the order is put in it instead."
+evidence = "binary"
+
+[[fact]]
+text = "Calculator closes a menu with it. Before that it sets the window's properties `FadeOnOrderOut` and `FadeDuration`, and it orders the window out twice, about 240 ms apart."
+evidence = "mac"

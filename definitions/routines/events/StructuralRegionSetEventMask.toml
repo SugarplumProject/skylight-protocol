@@ -1,0 +1,14 @@
+id = 29598
+port = "connection"
+one_way = true
+summary = "Sets the event types a structural region wants."
+
+[[request]]
+name = "region"
+type = "StructuralRegionId"
+evidence = "mac"
+
+[[request]]
+name = "mask"
+type = "EventMask"
+evidence = "mac"

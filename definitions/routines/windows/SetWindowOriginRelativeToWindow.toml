@@ -1,0 +1,47 @@
+id = 29386
+port = "connection"
+one_way = true
+summary = "Moves a window to a place that is given from the top left of another window."
+summary_evidence = "binary"
+
+[[request]]
+name = "reference"
+type = "WindowId"
+meaning = "The other window."
+evidence = "binary"
+
+[[request]]
+name = "window"
+type = "WindowId"
+meaning = "The window that moves."
+evidence = "binary"
+
+[[request]]
+name = "x"
+type = "f32"
+meaning = "From the origin of `reference`, in points."
+evidence = "binary"
+
+[[request]]
+name = "y"
+type = "f32"
+meaning = "From the origin of `reference`, in points."
+evidence = "binary"
+
+[[request]]
+name = "attach"
+type = "u32"
+meaning = "Not 0 also makes `reference` the movement parent of `window`. All 32 bits are read."
+evidence = "binary"
+
+[[fact]]
+text = "If there is no `reference`, the place is counted from the desktop's origin. If there is no `window`, nothing happens."
+evidence = "binary"
+
+[[fact]]
+text = "The sender needs the right to change `window`, but not `reference`."
+evidence = "binary"
+
+[[fact]]
+text = "With `attach` and a `reference` of 0, the window is detached from its movement parent ([AddWindowToWindowMovementGroup])."
+evidence = "binary"

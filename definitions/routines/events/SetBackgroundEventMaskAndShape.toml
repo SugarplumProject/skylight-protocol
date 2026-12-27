@@ -1,0 +1,57 @@
+id = 29253
+port = "connection"
+one_way = true
+summary = "Asks for events wherever the app's own windows are: on the whole screen, or only [inside a shape](note:background-events)."
+
+[[request]]
+name = "shape"
+type = "Region"
+in = "memory"
+meaning = "In desktop coordinates."
+evidence = "inferred"
+
+[[request]]
+name = "mask"
+type = "EventMask"
+evidence = "mac"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "shape"
+meaning = "Byte count of `shape`."
+evidence = "mac"
+
+[[request]]
+name = "sets_shape"
+type = "u8"
+meaning = "Whether the request sets the shape, a boolean."
+evidence = "binary"
+
+[[fact]]
+text = "`SLSSetBackgroundEventMask` sends it to change the mask alone, `SLSSetBackgroundEventMaskAndShape` to change both."
+evidence = "binary"
+
+[[fact]]
+text = "With `sets_shape` 0 the connection keeps the shape it has, and the shape in the request is not read. With 1 the shape replaces it, and no bytes leave the connection without one."
+evidence = "binary"
+
+[[fact]]
+text = "A connection without a shape gets the events of the whole screen."
+evidence = "inferred"
+
+[[fact]]
+text = "A zero mask does not forget the shape."
+evidence = "binary"
+
+[[fact]]
+text = "Three kinds of shape were recorded: the whole 1280×800 screen, one point along its left and right edges, and one point along part of its top edge. That is why the coordinates are taken to be the desktop's."
+evidence = "mac"
+
+[[fact]]
+text = "`sets_shape` was 1 with every shape. It was also 1 in requests with no shape and a zero mask."
+evidence = "mac"
+
+[[fact]]
+text = "The requests with `sets_shape` 0 set mask 0x4000014, and 0 again 30 to 350 ms later."
+evidence = "mac"

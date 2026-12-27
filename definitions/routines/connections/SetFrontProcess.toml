@@ -1,0 +1,21 @@
+id = 29318
+port = "connection"
+status_only = true
+summary = "Makes a process the front one."
+
+[[request]]
+name = "process"
+type = "ProcessSerialNumber"
+evidence = "binary"
+
+[[request]]
+type = "u32"
+unknown = "Options."
+evidence = "mac"
+
+[[request]]
+name = "window"
+type = "i32"
+counted = true
+meaning = "A window number."
+evidence = "binary"

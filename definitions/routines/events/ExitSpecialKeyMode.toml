@@ -1,0 +1,17 @@
+id = 29348
+port = "connection"
+one_way = true
+summary = "Ends the mode that a special key is in."
+
+[[request]]
+name = "key"
+type = "SpecialKey"
+evidence = "binary"
+
+[[fact]]
+text = "Dock sends it as the app switcher closes."
+evidence = "mac"
+
+[[fact]]
+text = "The status is 0, whatever the server makes of it."
+evidence = "binary"

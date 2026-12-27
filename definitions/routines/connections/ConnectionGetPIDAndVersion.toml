@@ -1,0 +1,19 @@
+id = 29801
+port = "session"
+summary = "Gets the process behind a connection id."
+
+[[request]]
+name = "connection"
+type = "ConnectionId"
+evidence = "mac"
+
+[[reply]]
+name = "pid"
+type = "i32"
+meaning = "The process id."
+evidence = "mac"
+
+[[reply]]
+type = "u32"
+unknown = "It grows with the process id."
+evidence = "mac"

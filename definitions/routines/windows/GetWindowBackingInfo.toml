@@ -1,0 +1,25 @@
+id = 29283
+port = "connection"
+summary = "Gets the page that holds a window's backing generation."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "page"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "A memory entry. The client maps it read-only and reads one `u32`."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The window does not exist."
+evidence = "binary"
+
+[[fact]]
+text = "If the call fails, the client maps zeroed memory of its own in place of the page."
+evidence = "binary"

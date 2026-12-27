@@ -1,0 +1,31 @@
+id = 29387
+port = "connection"
+summary = "Gets the windows that are attached to a window and move with it."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "windows"
+type = "WindowId"
+in = "memory"
+list = true
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "windows"
+counted = true
+meaning = "Byte count of `windows`, not their number."
+evidence = "mac"
+
+[[fact]]
+text = "Only the windows attached to this one itself, in the order they were added, and not the window or those attached further down."
+evidence = "binary"
+
+[[fact]]
+text = "After a client added window 0x4b to 0x49 with [AddWindowToWindowMovementGroup], asking about 0x49 gave 0x4b."
+evidence = "mac"

@@ -1,0 +1,63 @@
+id = 29602
+port = "connection"
+status_only = true
+summary = "By the name, changes how a trackpad with pressure sensing behaves over a tracking region."
+summary_evidence = "inferred"
+
+[[request]]
+name = "configuration"
+type = "PropertyList"
+in = "memory"
+meaning = "The same kind of plist as in [SetPressureConfigurationOverride], or nothing to remove the region's."
+evidence = "binary"
+
+[[request]]
+name = "region"
+type = "StructuralRegionId"
+evidence = "binary"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "configuration"
+meaning = "Byte count of `configuration`."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "The id is no tracking region."
+evidence = "binary"
+
+[[error]]
+code = 1010
+when = "The region is of another process. Every connection of its process may change it."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The bytes are not a valid configuration."
+evidence = "binary"
+
+[[rule]]
+id = "answer"
+who = "server"
+level = "MUST"
+text = "answer every request, a refused one too"
+why = "The client waits for the reply without a time limit."
+evidence = "binary"
+
+[[fact]]
+text = "Finder sends it in our runs on Darling."
+evidence = "run"
+
+[[fact]]
+text = "Finder calls it for a few of its regions. No recording has the message itself, only the arguments of the call."
+evidence = "mac"
+
+[[fact]]
+text = "The layout is from the client and the stub."
+evidence = "binary"
+
+[[fact]]
+text = "A valid configuration is a dictionary with the number 1 for `Version` and an array for `Behaviors`, of dictionaries that each have a number for `BehaviorID`."
+evidence = "binary"

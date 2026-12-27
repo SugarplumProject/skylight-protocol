@@ -1,0 +1,35 @@
+kind = "data"
+sent_by = "server"
+summary = "What [GetPortStreamOutofline] returns: records one after another, little-endian unless a row says otherwise."
+examples = ["GetPortStreamOutofline.notification", "GetPortStreamOutofline.entered"]
+
+[[panel]]
+title = "Each record"
+
+[[panel.field]]
+name = "kind"
+type = "u32"
+evidence = "mac"
+
+[[panel.field.value]]
+value = 0
+meaning = "An [event](format:event)."
+evidence = "mac"
+
+[[panel.field.value]]
+value = 1
+meaning = "A [notification](format:notification)."
+evidence = "mac"
+
+[[panel.field]]
+name = "length"
+type = "u32"
+size_of = "record"
+meaning = "Length of what follows, in bytes."
+evidence = "mac"
+
+[[panel.field]]
+name = "record"
+type = "bytes"
+meaning = "The event or the notification."
+evidence = "mac"

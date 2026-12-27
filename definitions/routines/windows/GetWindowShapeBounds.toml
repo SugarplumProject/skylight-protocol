@@ -1,0 +1,32 @@
+id = 29259
+port = "connection"
+summary = "Gets a window's frame on the desktop."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "x"
+type = "i32"
+meaning = "In points."
+evidence = "mac"
+
+[[reply]]
+name = "y"
+type = "i32"
+meaning = "In points."
+evidence = "mac"
+
+[[reply]]
+name = "width"
+type = "i32"
+meaning = "In points."
+evidence = "mac"
+
+[[reply]]
+name = "height"
+type = "i32"
+meaning = "In points."
+evidence = "mac"

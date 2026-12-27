@@ -1,0 +1,16 @@
+id = 29644
+port = "connection"
+one_way = true
+summary = "Chooses the active or the inactive shadow."
+summary_evidence = "inferred"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "active"
+type = "u32"
+meaning = "A flag."
+evidence = "mac"

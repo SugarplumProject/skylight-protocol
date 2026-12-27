@@ -1,0 +1,45 @@
+id = 29629
+port = "connection"
+one_way = true
+summary = "Applies [a list of operations](note:levels) on windows as one step."
+
+[[request]]
+name = "outside_list"
+type = "bytes"
+in = "memory"
+meaning = "The list, if it is not in the message."
+evidence = "binary"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "list"
+max = 16384
+meaning = "Byte count of `list`."
+evidence = "binary"
+
+[[request]]
+name = "list"
+type = "bytes"
+meaning = "The [operations](format:operations)."
+evidence = "binary"
+
+[[request]]
+name = "outside_size"
+type = "u32"
+size_of = "outside_list"
+meaning = "Byte count of `outside_list`."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "The list is in both places, or in neither."
+evidence = "binary"
+
+[[fact]]
+text = "The list is in one of the two places."
+evidence = "binary"
+
+[[fact]]
+text = "Every recorded list is in the message."
+evidence = "mac"

@@ -1,0 +1,19 @@
+id = 29256
+port = "connection"
+one_way = true
+summary = "Sets the one-shot attribute of a window. By its name, that is the attribute of the same name of AppKit's `NSWindow`."
+summary_evidence = "inferred"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "one_shot"
+type = "u32"
+meaning = "The attribute, on or off."
+evidence = "inferred"
+
+[[unknown]]
+text = "What the server does with it."

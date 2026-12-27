@@ -1,0 +1,5 @@
+id = 29628
+port = "connection"
+one_way = true
+summary = "By the name, stops the animation that shows a hidden menu bar."
+summary_evidence = "inferred"

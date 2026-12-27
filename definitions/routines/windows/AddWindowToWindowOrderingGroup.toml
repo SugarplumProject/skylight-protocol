@@ -1,0 +1,21 @@
+id = 29393
+port = "connection"
+one_way = true
+summary = "Attaches a window to a parent, with which it is ordered from then on."
+
+[[request]]
+name = "window"
+type = "WindowId"
+meaning = "The window to attach."
+evidence = "mac"
+
+[[request]]
+name = "place"
+type = "i32"
+meaning = "1 for above the parent, -1 for below it."
+evidence = "inferred"
+
+[[request]]
+name = "parent"
+type = "WindowId"
+evidence = "mac"

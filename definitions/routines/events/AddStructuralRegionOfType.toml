@@ -1,0 +1,107 @@
+id = 29593
+port = "connection"
+one_way = true
+summary = "Adds a structural region."
+
+[[request]]
+name = "shape"
+type = "Region"
+in = "memory"
+meaning = "In window coordinates."
+evidence = "mac"
+
+[[request]]
+name = "type"
+type = "StructuralRegionType"
+evidence = "binary"
+
+[[request]]
+name = "window"
+type = "WindowId"
+meaning = "The window, or 0 if `layer_context` says where the region is."
+evidence = "mac"
+
+[[request]]
+name = "parent"
+type = "StructuralRegionId"
+counted = true
+meaning = "The region this one goes inside, or 0."
+evidence = "binary"
+
+[[request]]
+name = "layer_context"
+type = "LayerContextId"
+meaning = "The layer context when `window` is 0, otherwise 0."
+evidence = "mac"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "shape"
+meaning = "Byte count of `shape`. It was 36 in the recordings."
+evidence = "mac"
+
+[[request]]
+name = "y_points_up"
+type = "u8"
+meaning = "Not 0 if the y axis of `shape` points up, so that the server flips it."
+evidence = "binary"
+
+[[request]]
+name = "region"
+type = "StructuralRegionId"
+meaning = "The new region's id."
+evidence = "mac"
+
+[[error]]
+code = 1001
+when = "`region` is outside the ranges that the connection reserved."
+evidence = "binary"
+
+[[error]]
+code = 1008
+when = "`type` is above 1."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "There are both a `parent` and a `layer_context`."
+evidence = "binary"
+
+[[error]]
+code = 1010
+when = "There is neither of them, and the window does not exist. Window 0 does not exist either."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "There is neither of them, and the connection has no rights to the window."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "There is one of them, and it is unknown or its window is another than `window`."
+evidence = "binary"
+recorded = true
+
+[[error]]
+code = 1010
+when = "There is one of them, and the connection may not change it."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The shape is empty or cannot be read, or the region cannot be made."
+evidence = "binary"
+
+[[fact]]
+text = "The server has a status for each request it refuses, but the client sends no reply port and never learns it."
+evidence = "binary"
+
+[[fact]]
+text = "An id that passes the first check is used up, so a second region cannot have it."
+evidence = "binary"
+
+[[fact]]
+text = "Requests without a window have in `layer_context` an id that the same run passed to `SetWindowLayerContext`."
+evidence = "mac"

@@ -1,0 +1,20 @@
+id = 29810
+port = "session"
+one_way = true
+summary = "Starts showing what the windows draw, which WindowServer holds back while it starts."
+
+[[fact]]
+text = "Only the first one in WindowServer's lifetime does anything."
+evidence = "binary"
+
+[[fact]]
+text = "It cancels a timer (`startupEnableUpdateTimeout`), which would do the same if none came."
+evidence = "inferred"
+
+[[fact]]
+text = "The status is always 0."
+evidence = "binary"
+
+[[fact]]
+text = "Dock sends it each time it starts."
+evidence = "mac"

@@ -1,0 +1,70 @@
+id = 29214
+port = "connection"
+summary = "Finds the front window at a point."
+
+[[request]]
+name = "start"
+type = "WindowId"
+counted = true
+meaning = "The window to start from, or 0 for the front."
+evidence = "binary"
+
+[[request]]
+name = "relation"
+type = "i32"
+meaning = "-1 starts below `start`, any other value at it."
+evidence = "binary"
+
+[[request]]
+name = "x"
+type = "i32"
+meaning = "x of the point on the desktop."
+evidence = "mac"
+
+[[request]]
+name = "y"
+type = "i32"
+meaning = "y of the point on the desktop."
+evidence = "mac"
+
+[[request]]
+type = "u8"
+unknown = "A choice of hit test options."
+evidence = "binary"
+
+[[request]]
+type = "u8"
+unknown = "Another one."
+evidence = "binary"
+
+[[reply]]
+name = "x"
+type = "i32"
+meaning = "x of the point in the window, or -2147483648 for none."
+evidence = "mac"
+
+[[reply]]
+name = "y"
+type = "i32"
+meaning = "y of the point in the window, or -2147483648 for none."
+evidence = "mac"
+
+[[reply]]
+name = "window"
+type = "WindowId"
+meaning = "The window, or 0 for none. 3 is the menu bar."
+evidence = "mac"
+
+[[reply]]
+name = "owner"
+type = "ConnectionId"
+meaning = "The window's owner, or 0 for none."
+evidence = "mac"
+
+[[fact]]
+text = "Finding nothing is a success."
+evidence = "binary"
+
+[[fact]]
+text = "If the start window does not exist or is not ordered in, the search starts at the front. If it is ordered in but not in the list that is searched, nothing is found."
+evidence = "binary"

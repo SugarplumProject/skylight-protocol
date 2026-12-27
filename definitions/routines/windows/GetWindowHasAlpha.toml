@@ -1,0 +1,14 @@
+id = 29262
+port = "connection"
+summary = "Gets whether a window has an alpha channel."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "has_alpha"
+type = "u8"
+meaning = "1 if it has one, 0 if not."
+evidence = "mac"

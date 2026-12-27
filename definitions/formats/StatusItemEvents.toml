@@ -1,0 +1,112 @@
+kind = "record"
+sent_by = "server"
+summary = "What the connection that owns a [status item](flow:status-items) gets about it. No other connection does."
+
+[[panel]]
+title = "Notification 1310"
+
+[[panel.field]]
+name = "type"
+type = "NotificationKind"
+meaning = "1310: the item is in the menu bar now, which includes one that was just registered."
+evidence = "mac"
+
+[[panel.field]]
+name = "sequence"
+type = "u32"
+meaning = "As in every [notification](format:notification)."
+evidence = "mac"
+
+[[panel.field]]
+name = "zero"
+type = "u32"
+meaning = "0."
+evidence = "mac"
+
+[[panel.field]]
+name = "window"
+type = "WindowId"
+meaning = "The item."
+evidence = "mac"
+
+[[panel]]
+title = "Notification 1311"
+
+[[panel.field]]
+name = "type"
+type = "NotificationKind"
+meaning = "1311: the bar has no more room for the item."
+evidence = "binary"
+
+[[panel.field]]
+name = "sequence"
+type = "u32"
+meaning = "As in every [notification](format:notification)."
+evidence = "binary"
+
+[[panel.field]]
+name = "zero"
+type = "u32"
+meaning = "0."
+evidence = "binary"
+
+[[panel.field]]
+name = "window"
+type = "WindowId"
+meaning = "The item."
+evidence = "binary"
+
+[[panel]]
+title = "Event 13 with subtype 4"
+
+[[panel.field]]
+key = 55
+meaning = "13."
+evidence = "mac"
+
+[[panel.field]]
+key = 83
+meaning = "4: the server gave the item its place."
+evidence = "mac"
+
+[[panel.field]]
+key = 51
+meaning = "The item."
+evidence = "mac"
+
+[[panel.field]]
+key = 52
+meaning = "The item's connection."
+evidence = "mac"
+
+[[panel.field]]
+key = 56
+meaning = "The new origin of the window."
+evidence = "mac"
+
+[[panel.field]]
+key = 57
+meaning = "(0, 0)."
+evidence = "mac"
+
+[[panel.field]]
+key = 59
+meaning = "0."
+evidence = "mac"
+
+[[panel.field]]
+key = 84
+meaning = "`data1` and `data2` are the width and height as the bits of an `f32`, and the other 13 integers 0."
+evidence = "mac"
+
+[[fact]]
+text = "The event comes after 1310. Menu windows get events of this subtype too."
+evidence = "mac"
+
+[[fact]]
+text = "Neither notification is sent for an item with flag 0x2."
+evidence = "binary"
+
+[[fact]]
+text = "SystemUIServer does not name them among the kinds it wants; it was woken for others that came with them."
+evidence = "mac"

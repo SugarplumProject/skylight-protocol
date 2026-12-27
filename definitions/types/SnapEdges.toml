@@ -1,0 +1,32 @@
+kind = "flags"
+wire = "u64"
+summary = "The edges of a rectangle that a window can snap to."
+evidence = "inferred"
+
+[[value]]
+bit = 0
+name = "LEFT"
+meaning = "The left edge."
+evidence = "inferred"
+
+[[value]]
+bit = 1
+name = "TOP"
+meaning = "The top edge."
+evidence = "inferred"
+
+[[value]]
+bit = 2
+name = "RIGHT"
+meaning = "The right edge."
+evidence = "inferred"
+
+[[value]]
+bit = 3
+name = "BOTTOM"
+meaning = "The bottom edge."
+evidence = "inferred"
+
+[[fact]]
+text = "All four were set in every message."
+evidence = "mac"

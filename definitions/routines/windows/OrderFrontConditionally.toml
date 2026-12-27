@@ -1,0 +1,21 @@
+id = 29369
+port = "connection"
+one_way = true
+summary = "Brings a window to the front, unless a newer ordering happened since the given time."
+summary_evidence = "inferred"
+
+[[request]]
+name = "psn"
+type = "ProcessSerialNumber"
+evidence = "mac"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "time"
+type = "HostTime"
+meaning = "The time of an event, or 0. Most messages have 0."
+evidence = "mac"

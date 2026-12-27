@@ -1,0 +1,21 @@
+id = 29655
+port = "connection"
+summary = "Gets the input devices."
+
+[[reply]]
+name = "devices"
+type = "PropertyList"
+in = "memory"
+meaning = "A dictionary, 827 bytes in the recordings: lists of device ids by kind (`SLKeyboardDeviceIDs`, `SLMouseDeviceIDs` and others), the default keyboard and `SLDeviceDictionaries`."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "devices"
+meaning = "Byte count of `devices`."
+evidence = "mac"
+
+[[fact]]
+text = "This is the only recorded reply whose descriptor has the deallocate flag 0."
+evidence = "mac"

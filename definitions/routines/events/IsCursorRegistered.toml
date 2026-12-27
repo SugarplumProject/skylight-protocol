@@ -1,0 +1,21 @@
+id = 29329
+port = "connection"
+summary = "Asks whether the server knows a cursor by this name."
+
+[[request]]
+name = "name"
+type = "str"
+max = 128
+counted = true
+meaning = "The cursor's name."
+evidence = "mac"
+
+[[reply]]
+name = "known"
+type = "u8"
+meaning = "1 if it does."
+evidence = "mac"
+
+[[fact]]
+text = "`com.apple.coregraphics.Arrow` and `com.apple.coregraphics.IBeam` are always known. `com.apple.cursor.34` is known only after a client has given it to [RegisterCursorImages]."
+evidence = "mac"

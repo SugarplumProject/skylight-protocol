@@ -1,0 +1,46 @@
+id = 29525
+port = "connection"
+summary = "Gets the Spaces that hold any of the given windows."
+
+[[request]]
+name = "windows"
+type = "WindowId"
+in = "memory"
+list = true
+evidence = "mac"
+
+[[request]]
+name = "mask"
+type = "SpaceMask"
+meaning = "It selects as in [CopySpaces]."
+evidence = "binary"
+
+[[request]]
+name = "count"
+type = "u32"
+count_of = "windows"
+meaning = "Number of windows, not of bytes."
+evidence = "mac"
+
+[[reply]]
+name = "spaces"
+type = "SpaceId"
+in = "memory"
+list = true
+counted = true
+evidence = "mac"
+
+[[reply]]
+name = "space_count"
+type = "u32"
+count_of = "spaces"
+meaning = "Number of ids, not of bytes."
+evidence = "mac"
+
+[[fact]]
+text = "Four of the five requests with mask 0x40007 got no Space. The fifth got Space 1."
+evidence = "mac"
+
+[[fact]]
+text = "A window that is only in Dock's own Space gets no id with masks 0x10007 and 0x80007."
+evidence = "mac"

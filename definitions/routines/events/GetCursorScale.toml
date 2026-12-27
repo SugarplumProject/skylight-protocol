@@ -1,0 +1,9 @@
+id = 29335
+port = "connection"
+summary = "Gets how much larger than normal the cursor is."
+
+[[reply]]
+name = "scale"
+type = "f32"
+meaning = "1 is the normal size."
+evidence = "mac"

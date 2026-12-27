@@ -1,0 +1,19 @@
+kind = "id"
+wire = "i32"
+hex = true
+summary = "Says which of a window's transforms is meant, and its place among them."
+evidence = "binary"
+
+[[value]]
+value = 0x7fffff00
+name = "MAIN"
+meaning = "The window's main transform, which all the others make together. A client can ask for it, not set it."
+evidence = "binary"
+
+[[fact]]
+text = "The server applies a window's transforms in ascending order of this number, which has a sign."
+evidence = "binary"
+
+[[fact]]
+text = "AppKit uses 0x8000000 for the animation of a window that opens, and 0x8000001 for a slide."
+evidence = "mac"

@@ -1,0 +1,26 @@
+id = 29854
+port = "session"
+summary = "Gets the color space that was registered under an id."
+
+[[request]]
+name = "color_space"
+type = "ColorSpaceId"
+evidence = "mac"
+
+[[reply]]
+name = "plist"
+type = "PropertyList"
+in = "memory"
+meaning = "An ICC profile, 3834 bytes for 0x7ba06ee3, or the name of a color space, 61 bytes for 0xdf7d28d9."
+evidence = "mac"
+
+[[reply]]
+name = "size"
+type = "u32"
+size_of = "plist"
+meaning = "Byte count of `plist`."
+evidence = "mac"
+
+[[fact]]
+text = "The name of 0xdf7d28d9 is `kCGColorSpaceSRGB`."
+evidence = "mac"

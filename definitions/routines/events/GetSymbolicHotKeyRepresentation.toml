@@ -1,0 +1,67 @@
+id = 29822
+port = "session"
+summary = "Asks what a system hot key is."
+
+[[request]]
+name = "hot_key"
+type = "HotKeyId"
+evidence = "mac"
+
+[[reply]]
+name = "hot_key"
+type = "HotKeyId"
+meaning = "The same id."
+evidence = "binary"
+
+[[reply]]
+name = "words"
+type = "u32"
+times = 3
+hex = true
+meaning = "What it is. Read it as `kind` says."
+evidence = "binary"
+
+[[reply]]
+name = "zeros"
+type = "u32"
+times = 6
+meaning = "Always 0."
+evidence = "binary"
+
+[[reply]]
+type = "u32"
+unknown = "A word of the server's table."
+evidence = "binary"
+
+[[reply]]
+name = "kind"
+type = "HotKeyKind"
+evidence = "binary"
+
+[[reply]]
+name = "is_mouse_button"
+type = "u32"
+meaning = "1 for kind 2, otherwise 0."
+evidence = "binary"
+
+[[error]]
+code = 1007
+when = "The id is above 0xbd."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The kind is above 3."
+evidence = "binary"
+
+[[fact]]
+text = "The server reads the session's copy of a table of defaults, which clients can change."
+evidence = "binary"
+
+[[fact]]
+text = "The default of 0xa4 is kind 3 with 0x1e0000 and 0x800000: Fn alone."
+evidence = "binary"
+
+[[fact]]
+text = "Every sample has 0xfffbffff and 0x40000 (Control) for 0xa4 instead, so something on the reference VM had changed it."
+evidence = "mac"

@@ -1,0 +1,38 @@
+id = 29255
+port = "connection"
+one_way = true
+summary = "Sends events to the connection, whatever window they are for."
+
+[[request]]
+name = "window"
+type = "WindowId"
+counted = true
+meaning = "It was 0 in the recording."
+evidence = "mac"
+
+[[request]]
+name = "mask"
+type = "EventMask"
+meaning = "0 ends the capture."
+evidence = "binary"
+
+[[request]]
+name = "options"
+type = "u32"
+hex = true
+meaning = "The server knows 0x1, 0x2, 0x4 (nobody else may capture meanwhile) and 0x10000."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "The window does not exist."
+evidence = "binary"
+
+[[error]]
+code = 1014
+when = "Another connection has a capture with option 0x4."
+evidence = "binary"
+
+[[fact]]
+text = "Only the app switcher asks for it."
+evidence = "mac"

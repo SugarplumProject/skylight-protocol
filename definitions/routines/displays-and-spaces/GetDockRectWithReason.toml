@@ -1,0 +1,9 @@
+id = 29447
+port = "connection"
+summary = "Gets the Dock's frame."
+
+[[reply]]
+name = "dock"
+type = "DockFrame"
+meaning = "What [SetDockRectWithReason] set."
+evidence = "mac"

@@ -1,0 +1,18 @@
+id = 29212
+port = "connection"
+one_way = true
+summary = "Sets a window's level."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "level"
+type = "WindowLevel"
+evidence = "mac"
+
+[[fact]]
+text = "The window moves to the top of its new level. A level that it already has [changes nothing](note:ordering)."
+evidence = "mac"

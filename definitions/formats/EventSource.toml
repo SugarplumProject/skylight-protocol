@@ -1,0 +1,20 @@
+kind = "memory"
+sent_by = "server"
+size = 0x3c8
+from = "GetEventShmem.event_source"
+mapped = 0x3c8
+access = "read"
+evidence = "binary"
+summary = "The event source page is made for each client, by its audit token."
+summary_evidence = "binary"
+
+[[panel]]
+title = "Page"
+
+[[panel.field]]
+name = "buttons"
+at = 0x194
+type = "u8"
+times = 32
+meaning = "For each button, whether it is down: buttons 0 to 31. `SLSInputButtonState` reads it."
+evidence = "binary"

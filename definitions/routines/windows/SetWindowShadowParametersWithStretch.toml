@@ -1,0 +1,20 @@
+id = 29450
+port = "connection"
+one_way = true
+summary = "Sets a window's shadow."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+type = "u32"
+times = 6
+unknown = ""
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = ""
+evidence = "mac"

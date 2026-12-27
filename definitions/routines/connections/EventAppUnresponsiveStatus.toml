@@ -1,0 +1,35 @@
+id = 29407
+port = "connection"
+summary = "Gets whether an app has stopped taking its events."
+
+[[request]]
+name = "process"
+type = "ProcessSerialNumber"
+evidence = "mac"
+
+[[reply]]
+name = "seconds"
+type = "f32"
+meaning = "Seconds that it has not taken its events."
+evidence = "binary"
+
+[[reply]]
+name = "flags"
+type = "u32"
+hex = true
+meaning = "Bits 0 to 2 are set for an app that is stuck."
+evidence = "binary"
+
+[[error]]
+code = 1001
+when = "No application that is connected has this serial number."
+evidence = "mac"
+recorded = true
+
+[[fact]]
+text = "loginwindow asks just before a process sends its [CreateApplication], and gets 1001."
+evidence = "mac"
+
+[[fact]]
+text = "Dock asks about two other apps as it starts, and gets status 0."
+evidence = "mac"

@@ -1,0 +1,46 @@
+id = 29528
+port = "connection"
+summary = "Makes a Space."
+
+[[request]]
+name = "attributes"
+type = "PropertyList"
+in = "memory"
+meaning = "A dictionary: `type` (3), `uuid` (a name) and, from Notification Center, `pid` (a list with its own pid)."
+evidence = "mac"
+
+[[request]]
+name = "options"
+type = "u32"
+hex = true
+meaning = "Bit 0 makes the Space the connection's."
+evidence = "binary"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "attributes"
+meaning = "Byte count of `attributes`."
+evidence = "mac"
+
+[[reply]]
+name = "space"
+type = "SpaceId"
+evidence = "mac"
+
+[[error]]
+code = 1000
+when = "No Space can be made."
+evidence = "binary"
+
+[[fact]]
+text = "`uuid` is a plain name here: `dock`, `mission-control`, `NotificationCenter` or `ApplicationSwitcher`."
+evidence = "mac"
+
+[[fact]]
+text = "With bit 0 set the Space goes when the connection does, and a `type` of 0, 1, 2 or 4 becomes 3. Without it only those four are taken, and any other becomes 0. No `type` is 3."
+evidence = "binary"
+
+[[fact]]
+text = "Ids count up across the session, 0xc to 0x12 in one recording."
+evidence = "mac"

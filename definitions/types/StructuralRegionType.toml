@@ -1,0 +1,18 @@
+kind = "enum"
+wire = "u32"
+summary = "What a structural region is for."
+evidence = "binary"
+other_values = "Refused with 1008."
+other_values_evidence = "binary"
+
+[[value]]
+value = 0
+name = "PLAIN"
+meaning = "A plain structural region."
+evidence = "binary"
+
+[[value]]
+value = 1
+name = "TRACKING"
+meaning = "A tracking region."
+evidence = "binary"

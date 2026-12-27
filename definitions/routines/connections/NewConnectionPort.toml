@@ -1,0 +1,64 @@
+id = 29800
+port = "session"
+summary = "Opens a connection. The request carries the port that the server later wakes the client on."
+
+[[request]]
+name = "event_port"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "The client's event port, for the [wakeup](format:wakeup)."
+evidence = "mac"
+
+[[request]]
+name = "bundle"
+type = "str"
+max = 1024
+counted = false
+meaning = "The client's bundle identifier."
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = "The first of three flags."
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = "The second."
+evidence = "mac"
+
+[[request]]
+type = "u32"
+unknown = "The third."
+evidence = "mac"
+
+[[reply]]
+name = "connection"
+type = "port"
+in = "port"
+right = "MAKE_SEND"
+meaning = "The connection port."
+evidence = "mac"
+
+[[reply]]
+name = "id"
+type = "ConnectionId"
+meaning = "The connection's id: the port's name inside WindowServer."
+evidence = "mac"
+
+[[rule]]
+id = "connection-id-not-zero"
+who = "server"
+level = "SHOULD NOT"
+text = "give the connection id 0"
+why = "SkyLight uses 0 for no connection. It took 65538 in our runs, so the number need not be a port's name. No other number was tried."
+evidence = "inferred"
+
+[[fact]]
+text = "The three flags were (0, 0, 1) from most apps, (0, 1, 0) from widget extensions, and (0, 0, 0) from XPC services and AppleSpell."
+evidence = "mac"
+
+[[fact]]
+text = "Dock sent (1, 0, 0) for all its connections but the main one, and (0, 0, 0) for that. Notification Center and SystemUIServer sent (0, 0, 1) for the first and (1, 0, 1) for another. Notification Center has a third with (1, 1, 1)."
+evidence = "mac"

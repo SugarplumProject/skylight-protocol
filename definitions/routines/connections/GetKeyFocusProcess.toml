@@ -1,0 +1,18 @@
+id = 29339
+port = "connection"
+summary = "Gets the process that has the key focus."
+
+[[reply]]
+name = "process"
+type = "ProcessSerialNumber"
+evidence = "mac"
+
+[[reply]]
+name = "valid"
+type = "u8"
+meaning = "Whether there is one, a boolean."
+evidence = "inferred"
+
+[[fact]]
+text = "It is the process that took the keys with [StealKeyFocusReturningID], if there is one, and else the front one."
+evidence = "binary"

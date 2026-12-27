@@ -1,0 +1,15 @@
+id = 29601
+port = "connection"
+one_way = true
+summary = "Turns a tracking region on or off."
+
+[[request]]
+name = "region"
+type = "StructuralRegionId"
+evidence = "mac"
+
+[[request]]
+name = "enabled"
+type = "u32"
+meaning = "1 for on, 0 for off."
+evidence = "mac"

@@ -1,0 +1,17 @@
+id = 29249
+port = "connection"
+one_way = true
+summary = "Removes a named property of a window."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "key"
+type = "str"
+max = 128
+counted = true
+meaning = "The property's name."
+evidence = "mac"

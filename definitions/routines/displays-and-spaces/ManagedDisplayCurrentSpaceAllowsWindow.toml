@@ -1,0 +1,36 @@
+id = 29573
+port = "connection"
+summary = "Asks whether a window may be on the Space that a display shows."
+
+[[request]]
+name = "display"
+type = "DisplayUuid"
+evidence = "mac"
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[reply]]
+name = "allowed"
+type = "u8"
+meaning = "1 if it may."
+evidence = "mac"
+
+[[error]]
+code = 1001
+when = "The window does not exist."
+evidence = "binary"
+
+[[error]]
+code = 1000
+when = "The display does not exist."
+evidence = "binary"
+
+[[fact]]
+text = "A user Space allows every window, except that more rules apply to one with tag bit 42."
+evidence = "binary"
+
+[[unknown]]
+text = "The rules for a window with tag bit 42."

@@ -1,0 +1,12 @@
+id = 29328
+port = "connection"
+one_way = true
+summary = "Sets the connection's cursor by name."
+
+[[request]]
+name = "name"
+type = "str"
+max = 128
+counted = true
+meaning = "The cursor's name."
+evidence = "mac"

@@ -1,0 +1,18 @@
+kind = "id"
+wire = "u32"
+hex = true
+apple = { name = "CGSSurfaceID", source = "community", where = "NUIKit/CGSInternal, CGSSurface.h" }
+summary = "Names a surface of a window."
+evidence = "mac"
+
+[[value]]
+value = 0
+name = "NONE"
+meaning = "No surface."
+evidence = "binary"
+
+[life]
+made_by = "The server, in the reply to [AddSurface]."
+ends_with = "[RemoveSurface], or the end of the window."
+after = "The server can give the number to another surface."
+evidence = "binary"

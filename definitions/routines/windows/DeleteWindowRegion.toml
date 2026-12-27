@@ -1,0 +1,17 @@
+id = 29355
+port = "connection"
+one_way = true
+summary = "Removes a named region of a window."
+
+[[request]]
+name = "window"
+type = "WindowId"
+evidence = "mac"
+
+[[request]]
+name = "name"
+type = "str"
+max = 128
+counted = true
+meaning = "A name of [SetWindowRegionInline], or `kCGSSpecialCommandRegion`."
+evidence = "mac"

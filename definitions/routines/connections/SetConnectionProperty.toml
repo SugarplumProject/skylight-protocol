@@ -1,0 +1,35 @@
+id = 29381
+port = "connection"
+one_way = true
+summary = "Sets a property of a connection."
+
+[[request]]
+name = "value"
+type = "PropertyList"
+in = "memory"
+meaning = "The property's value."
+evidence = "mac"
+
+[[request]]
+name = "connection"
+type = "ConnectionId"
+evidence = "mac"
+
+[[request]]
+name = "key"
+type = "str"
+max = 128
+counted = true
+meaning = "The property's name."
+evidence = "mac"
+
+[[request]]
+name = "size"
+type = "u32"
+size_of = "value"
+meaning = "Byte count of `value`."
+evidence = "mac"
+
+[[fact]]
+text = "The value was `true`, but for `kSLMenuBarTrackingIsActive`. Calculator and SystemUIServer set that to a display's UUID, as a string, and then to nothing."
+evidence = "mac"

@@ -1,0 +1,71 @@
+id = 29238
+port = "connection"
+one_way = true
+summary = "Ends a [DisableUpdateForConnection]. There is no reply, but the client's thread waits until the server signals the semaphore in the request, for at most one second."
+
+[[request]]
+name = "coalescing"
+type = "port"
+in = "port"
+right = "MOVE_SEND"
+meaning = "The port given to `SLSReenableUpdateTokenCoalescing`, or null."
+evidence = "binary"
+
+[[request]]
+name = "semaphore"
+type = "semaphore"
+in = "port"
+right = "MOVE_SEND"
+meaning = "The semaphore that the client waits on. The client keeps one and sends it again each time."
+evidence = "binary"
+
+[[request]]
+name = "seed"
+type = "u32"
+counted = false
+meaning = "The highest seed given to `SLSReenableUpdateTokenWithSeed` since the last call, 0 for none."
+evidence = "binary"
+
+[[rule]]
+id = "signal"
+who = "server"
+level = "MUST"
+text = "signal the semaphore exactly once for each message, and then release the right"
+why = "The client's thread stands still for a second when no signal comes."
+evidence = "binary"
+
+[[fact]]
+text = "This and [DisableUpdateForConnection] came in equal numbers in every recording."
+evidence = "mac"
+
+[[fact]]
+text = "A null or dead semaphore is skipped."
+evidence = "binary"
+
+[[fact]]
+text = "If the call turned updates back on, the signal waits for session notification 0x130. Otherwise it is sent at once."
+evidence = "binary"
+
+[[fact]]
+text = "The notification means that the update has reached the screen."
+evidence = "inferred"
+
+[[fact]]
+text = "A server that shuts down signals every semaphore it still holds."
+evidence = "binary"
+
+[[fact]]
+text = "The client sends both rights with `COPY_SEND` and keeps its own. It makes another semaphore only after a wait has timed out."
+evidence = "binary"
+
+[[fact]]
+text = "A first port that is not null is used to coalesce the connection's visual updates."
+evidence = "binary"
+
+[[fact]]
+text = "The first port was null in the recordings."
+evidence = "mac"
+
+[[fact]]
+text = "After a wait that timed out, SkyLight writes `enable_updates_common timed out waiting for updates to reenable` to the macOS system log."
+evidence = "binary"

@@ -1,0 +1,22 @@
+kind = "enum"
+wire = "u32"
+summary = "What a system hot key consists of. It says how to read the three words of [GetSymbolicHotKeyRepresentation]."
+evidence = "binary"
+
+[[value]]
+value = 1
+name = "KEY"
+meaning = "A key: its character (0xffff for none), its key code and the modifiers."
+evidence = "inferred"
+
+[[value]]
+value = 2
+name = "MOUSE_BUTTON"
+meaning = "A mouse button."
+evidence = "inferred"
+
+[[value]]
+value = 3
+name = "MODIFIERS"
+meaning = "Modifiers alone: those that must be up, those that must be down, and 0."
+evidence = "inferred"
