@@ -31,6 +31,9 @@ check mode="": check-definitions
     if ((${#files[@]} == 0)); then echo 'check: git listed no Markdown files' >&2; exit 1; fi
     lychee "${offline[@]}" --include-fragments --no-progress -- "${files[@]}"
 
+# What the commit hook runs: everything, as it takes seconds
+check-commit: check
+
 # Check the definitions, and test the tool that reads them
 check-definitions:
     python3 -B tools/protospec.py check definitions 20G1443.tsv
