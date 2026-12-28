@@ -133,11 +133,20 @@ This repository is public. Take no message with a user's name, file names, a pic
 
 ```bash
 python3 tools/protospec.py check definitions 20G1443.tsv       # every rule above
-python3 tools/protospec.py export definitions                     # layouts, values, formats and vectors as JSON, with the texts for comments
+python3 tools/protospec.py export definitions                     # everything as JSON, with the texts and 20G1443.tsv
 python3 tools/protospec.py verify definitions RECORDING...        # count again, and compare counts/, `holds` and the vectors
 python3 tools/protospec.py verify --write definitions RECORDING... # write counts/ first
 ```
 
-From the texts, `export` has the `summary` of a routine, the `code` and `when` of its errors, and the `meaning`, `unknown`, `ignored` and `note` of its fields and of those of a structure. Of the evidence it has only what is `inferred`: `"summary_inferred": true` on such a routine, and `"inferred": true` on such a field, for its meaning, or its name and type. The rest, such as the facts, is only here and in the book.
+`export` has every text here with its `evidence`, so a program can write the same documentation as the book. The keys are those of the files, except for these:
+
+| Key | Holds |
+| --- | --- |
+| `facts`, `rules`, `unknowns` | The `[[fact]]`, `[[rule]]` and `[[unknown]]` of a routine, a type or a format. An unknown is only its text |
+| `at`, `after`, `size`, `wire` | Where a field is, how long the message is, and what a type is on the wire |
+| `samples` | How many requests each recording has. A routine that was not counted yet has no `samples` |
+| `seen` | The values of a message's field in all recordings together: `values` with the number of samples for each, or `distinct` if there are more than 8, which can be `at_least` so many. `not_saved` as in `counts/` |
+| `table` | Every routine of [`20G1443.tsv`](../20G1443.tsv), also those without a definition: `subsystem`, `id`, `routine`, `size` (a number, or the least and the most) and `complex`. What the tool that wrote the table could not read is `null` |
+| `recorded_sizes`, `refused` | The sizes that were seen of a message whose size can vary, and how many requests got the status of an error, by recording |
 
 `verify` needs the recordings, which are not public. It needs all files of a recording, and leaves alone the ones it is not given.

@@ -60,3 +60,7 @@ name = "FN"
 apple = "kCGEventFlagMaskSecondaryFn"
 meaning = "Fn."
 evidence = "public"
+
+[[fact]]
+text = "Bits 0 to 6 and 13 say which side's Control, Shift, Command or Option key is down. Their names, such as `NX_DEVICELSHIFTKEYMASK`, are in IOKit's `IOLLEvent.h`."
+evidence = "public"

@@ -10,7 +10,7 @@ The Mach messages that Apple's SkyLight framework sends to WindowServer in macOS
 | [`20G1443.tsv`](20G1443.tsv) | All 660 routines with their ids and sizes. [`skylight-mig-table.py`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/tools/skylight-mig-table.py) generates it from SkyLight's message tables, so do not edit it by hand. |
 | [`tools/`](tools/protospec.py) | The program that checks the definitions, compares them with recordings and writes them as JSON |
 
-Every fact says how we know it, and what we don't know is named as such. The Rust types are in Sugarplum's [`crates/skylight-protocol`](https://github.com/SugarplumProject/rust/tree/main/crates/skylight-protocol), and the tools that recorded Big Sur are in its [`harness/macos-probe`](https://github.com/SugarplumProject/sugarplum/tree/main/harness/macos-probe).
+Every fact says how we know it, and what we don't know is named as such. The Rust types are in Sugarplum's [`crates/skylight-protocol`](https://github.com/SugarplumProject/rust/tree/main/crates/skylight-protocol), where a build [generates](https://github.com/SugarplumProject/rust/blob/main/README.md#generated-code) most of them from the export, and the tools that recorded Big Sur are in its [`harness/macos-probe`](https://github.com/SugarplumProject/sugarplum/tree/main/harness/macos-probe).
 
 ## Issues
 
@@ -18,7 +18,7 @@ Issues are kept in one place, the [Sugarplum repository](https://github.com/Suga
 
 ## Checks
 
-`just check` checks the definitions, tests the program and checks the links. `just export` writes the definitions as JSON. `just verify RECORDING...` compares the definitions with the recordings, and `just count RECORDING...` writes their counts. Both need the recordings, which are not public. The dev shell (`nix develop`, or direnv) has what it needs.
+`just check` checks the definitions, tests the program and checks the links. `just export` writes the definitions and the table of routines as JSON. `just verify RECORDING...` compares the definitions with the recordings, and `just count RECORDING...` writes their counts. Both need the recordings, which are not public. The dev shell (`nix develop`, or direnv) has what it needs.
 
 ## License
 

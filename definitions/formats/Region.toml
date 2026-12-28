@@ -53,3 +53,7 @@ evidence = "mac"
 [[fact]]
 text = "An empty region is 12 bytes: `INT_MIN, 2, INT_MAX`. Some requests send 0 bytes instead."
 evidence = "mac"
+
+[[fact]]
+text = "The first and the last band have no x coordinates, so their count is 2."
+evidence = "mac"

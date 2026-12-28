@@ -247,6 +247,9 @@ class Case(unittest.TestCase):
     def load(self):
         return protospec.load(self.folder)
 
+    def export(self):
+        return protospec.export(self.load(), protospec.load_table(self.folder / "table.tsv"))
+
     def problems(self):
         return protospec.check(self.load(), protospec.load_table(self.folder / "table.tsv"))
 
@@ -309,36 +312,68 @@ class Layouts(Case):
         self.assertEqual(protospec.region_text(bytes.fromhex("00000080 02000000 ffffff7f")), "empty")
         self.assertIsNone(protospec.region_text(b"abcd"))
 
-    def test_the_export_has_layouts_and_the_texts_for_comments(self):
+    def test_the_export_has_layouts_and_texts(self):
         self.write("routines/things/SetThings.toml", FILES["routines/things/SetThings.toml"] + 'note = "Always 1."\n')
-        text = json.dumps(protospec.export(self.load()))
+        text = json.dumps(self.export())
         export = json.loads(text)
         self.assertEqual(export["format"], protospec.EXPORT_FORMAT)
         routine = export["routines"]["GetThing"]
         self.assertEqual(routine["summary"], "Gets a thing.")
-        self.assertEqual(routine["errors"], [{"code": 1000, "when": "No such `thing`."}])
-        self.assertEqual(routine["reply"]["fields"][0], {"name": "mode", "at": 36, "type": "Mode", "wire": "u8", "meaning": "How it is, see [Mode]."})
-        self.assertNotIn("meaning", routine["request"]["fields"][0])
+        self.assertEqual(routine["errors"], [{"code": 1000, "when": "No such `thing`.", "evidence": "mac", "refused": {"one": 1}}])
+        mode = {"name": "mode", "at": 36, "type": "Mode", "wire": "u8", "meaning": "How it is, see [Mode].", "evidence": "binary", "seen": {"values": [[1, 2]]}}
+        self.assertEqual(routine["reply"]["fields"][0], mode)
+        self.assertEqual(routine["request"]["fields"][0], {"name": "thing", "at": 32, "type": "ThingId", "wire": "u32", "evidence": "mac"})
+        self.assertEqual(routine["facts"], [{"text": "It answers.", "evidence": "mac"}])
+        rule = {"id": "answer", "who": "server", "level": "MUST", "text": "answer", "why": "The client waits.", "evidence": "binary"}
+        self.assertEqual((routine["rules"], routine["unknowns"], routine["samples"]), ([rule], [], {"one": 3}))
+        self.assertEqual(routine["vectors"][0]["title"], "thing 7")
         last = export["routines"]["SetThings"]["request"]["fields"][-1]
         self.assertEqual((last["unknown"], last["note"]), ("", "Always 1."))
         self.assertIn("does not read it", export["routines"]["SetName"]["request"]["fields"][1]["ignored"])
-        for stays in ("It answers.", "The client waits.", "evidence", "inferred"):
-            self.assertNotIn(stays, text)
+        self.assertEqual(export["routines"]["SetName"]["one_way_evidence"], "run")
+        self.assertEqual(export["routines"]["SetName"]["samples"], {})
 
-    def test_the_export_says_what_is_inferred(self):
-        file = "routines/things/GetThing.toml"
-        text = FILES[file].replace('"Gets a thing."', '"Gets a thing."\nsummary_evidence = "inferred"')
-        self.write(file, text.replace('type = "ThingId"\n        evidence = "mac"', 'type = "ThingId"\n        evidence = "inferred"'))
-        routine = protospec.export(self.load())["routines"]["GetThing"]
-        self.assertIs(routine["summary_inferred"], True)
-        self.assertIs(routine["request"]["fields"][0]["inferred"], True)
-        self.assertNotIn("inferred", routine["reply"]["fields"][0])
+    def test_the_export_has_the_table(self):
+        self.write("table.tsv", TABLE + "S\t103\t203\tGetMost\t3\t1\t56\t48\t\tvariable\tyes\nS\t104\t204\tGetLost\t3\t1\t56\t\t\tunknown\t\n")
+        table = self.export()["table"]
+        self.assertEqual(table[0], {"subsystem": "S", "id": 100, "routine": "GetThing", "size": 36, "complex": False})
+        self.assertEqual([(row["size"], row["complex"]) for row in table[1:]], [([64, 80], True), ([40, 72], False), ([48, None], True), (None, None)])
 
-    def test_the_export_has_the_texts_of_a_structures_fields(self):
+    def test_the_export_has_what_is_said_about_a_type(self):
+        types = self.export()["types"]
+        values = [{"value": 1, "name": "ON", "meaning": "On.", "evidence": "binary"}, {"value": 2, "name": None, "unknown": "Taken.", "evidence": "binary"}]
+        self.assertEqual((types["Mode"]["values"], types["Mode"]["summary"], types["Mode"]["evidence"]), (values, "How it is.", "binary"))
         file = "types/Point.toml"
-        self.write(file, POINTS[file].replace('name = "x"\n', 'name = "x"\n        meaning = "In points."\n'))
-        fields = protospec.export(self.load())["types"]["Point"]["fields"]
-        self.assertEqual(fields, [{"name": "x", "type": "i32", "meaning": "In points."}, {"name": "y", "type": "i32"}])
+        life = '[life]\n        made_by = "The server."\n        evidence = "mac"\n        [[unknown]]\n        text = "Why."\n'
+        self.write(file, POINTS[file].replace('name = "x"\n', 'name = "x"\n        meaning = "In points."\n') + life)
+        point = self.export()["types"]["Point"]
+        x = {"name": "x", "type": "i32", "at": 0, "meaning": "In points.", "evidence": "mac"}
+        self.assertEqual(point["fields"], [x, {"name": "y", "type": "i32", "at": 4, "evidence": "mac"}])
+        self.assertEqual((point["life"], point["unknowns"], point["facts"]), ({"made_by": "The server.", "evidence": "mac"}, ["Why."], []))
+
+    def test_no_text_is_missing_from_the_export(self):
+        definitions = protospec.load(Path(__file__).resolve().parent.parent / "definitions")
+        there = set(protospec.prose(protospec.export(definitions, {})))
+        # `facts` and so on are lists of the same tables, and the unknowns are only texts.
+        there |= {text for kind in ("types", "routines", "formats") for each in protospec.export(definitions, {})[kind].values() for text in each["unknowns"]}
+        for group in (definitions.types, definitions.routines, definitions.formats):
+            for name, definition in group.items():
+                for text in protospec.prose(definition):
+                    self.assertIn(text, there, name)
+
+    def test_what_was_seen_is_put_together_from_all_recordings(self):
+        definitions = self.load()
+
+        def seen(**recordings):
+            definitions.recordings, definitions.counts = recordings, {name: {"GetThing": {"samples": 1, "reply": {"mode": found}}} for name, found in recordings.items()}
+            return protospec.all_seen(definitions, "GetThing", "reply", "mode")
+
+        self.assertEqual(seen(a={"values": [[1, 2], [3, 4]]}, b={"values": [[1, 5]], "not_saved": 2}), {"values": [[1, 7], [3, 4]], "not_saved": 2})
+        self.assertEqual(seen(a={"distinct": 12}), {"distinct": 12})
+        self.assertEqual(seen(a={"distinct": 12}, b={"values": [[1, 5]]}), {"distinct": 12, "at_least": True})
+        five = {"values": [[number, 1] for number in range(5)]}
+        self.assertEqual(seen(a=five, b={"values": [[number, 1] for number in range(4, 9)]}), {"distinct": 9})
+        self.assertIsNone(protospec.all_seen(definitions, "GetThing", "request", "thing"))
 
 
 class Checks(Case):
@@ -451,7 +486,11 @@ class Formats(unittest.TestCase):
         data = next(protospec.format_examples(self.definitions, "Event"))[1]
         pieces = {piece.part.name: piece for piece in protospec.read_format(self.definitions, "Event", data)}
         self.assertEqual((pieces["format"].value, pieces["type"].value, pieces["location"].value), (3, 8, [640, 400]))
-        self.assertIsNone(pieces["field_53"].part.field)
+        # A field without a name is named after its number, and one without a definition too, in another way.
+        self.assertEqual(pieces["unknown_53"].part.field["key"], 53)
+        event = bytes.fromhex("00000003 c8400100 07000000")
+        undefined = protospec.read_format(self.definitions, "Event", event)[1]
+        self.assertEqual((undefined.part.name, undefined.part.field, undefined.value), ("field_200", None, 7))
         with self.assertRaisesRegex(protospec.DefinitionError, "ends before its field"):
             protospec.read_format(self.definitions, "Event", data[:-1])
         with self.assertRaisesRegex(protospec.DefinitionError, "values of type 8"):
@@ -522,12 +561,17 @@ class Formats(unittest.TestCase):
             self.assertEqual([expected in problem for problem in checker.problems], [True] if expected else [])
 
     def test_the_export_has_them(self):
-        found = protospec.export(self.definitions)["formats"]
+        found = protospec.export(self.definitions, {})["formats"]
         self.assertEqual(found["EventSource"]["panels"][0]["fields"][0]["at"], 0x194)
-        self.assertEqual(found["Event"]["panels"][3]["fields"][0], {"name": "type", "key": 55, "type": "u32"})
+        self.assertEqual(found["Event"]["panels"][3]["fields"][0], {"name": "type", "key": 55, "type": "EventType", "wire": "u32", "meaning": "What happened.", "evidence": "mac"})
+        nameless = {"name": "unknown_54", "key": 54, "type": "u32", "wire": "u32", "unknown": "", "seen": "0 in every sample", "evidence": "mac"}
+        self.assertEqual(found["Event"]["panels"][3]["fields"][2], nameless)
+        self.assertEqual(found["EventStream"]["panels"][0]["fields"][0]["values"][1], {"value": 1, "meaning": "A [notification](format:notification).", "evidence": "mac"})
         self.assertEqual(found["Wakeup"]["examples"][0]["values"][1], ["size", 24])
         drawing = found["WindowBacking"]["parts"][1]
-        self.assertEqual((drawing["repeats"], drawing["steps"][:2]), (True, [{"routine": "SynchronizeWindowBackingStore"}, {"title": "Compare the generation"}]))
+        self.assertIs(drawing["repeats"], True)
+        self.assertEqual(drawing["steps"][0], {"routine": "SynchronizeWindowBackingStore", "text": "Waits until the display is done with the pixels.", "evidence": "binary"})
+        self.assertEqual(drawing["steps"][1]["title"], "Compare the generation")
 
 
 class Recordings(Case):
