@@ -523,9 +523,6 @@ class Formats(unittest.TestCase):
         def field(name, panel=0, number=0):
             return self.definitions.formats[name]["panel"][panel]["field"][number]
 
-        def step(name):
-            return self.definitions.formats[name]["part"][0]["step"][0]
-
         for name, change, expected in (
             ("Wakeup", lambda: self.definitions.formats["Wakeup"].update(kind="letter"), "no kind 'letter'"),
             ("Region", lambda: self.definitions.formats["Region"].update(sent_by="me"), "it is `sent_by`"),
@@ -539,12 +536,6 @@ class Formats(unittest.TestCase):
             ("Scoreboard", lambda: field("Scoreboard", 0, 1).update(at=4), "starts before the field"),
             ("EventSource", lambda: self.definitions.formats["EventSource"].update(size=0x100), "and there are 256 bytes"),
             ("Callbacks", lambda: self.definitions.formats["Callbacks"].update({"from": "GetDisplayShmem.calls"}), "names a port in a reply"),
-            ("Connecting", lambda: step("Connecting").update(routine="GetLost"), "no definition of the routine 'GetLost'"),
-            ("Connecting", lambda: step("Connecting").update(title="Ask"), "and not both"),
-            ("Connecting", lambda: step("Connecting").pop("routine"), "it needs a `routine`"),
-            ("Connecting", lambda: step("Connecting").update(port="session"), "unknown key `port`"),
-            ("WindowBacking", lambda: self.definitions.formats["WindowBacking"]["part"][1].update(step=[]), "it has no `[[part.step]]`"),
-            ("WindowBacking", lambda: self.definitions.formats["WindowBacking"].pop("part"), "has a `[[part]]`"),
         ):
             with self.subTest(expected):
                 self.setUp()
@@ -568,10 +559,6 @@ class Formats(unittest.TestCase):
         self.assertEqual(found["Event"]["panels"][3]["fields"][2], nameless)
         self.assertEqual(found["EventStream"]["panels"][0]["fields"][0]["values"][1], {"value": 1, "meaning": "A [notification](format:notification).", "evidence": "mac"})
         self.assertEqual(found["Wakeup"]["examples"][0]["values"][1], ["size", 24])
-        drawing = found["WindowBacking"]["parts"][1]
-        self.assertIs(drawing["repeats"], True)
-        self.assertEqual(drawing["steps"][0], {"routine": "SynchronizeWindowBackingStore", "text": "Waits until the display is done with the pixels.", "evidence": "binary"})
-        self.assertEqual(drawing["steps"][1]["title"], "Compare the generation")
 
 
 class Recordings(Case):

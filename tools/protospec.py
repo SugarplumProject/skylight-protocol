@@ -22,7 +22,7 @@ import tomllib
 import uuid
 from pathlib import Path
 
-EXPORT_FORMAT = 6
+EXPORT_FORMAT = 7
 BUILD = "20G1443"
 
 # The formats of the numbers, for `struct`.
@@ -31,7 +31,7 @@ PORTS = {"port", "memory entry", "semaphore"}
 RIGHTS = {17: "MOVE_SEND", 19: "COPY_SEND", 20: "MAKE_SEND"}
 SERVED_ON = {"service", "session", "connection"}
 KINDS = {"id", "enum", "flags", "number", "struct", "bytes"}
-FORMAT_KINDS = {"message", "record", "data", "memory", "sequence"}
+FORMAT_KINDS = {"message", "record", "data", "memory"}
 SENDERS = {"server", "client", "both"}
 # The types of the values in an event's field, by the number in its key: the type's name, and whether it is big-endian. A key
 # does not say whether an integer has a sign, so a definition can have `i32` for `u32`. The bytes (`u8`) have no padding.
@@ -69,7 +69,7 @@ HOLDS_KEYS = {"in", "when", "then", "count"}
 RULE_KEYS = {"id", "who", "level", "text", "why", "evidence"}
 UNKNOWN_KEYS = {"text"}
 FORMAT_KEYS = {
-    "kind", "sent_by", "summary", "summary_evidence", "panel", "part", "from", "size", "size_chosen", "mapped", "access", "evidence", "examples",
+    "kind", "sent_by", "summary", "summary_evidence", "panel", "from", "size", "size_chosen", "mapped", "access", "evidence", "examples",
     "fact", "rule", "unknown",
 }
 PANEL_KEYS = {"title", "summary", "closed", "field"}
@@ -77,8 +77,6 @@ FORMAT_FIELD_KEYS = {
     "name", "type", "list", "times", "size_of", "meaning", "unknown", "evidence", "note", "hex",
     "at", "key", "bits", "repeats", "big_endian", "events", "seen", "value",
 }
-PART_KEYS = {"title", "repeats", "step"}
-STEP_KEYS = {"routine", "title", "only", "text", "evidence"}
 LIFE_KEYS = {"made_by", "ends_with", "after", "evidence"}
 APPLE_KEYS = {"name", "source", "where"}
 VECTOR_KEYS = {
@@ -91,7 +89,7 @@ RECORDING_KEYS = {"files", "recorded", "about"}
 # The keys whose text a reader sees.
 PROSE_KEYS = {
     "summary", "meaning", "unknown", "ignored", "note", "when", "text", "why", "made_by", "ends_with", "after",
-    "other_values", "title", "events", "seen", "only",
+    "other_values", "title", "events", "seen",
 }
 
 
@@ -1054,8 +1052,6 @@ class Checker:
             self.bad(where, "`from`, `size`, `mapped` and `access` are for `memory`, which needs a `from`")
         if "size_chosen" in definition and (definition["size_chosen"] is not True or "size" not in definition):
             self.bad(where, "`size_chosen` is `true`, next to a `size`")
-        if (kind == "sequence") != ("part" in definition):
-            self.bad(where, "a `sequence` has a `[[part]]` with steps, and nothing else has one")
         if "summary_evidence" in definition:
             self.evidence(where, definition, "summary_evidence")
         if kind == "memory":
@@ -1064,20 +1060,6 @@ class Checker:
             fields = self.definitions.routines.get(routine, {}).get("reply", [])
             if not any(each.get("name") == field and each.get("in") == "port" for each in fields):
                 self.bad(where, f"`from` names a port in a reply, as in `GetEventShmem.scoreboard`, and not {definition.get('from')!r}")
-        for part in definition.get("part", []):
-            at = f"{where} part {part.get('title')!r}"
-            self.keys(at, part, PART_KEYS, ("title",))
-            if part.get("repeats", True) is not True:
-                self.bad(at, "`repeats` is `true`, or is left out")
-            if not part.get("step"):
-                self.bad(at, "it has no `[[part.step]]`")
-            for number, step in enumerate(part.get("step", []), 1):
-                self.keys(f"{at} step {number}", step, STEP_KEYS, ("text",))
-                self.evidence(f"{at} step {number}", step)
-                if ("routine" in step) == ("title" in step):
-                    self.bad(f"{at} step {number}", "it needs a `routine` or, if no message is sent, a `title`, and not both")
-                if "routine" in step and step["routine"] not in self.definitions.routines:
-                    self.bad(f"{at} step {number}", f"no definition of the routine {step['routine']!r}")
         titles = [panel.get("title") for panel in definition.get("panel", [])]
         for panel in definition.get("panel", []):
             at = f"{where} panel {panel.get('title')!r}"
@@ -1421,10 +1403,6 @@ def export(definitions, table):
         formats[name]["panels"] = [
             some(panel, "title", "summary") | {"fields": [placed(part) for part in panel_layout(definitions, panel).fields()]}
             for panel in definition.get("panel", [])
-        ]
-        formats[name]["parts"] = [
-            some(part, "title", "repeats") | {"steps": [some(step, "routine", "title", "only", "text", "evidence") for step in part["step"]]}
-            for part in definition.get("part", [])
         ]
         formats[name]["examples"] = [
             some(vector, "name", "title", "from", "recording")

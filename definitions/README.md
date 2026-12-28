@@ -84,14 +84,12 @@ The name of the file is the title: `EventStream` is "Event stream", and a text l
 
 | Key | Meaning |
 | --- | --- |
-| `kind` | `message`, `record`, `data` (a value in a message), `memory` (a shared page) or `sequence` (steps, not bytes) |
+| `kind` | `message`, `record`, `data` (a value in a message) or `memory` (a shared page) |
 | `sent_by` | `server`, `client` or `both` |
 | `summary`, `summary_evidence` | As for a routine |
 | `[[panel]]` | One layout, with a `title` and a `[[panel.field]]` for each of its fields. `summary` is a sentence above them, and `closed = true` folds it |
 | `examples` | Recorded memory that holds the format, as `ROUTINE.VECTOR`. A `message` has its own file in `vectors/`, with the bytes in `message` |
 | `from`, `size`, `mapped`, `access`, `evidence` | For `memory`: the port that hands it out, as `ROUTINE.FIELD`, the size that we make, the bytes that the client maps, and with what access. Leave out what is not known. `size_chosen = true` says that the size is only our choice |
-| `[[part]]` | For a `sequence`: a `title`, and a `[[part.step]]` for each step. `repeats = true` if the client does the part again and again |
-| `[[part.step]]` | A `routine` that the client calls, or a `title` for what it does without a message. Then `text`, `evidence` and, if not every client does it, `only`. The port comes from the routine |
 
 A field of a panel has the `name`, `type`, `times`, `list`, `size_of`, `hex`, `meaning`, `unknown`, `note` and `evidence` of a routine's field, and no `max`: the length may just be all that is left. These are new:
 
