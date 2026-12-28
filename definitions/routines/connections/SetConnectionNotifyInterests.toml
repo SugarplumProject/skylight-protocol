@@ -17,6 +17,11 @@ type = "NotificationKind"
 list = true
 evidence = "mac"
 
+[[error]]
+code = 1010
+when = "The list is not the kept one with one kind more or one kind less. A connection starts with an empty list."
+evidence = "binary"
+
 [[fact]]
-text = "The client sends the whole list again each time it grows."
+text = "The client sends the whole list again each time it changes by one kind."
 evidence = "mac"
