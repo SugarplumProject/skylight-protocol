@@ -1,0 +1,29 @@
+/// Sends a notification to every connection of the session.
+routine PostBroadcastNotification = 29322 on connection -> none {
+    request {
+        #[recorded] kind: NotificationKind,
+        /// Byte count of `payload`.
+        #[binary, max = 16384] size: SizeOf<payload>,
+        /// What the notification carries.
+        #[recorded] payload: bytes,
+    }
+
+    errors {
+        /// The sender is not the universal owner ([SetUniversalOwner]), or `kind` is none of 1200,
+        /// 1201, 1202, 1204, 1205, 1207 and 1208.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "Every connection with an event stream gets the [notification](format:event-stream), the
+         sender too, with the same sequence number.",
+        #[binary]
+        "The interests ([SetProcessNotifyInterests]) only say who is woken for it. A connection that
+         has set some is woken for those types alone, and one that never did for every type. For the
+         others it waits in the queue.",
+        #[recorded]
+        "Dock sends 1200 with `newo` as it starts, 1201 with the 24 bytes of [SetDockRectWithReason]
+         before it sets a new rectangle, and 1202 with `aleA` as the app switcher opens.",
+    }
+}

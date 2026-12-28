@@ -1,0 +1,28 @@
+/// Gets the windows that are attached to a window and move with it.
+routine GetWindowMovementGroup = 29387 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] windows: Memory<[WindowId]>,
+        /// Byte count of `windows`, not their number.
+        #[recorded, tally] size: SizeOf<windows>,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[binary]
+        "Only the windows attached to this one itself, in the order they were added, and not the
+         window or those attached further down.",
+        #[recorded]
+        "After a client added window 0x4b to 0x49 with [AddWindowToWindowMovementGroup], asking
+         about 0x49 gave 0x4b.",
+        #[recorded]
+        "In the 218 samples of `paired` the reply was empty 206 times and had one window 12 times.",
+    }
+}

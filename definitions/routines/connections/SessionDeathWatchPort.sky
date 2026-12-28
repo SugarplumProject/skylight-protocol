@@ -1,0 +1,8 @@
+/// Gets a port, by the name one whose death tells the client that the session ended.
+#[inferred]
+routine SessionDeathWatchPort = 29004 on session {
+    reply {
+        /// The watch port.
+        #[recorded] watch: Port<MAKE_SEND>,
+    }
+}

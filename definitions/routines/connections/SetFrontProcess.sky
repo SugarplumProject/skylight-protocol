@@ -1,0 +1,10 @@
+/// Makes a process the front one.
+routine SetFrontProcess = 29318 on connection -> status {
+    request {
+        #[binary] process: ProcessSerialNumber,
+        /// Options.
+        #[recorded, unknown] _: u32,
+        /// A window number.
+        #[binary, tally] window: i32,
+    }
+}

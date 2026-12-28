@@ -1,8 +1,0 @@
-kind = "id"
-wire = "i32"
-summary = "Names one unit of a display, which is what a framebuffer drives. Apple calls it the device alias."
-evidence = "binary"
-
-[[fact]]
-text = "The main display of the reference VM has unit 0. The four offline ones have 1 to 4."
-evidence = "mac"

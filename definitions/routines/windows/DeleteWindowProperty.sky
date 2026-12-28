@@ -1,0 +1,8 @@
+/// Removes a named property of a window.
+routine DeleteWindowProperty = 29249 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// The property's name.
+        #[recorded, tally, max = 128] key: str,
+    }
+}

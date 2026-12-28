@@ -1,0 +1,23 @@
+/// Applies [a list of operations](note:levels) on windows as one step.
+routine TransactionCommitAsync = 29629 on connection -> none {
+    request {
+        /// The list, if it is not in the message.
+        #[binary] outside_list: Memory<bytes>,
+        /// Byte count of `list`.
+        #[binary, max = 16384] size: SizeOf<list>,
+        /// The [operations](format:operations).
+        #[binary] list: bytes,
+        /// Byte count of `outside_list`.
+        #[binary] outside_size: SizeOf<outside_list>,
+    }
+
+    errors {
+        /// The list is in both places, or in neither.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[binary] "The list is in one of the two places.",
+        #[recorded] "Every recorded list is in the message.",
+    }
+}

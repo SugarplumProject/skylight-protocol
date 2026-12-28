@@ -1,0 +1,17 @@
+/// Removes an event tap, and every other tap that was placed with the same port.
+#[binary]
+routine ReleaseEventTap = 29830 on session -> status {
+    request {
+        /// The id of the tap.
+        #[recorded, tally = false] tap: u32,
+    }
+
+    errors {
+        /// There is no such tap.
+        #[binary] 1007,
+    }
+
+    facts {
+        #[binary] "The tap may be another client's.",
+    }
+}

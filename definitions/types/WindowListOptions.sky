@@ -1,0 +1,31 @@
+/// Which windows [CopyWindowsWithOptionsAndTags] lists.
+#[binary, hex]
+flags WindowListOptions: u32 {
+    /// Also windows that are not ordered in.
+    #[binary] NOT_ORDERED_IN = 1 << 0,
+    /// Also sticky windows.
+    #[binary] STICKY = 1 << 1,
+    /// Also one more kind of window that is not ordered in.
+    #[binary, unknown] _ = 1 << 2,
+    /// Also the parent of a window with tag bit 7.
+    #[binary] PARENTS = 1 << 3,
+    /// Also windows with tag bit 36.
+    #[binary] TAG_36 = 1 << 4,
+    /// Also windows at the level of the desktop icons.
+    #[binary] DESKTOP_ICONS = 1 << 5,
+    /// Keep the windows on which the connection has a first kind of right, instead of those it
+    /// owns.
+    #[binary] _ = 1 << 6,
+    /// The same for a second kind of right.
+    #[binary] _ = 1 << 7,
+    /// The same for a third kind of right.
+    #[binary] _ = 1 << 8,
+    /// Also windows with tag bit 44, which also need 0x2.
+    #[binary] TAG_44 = 1 << 9,
+    /// A window needs all bits of the first mask, not one.
+    #[binary] ALL_SET = 1 << 10,
+    /// A window is dropped if it has all bits of the second mask, not one.
+    #[binary] ANY_CLEAR = 1 << 11,
+    /// Windows with tag bit 49 need no owner or right.
+    #[binary] _ = 1 << 31,
+}

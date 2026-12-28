@@ -1,0 +1,8 @@
+/// Removes a named region of a window.
+routine DeleteWindowRegion = 29355 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// A name of [SetWindowRegionInline], or `kCGSSpecialCommandRegion`.
+        #[recorded, tally, max = 128] name: str,
+    }
+}

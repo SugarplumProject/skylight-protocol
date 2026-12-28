@@ -1,0 +1,30 @@
+/// Asks another process to show or hide itself. The target collects the request with
+/// [DequeueHideOrShowServiceReq].
+routine AppShowHideOp = 29343 on connection -> status {
+    request {
+        #[binary] operation: ShowHideOperation,
+        /// The target.
+        #[recorded] process: ProcessSerialNumber,
+    }
+
+    errors {
+        /// For `HIDE`, `SHOW` and 7, which shows too: the process is not the type of app that can
+        /// be hidden, or telling it failed. For `HIDE` also when no other such app is visible.
+        #[binary] -600,
+        /// For `HIDE_OTHERS` and `SHOW_ALL`: no app was asked. For `HIDE_OTHERS` this includes a
+        /// process that does not exist.
+        #[binary] 1011,
+    }
+
+    facts {
+        #[recorded]
+        "No reply is in the recordings, because the probe misses this stub. Every request has a
+         reply port.",
+        #[binary]
+        "For `HIDE` and both kinds of `SHOW`, the status is 0 for a process that does not exist.",
+        #[binary]
+        "There is no queue. One request waits for each process, and a newer one replaces it. A
+         second hide while a hide waits is 0, without telling the process again.",
+        #[binary] "The process is told with a notification of kind 16 on all its connections.",
+    }
+}

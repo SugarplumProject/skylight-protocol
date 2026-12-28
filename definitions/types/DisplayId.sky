@@ -1,0 +1,9 @@
+/// Names a display.
+#[header, hex]
+#[apple = "CGDirectDisplayID", source = header, found_in = "CGDirectDisplay.h"]
+id DisplayId: u32 {
+    facts {
+        #[recorded]
+        "The reference VM's display is 0x5b81c5c0. Four more, 0x3f003d to 0x3f0040, are offline.",
+    }
+}

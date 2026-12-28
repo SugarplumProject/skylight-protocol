@@ -1,0 +1,21 @@
+/// Gets the state of all displays, unless the client's cached copy is current.
+routine GetDisplaySystemState = 32003 on session {
+    request {
+        /// Seed of the state that the client has cached, or 0 for none.
+        #[recorded] seed: u64,
+    }
+
+    reply {
+        /// The [state](format:display-state), 2534 bytes in the recordings. It is empty when the
+        /// client's copy is current.
+        #[recorded] state: Memory<bytes>,
+        /// Byte count of `state`.
+        #[recorded] size: SizeOf<state>,
+    }
+
+    rules {
+        /// A client that never got a full state asks again on every use.
+        #[binary]
+        server must not full_state { "send an empty `state` when `seed` is 0" }
+    }
+}

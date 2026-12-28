@@ -1,0 +1,20 @@
+/// Destroys a Space.
+routine SpaceDestroy = 29529 on connection -> none {
+    request {
+        #[recorded] space: SpaceId,
+    }
+
+    errors {
+        /// The Space does not exist.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[binary]
+        "Only a connection of the process that made it can destroy it. For any other the status is 0
+         and nothing changes.",
+        #[recorded]
+        "Dock destroys the app switcher's Space 320 ms after making it, when the switcher has
+         closed.",
+    }
+}

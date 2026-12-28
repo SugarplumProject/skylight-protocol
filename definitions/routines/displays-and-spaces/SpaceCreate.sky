@@ -1,0 +1,31 @@
+/// Makes a Space.
+routine SpaceCreate = 29528 on connection {
+    request {
+        /// A dictionary: `type` (3), `uuid` (a name) and, from Notification Center, `pid` (a list
+        /// with its own pid).
+        #[recorded] attributes: Memory<PropertyList>,
+        /// Bit 0 makes the Space the connection's.
+        #[binary, hex] options: u32,
+        /// Byte count of `attributes`.
+        #[recorded] size: SizeOf<attributes>,
+    }
+
+    reply {
+        #[recorded] space: SpaceId,
+    }
+
+    errors {
+        /// No Space can be made.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[recorded]
+        "`uuid` is a plain name here: `dock`, `mission-control`, `NotificationCenter` or
+         `ApplicationSwitcher`.",
+        #[binary]
+        "With bit 0 set the Space goes when the connection does, and a `type` of 0, 1, 2 or 4
+         becomes 3. Without it only those four are taken, and any other becomes 0. No `type` is 3.",
+        #[recorded] "Ids count up across the session, 0xc to 0x12 in one recording.",
+    }
+}

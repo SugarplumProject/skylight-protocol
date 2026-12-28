@@ -1,0 +1,19 @@
+/// Moves a window, unless the display configuration changed since the client worked out the
+/// position.
+routine MoveWindowOnMatchingDisplayChangedSeed = 29207 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// On the desktop, in points.
+        #[recorded] x: i32,
+        /// On the desktop, in points.
+        #[recorded] y: i32,
+        /// The display configuration that the position is for.
+        #[recorded] seed: DisplayChangedSeed,
+    }
+
+    facts {
+        #[binary] "With a seed that is no longer valid, the window stays where it is.",
+        #[recorded]
+        "[GetWindowShapeBounds] has the new origin afterwards, and a later [ShapeWindow] keeps it.",
+    }
+}

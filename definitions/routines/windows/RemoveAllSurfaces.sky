@@ -1,0 +1,11 @@
+/// Removes every surface of a window.
+routine RemoveAllSurfaces = 29292 on connection -> status {
+    request {
+        #[binary] window: WindowId,
+    }
+
+    errors {
+        /// The sender may not change the window.
+        #[binary] 1000,
+    }
+}

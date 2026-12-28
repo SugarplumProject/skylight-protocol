@@ -1,0 +1,15 @@
+/// Gets the type of a Space.
+routine SpaceGetType = 29535 on connection {
+    request {
+        #[recorded] space: SpaceId,
+    }
+
+    reply {
+        #[recorded] type: SpaceType,
+    }
+
+    errors {
+        /// The Space does not exist.
+        #[binary] 1010,
+    }
+}

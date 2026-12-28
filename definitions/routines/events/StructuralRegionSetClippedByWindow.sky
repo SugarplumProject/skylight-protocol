@@ -1,0 +1,9 @@
+/// By the name, clips a structural region to its window.
+#[inferred]
+routine StructuralRegionSetClippedByWindow = 29599 on connection -> none {
+    request {
+        #[recorded] region: StructuralRegionId,
+        /// Probably a window id, by the routine's name.
+        #[inferred, unknown] _: u32,
+    }
+}

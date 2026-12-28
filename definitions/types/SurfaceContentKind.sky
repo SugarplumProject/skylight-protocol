@@ -1,0 +1,16 @@
+/// What a surface shows, and what the id in [BindSurface] names.
+#[binary]
+enum SurfaceContentKind: u32 {
+    /// Nothing. This ends a binding.
+    #[binary] NOTHING = 0,
+    /// A window.
+    #[binary] WINDOW = 1,
+    /// A display.
+    #[binary] DISPLAY = 2,
+    /// Refused with 1001.
+    #[binary, unknown] _ = 3,
+    /// A `CAContext`, by its `contextId`.
+    #[binary] LAYER_CONTEXT = 4,
+    /// Change nothing. The status is 0.
+    #[binary] others,
+}

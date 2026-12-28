@@ -1,0 +1,3 @@
+/// By the name, stops the animation that shows a hidden menu bar.
+#[inferred]
+routine InterruptMenuBarReveal = 29628 on connection -> none;

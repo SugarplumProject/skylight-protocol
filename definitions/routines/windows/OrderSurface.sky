@@ -1,0 +1,17 @@
+/// Puts a surface above or below another of its window, or takes it out.
+routine OrderSurface = 29295 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] surface: SurfaceId,
+        /// 1 above, -1 below, 0 out.
+        #[binary] place: i32,
+        /// The surface that `place` is relative to, or 0 for all.
+        #[binary, tally] against: SurfaceId,
+    }
+
+    facts {
+        #[binary] "The status is 0, whatever the server makes of it.",
+        #[binary]
+        "Nothing changes for another `place`, or if the surface in `against` is not ordered in.",
+    }
+}

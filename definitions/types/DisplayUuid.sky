@@ -1,0 +1,11 @@
+/// Names a display by its UUID: the 16 bytes in the order in which it is written.
+#[recorded]
+id DisplayUuid: [u8; 16] {
+    /// The main display, whatever its own UUID is.
+    #[recorded] MAIN = "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF",
+
+    facts {
+        #[recorded]
+        "Some routines have the UUID as text instead. All F is the main display there too.",
+    }
+}

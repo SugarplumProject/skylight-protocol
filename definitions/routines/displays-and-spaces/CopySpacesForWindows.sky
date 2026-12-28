@@ -1,0 +1,26 @@
+/// Gets the Spaces that hold any of the given windows.
+routine CopySpacesForWindows = 29525 on connection {
+    request {
+        #[recorded] windows: Memory<[WindowId]>,
+        /// It selects as in [CopySpaces].
+        #[binary] mask: SpaceMask,
+        /// Number of windows, not of bytes.
+        #[recorded] count: CountOf<windows>,
+    }
+
+    reply {
+        #[recorded, tally] spaces: Memory<[SpaceId]>,
+        /// Number of ids, not of bytes.
+        #[recorded] space_count: CountOf<spaces>,
+    }
+
+    facts {
+        #[recorded]
+        "Four of the five requests with mask 0x40007 got no Space. The fifth got Space 1.",
+        #[recorded]
+        "A window that is only in Dock's own Space gets no id with masks 0x10007 and 0x80007.",
+        #[binary]
+        "`count` must be the size of `windows` in bytes divided by 4 and rounded down. If not, the
+         status is -300.",
+    }
+}

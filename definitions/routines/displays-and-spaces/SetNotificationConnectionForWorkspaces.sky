@@ -1,0 +1,16 @@
+/// Says which connection hears of changes to Spaces.
+#[inferred]
+routine SetNotificationConnectionForWorkspaces = 29440 on connection -> status {
+    request {
+        /// The sender's own in the recordings.
+        #[recorded] connection: ConnectionId,
+    }
+
+    facts {
+        #[binary] "The status is always 0.",
+    }
+
+    unknowns {
+        "What the connection is sent.",
+    }
+}

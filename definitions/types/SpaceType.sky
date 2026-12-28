@@ -1,0 +1,14 @@
+/// What kind of Space it is.
+#[binary]
+enum SpaceType: i32 {
+    /// A user Space, which the user can switch to.
+    #[recorded] USER = 0,
+    /// [SpaceCreate] takes it.
+    #[binary, unknown] _ = 1,
+    /// A Space of the system.
+    #[binary] SYSTEM = 2,
+    /// A Space that a connection made and that goes with it.
+    #[binary] CONNECTION = 3,
+    /// The Space of a full-screen app.
+    #[binary] FULL_SCREEN = 4,
+}

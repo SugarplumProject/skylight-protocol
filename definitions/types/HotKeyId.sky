@@ -1,0 +1,8 @@
+/// Names one of the system's hot keys, 0 to 0xbd.
+#[binary, hex]
+#[apple = "CGSSymbolicHotKey", source = community, found_in = "NUIKit/CGSInternal, CGSHotKeys.h"]
+id HotKeyId: u32 {
+    unknowns {
+        "Which id is which hot key.",
+    }
+}

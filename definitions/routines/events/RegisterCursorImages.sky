@@ -1,0 +1,62 @@
+/// Gives a cursor a name, for [SetRegisteredCursor] to use it by. The client function is
+/// `SLSRegisterCursorWithImages`.
+routine RegisterCursorImages = 29493 on connection {
+    request {
+        /// The pixels of all images.
+        #[recorded] pixels: Memory<[u32]>,
+        /// The cursor's name.
+        #[recorded, tally, max = 128] name: str,
+        /// 1: the name is for the whole session. 0: it is for this connection.
+        #[binary] for_session: u8,
+        /// 1: the connection takes the cursor at once.
+        #[binary] make_current: u8,
+        /// In points.
+        #[binary] width: f32,
+        /// In points.
+        #[binary] height: f32,
+        /// x of the point of the cursor that is at the pointer.
+        #[binary] hot_x: f32,
+        /// y of that point.
+        #[binary] hot_y: f32,
+        /// Number of frames.
+        #[binary] frames: u32,
+        /// How long a frame is shown.
+        #[binary] frame_time: f32,
+        /// Number of words in `images`: four for each image.
+        #[binary, max = 256] word_count: CountOf<images>,
+        /// For each image its width, its height, its first pixel and its number of pixels. The last
+        /// one is not read.
+        #[binary] images: [u32],
+        /// Number of pixels, not of bytes.
+        #[binary] pixel_count: CountOf<pixels>,
+    }
+
+    reply {
+        /// The seed of the session's cursor.
+        #[binary, tally = false] seed: u32,
+    }
+
+    errors {
+        /// An image is not inside the pixels.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[recorded]
+        "TextEdit registers `com.apple.cursor.34`, and Dock `com.apple.cursor.13` for the app
+         switcher.",
+        #[binary]
+        "A name that is registered already gets the new cursor, with status 0. An empty name
+         registers nothing.",
+        #[binary]
+        "A cursor for the session stays when its connection closes, which is why another TextEdit
+         finds `com.apple.cursor.34`. One for the connection goes with it.",
+        #[binary] "A connection's own cursors are found before the session's.",
+        #[binary]
+        "The seed goes up with each change of the cursor. It is also at 0x10 in the
+         [scoreboard](format:shared-pages) (`SLSCurrentCursorSeed`), so an app can tell whether its
+         cursor is still the current one.",
+        #[binary] "The stub leaves `seed` unset for a cursor that is not taken at once.",
+        #[recorded] "The seed was 14, 16 or 18 in the recordings.",
+    }
+}

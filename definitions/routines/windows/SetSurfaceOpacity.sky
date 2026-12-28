@@ -1,0 +1,13 @@
+/// Says whether a surface is opaque.
+routine SetSurfaceOpacity = 29304 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] surface: SurfaceId,
+        /// 1 for opaque, 0 for not.
+        #[recorded] opaque: u8,
+    }
+
+    facts {
+        #[binary] "The status is 0, whatever the server makes of it.",
+    }
+}

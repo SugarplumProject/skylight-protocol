@@ -1,0 +1,14 @@
+/// Shows Spaces over the current one.
+routine ShowSpaces = 29522 on connection -> none {
+    request {
+        /// One Space in the recordings.
+        #[recorded, tally] spaces: Memory<[SpaceId]>,
+        /// Number of Spaces, not of bytes.
+        #[recorded] count: CountOf<spaces>,
+    }
+
+    facts {
+        #[binary] "The number is the size of the memory divided by 8, without the remainder.",
+        #[binary] "The status is 0, and a Space that does not exist is passed over.",
+    }
+}

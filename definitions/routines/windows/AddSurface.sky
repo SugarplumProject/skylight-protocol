@@ -1,0 +1,27 @@
+/// Gives a window another surface.
+routine AddSurface = 29290 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] surface: SurfaceId,
+    }
+
+    errors {
+        /// The window does not exist, or the sender may not change it.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "The window's owner may change it, and so may the universal owner ([SetUniversalOwner]).",
+        #[binary]
+        "The server takes the id from IOKit (`IOAccelCreateAccelID`). It is unique among the
+         surfaces that exist, but a number is used again after its surface is gone.",
+        #[recorded] "The first id was 0x1009. Each new surface of any connection got one more.",
+        #[binary]
+        "The new surface is the first of the window's list. It is not ordered in, has the opacity 1
+         and shows nothing.",
+    }
+}

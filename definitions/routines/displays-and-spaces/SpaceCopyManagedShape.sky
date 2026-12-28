@@ -1,0 +1,18 @@
+/// Gets the part of the desktop that a Space is shown on.
+routine SpaceCopyManagedShape = 29562 on connection {
+    request {
+        #[recorded] space: SpaceId,
+    }
+
+    reply {
+        /// On the desktop. It was the whole display in the recordings.
+        #[recorded] shape: Memory<Region>,
+        /// Byte count of `shape`.
+        #[recorded] size: SizeOf<shape>,
+    }
+
+    errors {
+        /// The Space does not exist.
+        #[binary] 1010,
+    }
+}

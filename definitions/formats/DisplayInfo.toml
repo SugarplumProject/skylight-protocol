@@ -1,7 +1,0 @@
-kind = "memory"
-sent_by = "server"
-size = 0x17800
-from = "GetDisplayShmem.read_only_info"
-mapped = 0x2f00
-access = "read"
-evidence = "binary"

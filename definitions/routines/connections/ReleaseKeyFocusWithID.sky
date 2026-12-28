@@ -1,0 +1,20 @@
+/// Gives back the keys that one [StealKeyFocusReturningID] took. They stay with the connection
+/// until its last id is released.
+routine ReleaseKeyFocusWithID = 29338 on connection -> status {
+    request {
+        #[recorded] id: KeyFocusId,
+    }
+
+    errors {
+        /// The sender has no application.
+        #[binary] -600,
+        /// The id is 0.
+        #[binary] -50,
+        /// There is no such id.
+        #[binary] 1010,
+    }
+
+    facts {
+        #[binary] "There is no check of who asks. Any connection may release any id.",
+    }
+}

@@ -1,0 +1,7 @@
+/// Gets the [shared page](format:shared-pages) of realtime display info.
+routine GetRealtimeDisplayInfoShmem = 29807 on session {
+    reply {
+        /// The page, a memory entry.
+        #[recorded] info: Port<MOVE_SEND>,
+    }
+}

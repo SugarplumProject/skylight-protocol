@@ -1,0 +1,10 @@
+/// Detaches a window from its parent.
+routine RemoveWindowFromWindowOrderingGroup = 29394 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    facts {
+        #[recorded] "Clients also send it for a window that has no parent.",
+    }
+}

@@ -1,0 +1,35 @@
+/// Finds the front window at a point.
+routine FindWindow = 29214 on connection {
+    request {
+        /// The window to start from, or 0 for the front.
+        #[binary, tally] start: WindowId,
+        /// -1 starts below `start`, any other value at it.
+        #[binary] relation: i32,
+        /// x of the point on the desktop.
+        #[recorded] x: i32,
+        /// y of the point on the desktop.
+        #[recorded] y: i32,
+        /// A choice of hit test options.
+        #[binary, unknown] _: u8,
+        /// Another one.
+        #[binary, unknown] _: u8,
+    }
+
+    reply {
+        /// x of the point in the window, or -2147483648 for none.
+        #[recorded] x: i32,
+        /// y of the point in the window, or -2147483648 for none.
+        #[recorded] y: i32,
+        /// The window, or 0 for none. 3 is the menu bar.
+        #[recorded] window: WindowId,
+        /// The window's owner, or 0 for none.
+        #[recorded] owner: ConnectionId,
+    }
+
+    facts {
+        #[binary] "Finding nothing is a success.",
+        #[binary]
+        "If the start window does not exist or is not ordered in, the search starts at the front. If
+         it is ordered in but not in the list that is searched, nothing is found.",
+    }
+}

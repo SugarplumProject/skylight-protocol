@@ -12,7 +12,7 @@ count +recordings:
 
 # Write the definitions as JSON, for a program
 export:
-    @python3 -B tools/protospec.py export definitions
+    @skylight-idl export definitions
 
 # Check the definitions and the links between the files; `just check --web` also checks web links
 check mode="": check-definitions
@@ -34,11 +34,12 @@ check mode="": check-definitions
 # What the commit hook runs: everything, as it takes seconds
 check-commit: check
 
-# Check the definitions, and test the tool that reads them
-check-definitions:
-    python3 -B tools/protospec.py check definitions 20G1443.tsv
-    python3 -B -m unittest discover -s tools
+# Bring the definitions into their one form
+fmt:
+    skylight-idl fmt definitions
 
-# Check that the definitions can move to the language of skylight-idl without a loss: name its program. It goes with SugarplumProject/sugarplum#222
-compare-sky tool:
-    python3 -B tools/toml_to_sky.py compare definitions --tool {{ quote(tool) }}
+# Check the definitions, and test the tool that compares them with the recordings
+check-definitions:
+    skylight-idl check definitions --table 20G1443.tsv
+    skylight-idl fmt --check definitions
+    python3 -B -m unittest discover -s tools

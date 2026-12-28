@@ -1,5 +1,0 @@
-kind = "number"
-wire = "u64"
-counted = false
-summary = "A time in nanoseconds, on the clock of the events."
-evidence = "mac"

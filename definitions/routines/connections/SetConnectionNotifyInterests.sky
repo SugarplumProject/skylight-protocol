@@ -1,0 +1,18 @@
+/// Names the notification kinds the connection wants.
+routine SetConnectionNotifyInterests = 29579 on connection -> status {
+    request {
+        /// Number of kinds. The request's size sets the limit.
+        #[recorded, max = 1024] count: CountOf<kinds>,
+        #[recorded] kinds: [NotificationKind],
+    }
+
+    errors {
+        /// The list is not the kept one with one kind more or one kind less. A connection starts
+        /// with an empty list.
+        #[binary] 1010,
+    }
+
+    facts {
+        #[recorded] "The client sends the whole list again each time it changes by one kind.",
+    }
+}

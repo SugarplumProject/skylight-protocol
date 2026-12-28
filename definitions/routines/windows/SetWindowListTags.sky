@@ -1,0 +1,16 @@
+/// Sets or clears tag bits on a list of windows.
+routine SetWindowListTags = 29247 on connection -> none {
+    request {
+        /// Number of windows. The server takes 0 to 1024.
+        #[binary, max = 1024] window_count: CountOf<windows>,
+        #[recorded] windows: [WindowId],
+        #[recorded] tags: WindowTags,
+        /// 0 to set the bits, 1 to clear them.
+        #[recorded] clear: u8,
+    }
+
+    facts {
+        #[binary] "With no windows the server answers 0 and changes nothing.",
+        #[binary] "The server reads only the first byte of `clear`.",
+    }
+}

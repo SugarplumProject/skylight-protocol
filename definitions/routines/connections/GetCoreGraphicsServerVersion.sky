@@ -1,0 +1,19 @@
+/// Gets the server's version.
+routine GetCoreGraphicsServerVersion = 29000 on service, session {
+    reply {
+        /// The session port.
+        #[recorded] session: Port<MAKE_SEND>,
+        /// The version, by the routine's name.
+        #[inferred] version: u32,
+        /// The server writes it together with `version`, as one 64-bit number.
+        #[binary, unknown] _: u32,
+        #[recorded, unknown] _: u8,
+    }
+
+    facts {
+        #[recorded]
+        "Clients call it on both ports: 24 times on the service port and 72 times on the session
+         port in the seven recordings.",
+        #[binary] "The version is always 600.",
+    }
+}

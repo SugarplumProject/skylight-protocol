@@ -1,0 +1,16 @@
+/// Gets the app that would come to the front if the front one left.
+routine GetNextToFrontProcess = 29349 on connection {
+    reply {
+        /// The app, or 0:0 if there is none.
+        #[binary] process: ProcessSerialNumber,
+    }
+
+    facts {
+        #[tested] "Dock, Finder, TextEdit and Calculator ask for it, mostly as an app quits.",
+        #[binary]
+        "It is the first app after the front one in LaunchServices' front to back order that is not
+         hidden. If there is none, the status is 0 all the same.",
+        #[binary]
+        "If the front process is not an ordinary app, the answer is the owner of the menu bar.",
+    }
+}

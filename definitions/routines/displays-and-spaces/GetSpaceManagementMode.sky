@@ -1,0 +1,11 @@
+/// Gets the Spaces management mode.
+routine GetSpaceManagementMode = 29555 on connection {
+    reply {
+        /// 1 in the recordings. The other values are not known.
+        #[recorded] mode: u64,
+    }
+
+    facts {
+        #[binary] "1 means that each display has Spaces of its own, which is Big Sur's default.",
+    }
+}

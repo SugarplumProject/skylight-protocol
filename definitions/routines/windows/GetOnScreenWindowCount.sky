@@ -1,0 +1,16 @@
+/// Counts the windows that are ordered in.
+routine GetOnScreenWindowCount = 29268 on connection {
+    request {
+        /// The owner, or 0 for all connections.
+        #[binary] connection: ConnectionId,
+    }
+
+    reply {
+        /// 0 for an unknown connection.
+        #[binary] count: u32,
+    }
+
+    facts {
+        #[binary] "The server does not check who asks, so a client can ask about any connection.",
+    }
+}

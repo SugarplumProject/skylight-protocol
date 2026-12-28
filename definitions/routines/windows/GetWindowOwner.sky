@@ -1,0 +1,44 @@
+/// Gets the connection that owns a window.
+routine GetWindowOwner = 29270 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// The connection that owns it, or 0 for the server's own windows.
+        #[recorded] owner: ConnectionId,
+        /// What the caller may do: 0x10000 if the window's sharing state is 1, 0x30000 if it is 2,
+        /// combined with the result of one more call that is not read yet.
+        #[binary, hex] access: u32,
+        /// The window's sharing state, or 0 if the caller may not capture the screen
+        /// (`_WSAuditTrailerIsScreenCaptureAllowed`).
+        #[binary] sharing: SharingState,
+    }
+
+    errors {
+        /// The window does not exist. The recorded ones asked for 0xffffffff.
+        #[recorded, in_recordings] 1000,
+        /// The caller has no access bits, unless a flag on its connection is set.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "The owner is the connection that the window really belongs to (`_WSGetSharedWindow`), not
+         the front app as in [FindWindow].",
+        #[recorded]
+        "The menu bar, window 3, has owner 0, and so have the server's other windows 2, 4 and 6. The
+         two other words are the same for them as for an app's window.",
+        #[recorded]
+        "Access was 0x30007 once, for a test program that asked about the menu bar."
+        holds {
+            { access: 0x30007 } => { window: 3, owner: 0, sharing: 1 } count 1 in "dock",
+        },
+        #[recorded] "No connection asked about a window of its own.",
+    }
+
+    unknowns {
+        "What the bits of `access` allow, and which call the last of them come from.",
+        "Which flag lets a connection without access through.",
+    }
+}

@@ -1,0 +1,24 @@
+/// Registers a color space and gets its id.
+routine RegisterColorSpace = 29853 on session {
+    request {
+        /// The same kind of plist as [CopyColorSpace] returns. It was 3834 bytes in the recordings.
+        #[recorded] plist: Memory<PropertyList>,
+        /// Byte count of `plist`.
+        #[recorded] size: SizeOf<plist>,
+    }
+
+    reply {
+        /// The id that the color space has now, never 0.
+        #[binary] color_space: ColorSpaceId,
+    }
+
+    facts {
+        #[binary] "The server keeps one list for all clients.",
+        #[recorded] "The same profile had the same id in every sample.",
+    }
+
+    unknowns {
+        "How the id is derived. It is not the start of an MD5, SHA-1 or SHA-256 digest, a CRC-32 or
+         an Adler-32 of the profile or the list.",
+    }
+}

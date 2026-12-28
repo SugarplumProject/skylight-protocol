@@ -1,0 +1,43 @@
+/// Ends a [DisableUpdateForConnection]. There is no reply, but the client's thread waits until the
+/// server signals the semaphore in the request, for at most one second.
+routine ReenableUpdateForConnectionSync = 29238 on connection -> none {
+    request {
+        /// The port given to `SLSReenableUpdateTokenCoalescing`, or null.
+        #[binary] coalescing: Port<MOVE_SEND>,
+        /// The semaphore that the client waits on. The client keeps one and sends it again each
+        /// time.
+        #[binary] semaphore: Semaphore<MOVE_SEND>,
+        /// The highest seed given to `SLSReenableUpdateTokenWithSeed` since the last call, 0 for
+        /// none.
+        #[binary, tally = false] seed: u32,
+    }
+
+    facts {
+        #[recorded]
+        "This and [DisableUpdateForConnection] came in equal numbers in every recording.",
+        #[binary] "A null or dead semaphore is skipped.",
+        #[binary]
+        "If the call turned updates back on, the signal waits for session notification 0x130.
+         Otherwise it is sent at once.",
+        #[inferred] "The notification means that the update has reached the screen.",
+        #[binary] "A server that shuts down signals every semaphore it still holds.",
+        #[binary]
+        "The client sends both rights with `COPY_SEND` and keeps its own. It makes another semaphore
+         only after a wait has timed out.",
+        #[binary]
+        "A first port that is not null is used to coalesce the connection's visual updates.",
+        #[recorded] "The first port was null in the recordings.",
+        #[binary]
+        "After a wait that timed out, SkyLight writes
+         `enable_updates_common timed out waiting for updates to reenable` to the macOS system
+         log.",
+    }
+
+    rules {
+        /// The client's thread stands still for a second when no signal comes.
+        #[binary]
+        server must signal {
+            "signal the semaphore exactly once for each message, and then release the right"
+        }
+    }
+}

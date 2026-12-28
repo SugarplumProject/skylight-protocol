@@ -1,0 +1,24 @@
+/// Says that a window may cover others without counting as something that hides them.
+#[inferred]
+routine WindowSetTrustedForObscuring = 29679 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// Whether the window is trusted.
+        #[recorded] trusted: u8,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1001,
+        /// The process does not have the entitlement.
+        #[binary] 1002,
+    }
+
+    facts {
+        #[recorded] "Dock said it of one of its windows each time it started.",
+    }
+
+    unknowns {
+        "What it changes.",
+    }
+}

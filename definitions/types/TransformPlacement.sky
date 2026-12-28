@@ -1,0 +1,16 @@
+/// Says which of a window's transforms is meant, and its place among them.
+#[binary, hex]
+id TransformPlacement: i32 {
+    /// The window's main transform, which all the others make together. A client can ask for it,
+    /// not set it.
+    #[binary] MAIN = 0x7fffff00,
+
+    facts {
+        #[binary]
+        "The server applies a window's transforms in ascending order of this number, which has a
+         sign.",
+        #[recorded]
+        "AppKit uses 0x8000000 for the animation of a window that opens, and 0x8000001 for a
+         slide.",
+    }
+}

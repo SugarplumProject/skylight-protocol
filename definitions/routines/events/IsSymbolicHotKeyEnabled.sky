@@ -1,0 +1,11 @@
+/// Asks whether a system hot key is on.
+routine IsSymbolicHotKeyEnabled = 29813 on session {
+    request {
+        #[recorded] hot_key: HotKeyId,
+    }
+
+    reply {
+        /// 1 if it is on. 0 for an id above 0xbd.
+        #[binary] enabled: u32,
+    }
+}

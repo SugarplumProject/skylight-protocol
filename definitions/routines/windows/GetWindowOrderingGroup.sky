@@ -1,0 +1,21 @@
+/// Gets the windows that are ordered together with a window.
+routine GetWindowOrderingGroup = 29388 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// The whole group, from top to bottom.
+        #[recorded] windows: Memory<[WindowId]>,
+        /// Byte count of `windows`, not their number. 0 for a window with no group.
+        #[recorded, tally] size: SizeOf<windows>,
+    }
+
+    facts {
+        #[recorded]
+        "It is the whole group, whichever window of it is asked about. With 0x47 and 0x48 attached
+         above 0x3f, asking about 0x48 gave 0x48, 0x47, 0x3f. With 0x49 above 0x3f and 0x4b above
+         0x49, asking about 0x4b gave 0x4b, 0x49, 0x3f.",
+        #[recorded] "All 12 replies in `status-items` were empty.",
+    }
+}

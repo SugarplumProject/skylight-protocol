@@ -1,0 +1,10 @@
+/// Gets a window's color space.
+routine GetWindowColorProfile = 29453 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] color_space: ColorSpaceId,
+    }
+}

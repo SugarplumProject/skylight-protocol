@@ -1,0 +1,26 @@
+/// Moves a window to a place that is given from the top left of another window.
+#[binary]
+routine SetWindowOriginRelativeToWindow = 29386 on connection -> none {
+    request {
+        /// The other window.
+        #[binary] reference: WindowId,
+        /// The window that moves.
+        #[binary] window: WindowId,
+        /// From the origin of `reference`, in points.
+        #[binary] x: f32,
+        /// From the origin of `reference`, in points.
+        #[binary] y: f32,
+        /// Not 0 also makes `reference` the movement parent of `window`. All 32 bits are read.
+        #[binary] attach: u32,
+    }
+
+    facts {
+        #[binary]
+        "If there is no `reference`, the place is counted from the desktop's origin. If there is no
+         `window`, nothing happens.",
+        #[binary] "The sender needs the right to change `window`, but not `reference`.",
+        #[binary]
+        "With `attach` and a `reference` of 0, the window is detached from its movement parent
+         ([AddWindowToWindowMovementGroup]).",
+    }
+}

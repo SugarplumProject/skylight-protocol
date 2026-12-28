@@ -1,0 +1,15 @@
+/// Gets where the menu bar of a Space is when it is shown.
+routine GetRevealedMenuBarBounds = 29568 on connection {
+    request {
+        #[recorded] space: SpaceId,
+    }
+
+    reply {
+        /// In points of the desktop.
+        #[recorded] bounds: Rect,
+    }
+
+    facts {
+        #[binary] "For a Space that does not exist the status is 0 as well, with `CGRectNull`.",
+    }
+}

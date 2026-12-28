@@ -1,0 +1,41 @@
+/// Lists the windows of some Spaces, front to back.
+routine CopyWindowsWithOptionsAndTags = 29526 on connection {
+    request {
+        /// The Spaces, or none for every Space.
+        #[binary, tally] spaces: Memory<[SpaceId]>,
+        /// Keep only the windows of this connection, or 0 for all. It is the sender in the
+        /// recordings.
+        #[recorded] connection: ConnectionId,
+        /// Number of Spaces, not of bytes.
+        #[binary] space_count: CountOf<spaces>,
+        #[binary] options: WindowListOptions,
+        /// A window must have one of these bits, or 0 for no test.
+        #[binary] any_set: WindowTags,
+        /// A window must have none of these bits, or 0 for no test.
+        #[binary] all_clear: WindowTags,
+    }
+
+    reply {
+        #[recorded] windows: Memory<[WindowId]>,
+        /// Number of ids, not of bytes.
+        #[recorded] count: CountOf<windows>,
+    }
+
+    errors {
+        /// None of the Spaces sent exists. One that does not exist among others is skipped.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[binary]
+        "A window at the level of the desktop icons is listed if and only if option 0x20 is set,
+         whatever its tags.",
+        #[binary] "A window is sticky if it has tag bit 11 and not 42, or if it has 44.",
+        #[binary]
+        "The server also follows the parent of a window with tag bit 7, and has a rule for windows
+         at the desktop levels.",
+        #[binary]
+        "`space_count` must be the size of `spaces` in bytes divided by 8 and rounded down. If not,
+         the status is -300.",
+    }
+}

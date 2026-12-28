@@ -1,0 +1,30 @@
+/// Finds which connections get an event at a point.
+routine WindowRoutingRecordsForScreenLocation = 29604 on connection {
+    request {
+        /// On the desktop.
+        #[recorded] x: i32,
+        /// On the desktop.
+        #[recorded] y: i32,
+    }
+
+    reply {
+        /// A dictionary with `WindowID` and `Routing Records`.
+        #[recorded] records: Memory<PropertyList>,
+        /// Byte count of `records`.
+        #[recorded] size: SizeOf<records>,
+    }
+
+    errors {
+        /// There is no window at the point.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[recorded]
+        "`Routing Records` is a list of dictionaries with `Connection ID`, `Context ID` (always 0)
+         and `Location`: the point in the window, as the real numbers `X` and `Y`.",
+        #[binary] "The window is the one that [FindWindow] finds from the front.",
+        #[binary]
+        "Records for structural regions drawn by other processes come before the one of the owner.",
+    }
+}

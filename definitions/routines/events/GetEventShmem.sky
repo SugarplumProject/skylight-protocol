@@ -1,0 +1,9 @@
+/// Gets the [shared pages](format:shared-pages) of event state.
+routine GetEventShmem = 29806 on session {
+    reply {
+        /// The scoreboard page.
+        #[binary] scoreboard: Port<MOVE_SEND>,
+        /// The event source page.
+        #[binary] event_source: Port<MOVE_SEND>,
+    }
+}

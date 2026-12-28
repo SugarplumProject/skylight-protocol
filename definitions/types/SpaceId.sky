@@ -1,0 +1,19 @@
+/// Names a Space.
+#[recorded]
+#[apple = "CGSSpaceID", source = community, found_in = "NUIKit/CGSInternal, CGSSpace.h"]
+id SpaceId: u64 {
+    /// The user Space of the recordings, which was there from the start.
+    #[recorded] USER = 1,
+
+    #[binary]
+    lifetime {
+        made_by: "The server, in the reply to [SpaceCreate].",
+        ends_with: "[SpaceDestroy], or the end of the connection that made it.",
+    }
+
+    facts {
+        #[recorded]
+        "Ids count up across the session. The Spaces that were made got 0xa to 0x12 in the
+         recordings.",
+    }
+}

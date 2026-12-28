@@ -1,0 +1,22 @@
+/// Gets the process behind a connection id.
+routine ConnectionGetPIDAndVersion = 29801 on session {
+    request {
+        #[recorded] connection: ConnectionId,
+    }
+
+    reply {
+        /// The process id.
+        #[recorded] pid: i32,
+        /// Perhaps a version, as the routine is called. It grows with the process id.
+        #[recorded, unknown] _: u32,
+    }
+
+    errors {
+        /// The connection is 0, or does not exist.
+        #[binary] 1002,
+    }
+
+    facts {
+        #[binary] "The server keeps both numbers as one of 64 bits.",
+    }
+}

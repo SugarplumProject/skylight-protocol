@@ -1,0 +1,17 @@
+/// Asks whether orderings are still to come.
+#[inferred]
+routine BlockWindowOrdering = 29367 on connection {
+    request {
+        /// The server compares it with a counter of the session.
+        #[binary] number: i32,
+    }
+
+    reply {
+        /// 1 if the counter is below `number`, otherwise 0.
+        #[binary] pending: i32,
+    }
+
+    facts {
+        #[binary] "When it is 1, the server also clears two flags for pending orderings.",
+    }
+}

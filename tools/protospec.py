@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Read the definitions of the SkyLight protocol, lay the messages out, and check them.
+"""Lay out the messages of the SkyLight protocol, take recorded ones apart, and count what the recordings have.
 
-    protospec.py check DEFINITIONS TABLE          every rule of definitions/README.md, against the stubs' table (20G1443.tsv)
-    protospec.py export DEFINITIONS [TABLE]       everything as JSON: layouts, values, vectors, what was seen, every text with its evidence, and
-                                                  the stubs' table, which is 20G1443.tsv beside DEFINITIONS by default
-    protospec.py verify DEFINITIONS RECORDING...  count again what was seen, in ws-dtrace.txt files, and compare
+    protospec.py verify DEFINITIONS RECORDING...          count again what was seen, in ws-dtrace.txt files, and compare
     protospec.py verify --write DEFINITIONS RECORDING...  the same, and first write the counts to counts/
 
-A message's layout is worked out from the order and the types of its fields, so no definition has an offset or a size. What was
-seen in the recordings is in counts/, one file for each, which only this tool writes.
+`skylight-idl` checks and exports the definitions (https://github.com/SugarplumProject/skylight-idl). This reads them through its
+`json` command, so it has to be in the PATH, as it is in the development shell. The layouts are here a second time, for `verify`
+and for the book. Both move into that tool with SugarplumProject/sugarplum#225.
 """
 import argparse
 import dataclasses
@@ -17,82 +15,19 @@ import math
 import plistlib
 import re
 import struct
+import subprocess
 import sys
 import tomllib
 import uuid
 from pathlib import Path
 
-EXPORT_FORMAT = 6
-BUILD = "20G1443"
-
 # The formats of the numbers, for `struct`.
 NUMBERS = {"u8": "B", "u16": "H", "u32": "I", "i32": "i", "f32": "f", "u64": "Q", "i64": "q", "f64": "d"}
-PORTS = {"port", "memory entry", "semaphore"}
-RIGHTS = {17: "MOVE_SEND", 19: "COPY_SEND", 20: "MAKE_SEND"}
-SERVED_ON = {"service", "session", "connection"}
-KINDS = {"id", "enum", "flags", "number", "struct", "bytes"}
-FORMAT_KINDS = {"message", "record", "data", "memory", "sequence"}
-SENDERS = {"server", "client", "both"}
 # The types of the values in an event's field, by the number in its key: the type's name, and whether it is big-endian. A key
 # does not say whether an integer has a sign, so a definition can have `i32` for `u32`. The bytes (`u8`) have no padding.
 EVENT_VALUES = {0: ("u64", False), 1: ("u8", False), 4: ("u32", False), 12: ("f32", True)}
 # The letters for lengths that vary, in the order in which a message has them.
 LETTERS = "nmkj"
-
-EVIDENCE = {"mac", "binary", "run", "inferred", "public"}
-# The strongest requirement that each kind of evidence can carry.
-SUPPORTS_MUST = {"binary", "run", "public"}
-SUPPORTS_MAY = EVIDENCE - {"inferred"}
-LEVELS = {"MUST", "MUST NOT", "SHOULD", "SHOULD NOT", "MAY"}
-KEYWORD = re.compile(r"\b(MUST|SHALL|SHOULD|REQUIRED|RECOMMENDED|MAY|OPTIONAL)\b")
-WHO = {"server", "client"}
-NAME_SOURCES = {"public", "binary", "community"}
-
-# Every key a file may have. A key that is not here is a typo, and an error.
-ROUTINE_KEYS = {
-    "id", "port", "one_way", "one_way_evidence", "status_only", "summary", "summary_evidence",
-    "request", "reply", "error", "fact", "rule", "unknown",
-}
-FIELD_KEYS = {
-    "name", "type", "in", "right", "list", "times", "size_of", "count_of", "max", "meaning", "unknown", "ignored", "evidence",
-    "note", "hex", "counted",
-}
-STRUCT_KEYS = {"name", "type", "times", "meaning", "unknown", "evidence", "hex"}
-TYPE_KEYS = {
-    "kind", "wire", "field", "hex", "counted", "apple", "summary", "evidence", "value", "other_values", "other_values_evidence", "life",
-    "fact", "rule", "unknown",
-}
-VALUE_KEYS = {"value", "bit", "name", "apple", "meaning", "unknown", "evidence"}
-ERROR_KEYS = {"code", "when", "evidence", "recorded"}
-FACT_KEYS = {"text", "evidence", "holds"}
-HOLDS_KEYS = {"in", "when", "then", "count"}
-RULE_KEYS = {"id", "who", "level", "text", "why", "evidence"}
-UNKNOWN_KEYS = {"text"}
-FORMAT_KEYS = {
-    "kind", "sent_by", "summary", "summary_evidence", "panel", "part", "from", "size", "size_chosen", "mapped", "access", "evidence", "examples",
-    "fact", "rule", "unknown",
-}
-PANEL_KEYS = {"title", "summary", "closed", "field"}
-FORMAT_FIELD_KEYS = {
-    "name", "type", "list", "times", "size_of", "meaning", "unknown", "evidence", "note", "hex",
-    "at", "key", "bits", "repeats", "big_endian", "events", "seen", "value",
-}
-PART_KEYS = {"title", "repeats", "step"}
-STEP_KEYS = {"routine", "title", "only", "text", "evidence"}
-LIFE_KEYS = {"made_by", "ends_with", "after", "evidence"}
-APPLE_KEYS = {"name", "source", "where"}
-VECTOR_KEYS = {
-    "name", "title", "from", "recording", "evidence", "status", "cut", "no_reply", "request", "request_memory", "reply",
-    "reply_memory",
-}
-COUNT_KEYS = {"samples", "sizes", "reply_sizes", "refused", "request", "reply"}
-SEEN_KEYS = {"values", "distinct", "not_saved"}
-RECORDING_KEYS = {"files", "recorded", "about"}
-# The keys whose text a reader sees.
-PROSE_KEYS = {
-    "summary", "meaning", "unknown", "ignored", "note", "when", "text", "why", "made_by", "ends_with", "after",
-    "other_values", "title", "events", "seen", "only",
-}
 
 
 class DefinitionError(Exception):
@@ -177,15 +112,25 @@ def with_strings(fields, way):
     return result
 
 
-def with_event_fields(name, definition, folder):
-    """The definition, in which a field that only has the `key` of an event's field gets its name and type from Event.toml."""
+def read_sky(folder):
+    """What the .sky files say, by folder and name, such as `types/WindowId`."""
+    try:
+        result = subprocess.run(["skylight-idl", "json", str(folder)], capture_output=True, text=True, encoding="utf-8")
+    except FileNotFoundError as error:
+        raise DefinitionError("no program `skylight-idl`: use the development shell (`nix develop`)") from error
+    if result.returncode:
+        raise DefinitionError(result.stderr.strip())
+    return json.loads(result.stdout)
+
+
+def with_event_fields(name, definition, event):
+    """The definition, in which a field that only has the `key` of an event's field gets its name and type from `Event`."""
     keyed = [field for panel in definition.get("panel", []) for field in panel.get("field", []) if "key" in field and "type" not in field]
     if keyed and name != "Event":
-        event = read_toml(folder / "formats" / "Event.toml")
-        known = {field["key"]: field for panel in event["panel"] for field in panel["field"] if "key" in field}
+        known = {field["key"]: field for panel in (event or {}).get("panel", []) for field in panel["field"] if "key" in field}
         for field in keyed:
             if field["key"] not in known:
-                raise DefinitionError(f"formats/{name}: Event.toml has no field {field['key']}, so it needs a `name` and a `type` here")
+                raise DefinitionError(f"formats/{name}: `Event` has no field {field['key']}, so it needs a `name` and a `type` here")
             for key in ("name", "type", "times", "list", "big_endian", "hex"):
                 if key in known[field["key"]]:
                     field.setdefault(key, known[field["key"]][key])
@@ -197,21 +142,22 @@ def load(folder):
     if not (folder / "routines").is_dir():
         raise DefinitionError(f"{folder}: no folder `routines` in it")
 
-    def by_name(sub):
-        return {path.stem: path for path in sorted((folder / sub).rglob("*.toml"))}
+    said = {tuple(path.split("/")): definition for path, definition in read_sky(folder).items()}
 
-    routines = by_name("routines")
-    definitions = {name: read_toml(path) for name, path in routines.items()}
-    for definition in definitions.values():
+    def by_name(kind):
+        return {path[-1]: definition for path, definition in said.items() if path[0] == kind}
+
+    routines, formats = by_name("routines"), by_name("formats")
+    for definition in routines.values():
         definition |= {way: with_strings(definition[way], way) for way in ("request", "reply") if way in definition}
     return Definitions(
-        types={name: read_toml(path) for name, path in by_name("types").items()},
-        routines=definitions,
-        formats={name: with_event_fields(name, read_toml(path), folder) for name, path in by_name("formats").items()},
-        vectors={name: read_toml(path).get("vector", []) for name, path in by_name("vectors").items()},
+        types=by_name("types"),
+        routines=routines,
+        formats={name: with_event_fields(name, definition, formats.get("Event")) for name, definition in formats.items()},
+        vectors={path.stem: read_toml(path).get("vector", []) for path in sorted((folder / "vectors").glob("*.toml"))},
         recordings=read_toml(folder / "recordings.toml"),
         counts={path.stem: read_toml(path) for path in sorted((folder / "counts").glob("*.toml"))},
-        subjects={name: path.parent.name for name, path in routines.items()},
+        subjects={path[-1]: path[-2] for path in said if path[0] == "routines"},
     )
 
 
@@ -244,18 +190,6 @@ def tokens(text):
         at = match.end()
     if at < len(text):
         yield "text", text[at:]
-
-
-def prose(value, key=None):
-    """Every text in a definition that a reader sees."""
-    if isinstance(value, dict):
-        for name, inner in value.items():
-            yield from prose(inner, name)
-    elif isinstance(value, list):
-        for inner in value:
-            yield from prose(inner, key)
-    elif isinstance(value, str) and key in PROSE_KEYS:
-        yield value
 
 
 # --- Types on the wire ---
@@ -817,696 +751,33 @@ def read_vector(definitions, routine, vector):
     return Vector(vector, request, memory, reply, reply_memory)
 
 
-# --- Checks ----------------------------------------------------------------------------------------------------------
-
-
-class Checker:
-    def __init__(self, definitions, table):
-        self.definitions, self.table, self.problems = definitions, table, []
-
-    def bad(self, where, text):
-        self.problems.append(f"{where}: {text}")
-
-    def keys(self, where, value, allowed, needed=()):
-        for key in sorted(set(value) - allowed):
-            self.bad(where, f"unknown key `{key}`")
-        for key in needed:
-            if key not in value:
-                self.bad(where, f"no `{key}`")
-
-    def evidence(self, where, value, key="evidence"):
-        if value.get(key) not in EVIDENCE:
-            self.bad(where, f"no evidence, or not one of {', '.join(sorted(EVIDENCE))}: `{key} = {value.get(key)!r}`")
-
-    def run(self):
-        definitions = self.definitions
-        for name, recording in definitions.recordings.items():
-            self.keys(f"recordings/{name}", recording, RECORDING_KEYS, ("files", "recorded", "about"))
-        for name in sorted(set(definitions.types) & set(self.table)):
-            self.bad(f"types/{name}", "a routine has the same name, so a link to it could be either")
-        for name, definition in definitions.types.items():
-            self.type(f"types/{name}", definition)
-            self.texts(f"types/{name}", definition)
-        for name, definition in definitions.routines.items():
-            self.routine(f"routines/{name}", name, definition)
-            self.texts(f"routines/{name}", definition)
-        for name, definition in definitions.formats.items():
-            self.format(f"formats/{name}", name, definition)
-            self.texts(f"formats/{name}", definition)
-        for group, counts in definitions.counts.items():
-            self.counts(f"counts/{group}", group, counts)
-        for name, vectors in definitions.vectors.items():
-            self.vectors(f"vectors/{name}", name, vectors)
-            self.texts(f"vectors/{name}", {"vector": vectors})
-        return self.problems
-
-    def texts(self, where, definition):
-        for text in prose(definition):
-            short = text if len(text) < 60 else text[:57] + "..."
-            if match := KEYWORD.search(text):
-                self.bad(where, f"{match[0]} outside of a rule's `level`: {short!r}")
-            if re.search(r"\[(mac|binary|run|inferred|public)\]", text):
-                self.bad(where, f"evidence goes in the key `evidence`, not in the text: {short!r}")
-            if "../" in text:
-                self.bad(where, f"a path out of the definitions: {short!r}")
-            if "—" in text:
-                self.bad(where, f"a long dash: {short!r}")
-            for kind, *rest in tokens(text):
-                if kind == "name" and rest[0] not in self.definitions.types and rest[0] not in self.table:
-                    self.bad(where, f"[{rest[0]}] is neither a type nor a routine: {short!r}")
-                if kind == "link" and not TOPIC.fullmatch(rest[1]):
-                    self.bad(where, f"a link goes to a [Name], `flow:` or `format:`, not to {rest[1]!r}: {short!r}")
-                if kind == "text" and ("](" in rest[0] or "`" in rest[0]):
-                    self.bad(where, f"a link or a piece of code that does not end: {short!r}")
-
-    def facts_and_rules(self, where, definition):
-        for fact in definition.get("fact", []):
-            self.keys(f"{where} fact", fact, FACT_KEYS, ("text",))
-            self.evidence(f"{where} fact {fact.get('text', '')[:40]!r}", fact)
-            for holds in fact.get("holds", []):
-                self.keys(f"{where} fact holds", holds, HOLDS_KEYS, ("when", "then", "count"))
-        for unknown in definition.get("unknown", []):
-            self.keys(f"{where} unknown", unknown, UNKNOWN_KEYS, ("text",))
-        ids = [rule.get("id") for rule in definition.get("rule", [])]
-        for rule in definition.get("rule", []):
-            at = f"{where} rule `{rule.get('id')}`"
-            self.keys(at, rule, RULE_KEYS, ("id", "who", "level", "text", "why"))
-            self.evidence(at, rule)
-            level, evidence = rule.get("level"), rule.get("evidence")
-            if rule.get("text", "").endswith("."):
-                self.bad(at, "its `text` has no period at the end: the page writes it")
-            if ids.count(rule.get("id")) > 1:
-                self.bad(at, "another rule has the same id")
-            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(rule.get("id"))):
-                self.bad(at, "an id has lowercase letters, digits and hyphens")
-            if rule.get("who") not in WHO:
-                self.bad(at, f"a rule is for a server or a client, not for {rule.get('who')!r}")
-            if level not in LEVELS:
-                self.bad(at, f"no level {level!r}")
-            elif level.startswith("MUST") and evidence not in SUPPORTS_MUST:
-                self.bad(at, f"a {level} cannot rest on `{evidence}`")
-            elif level == "MAY" and evidence not in SUPPORTS_MAY:
-                self.bad(at, f"a MAY cannot rest on `{evidence}`")
-            elif level.startswith("SHOULD") and evidence == "mac" and "not known" not in rule.get("why", ""):
-                self.bad(at, "a SHOULD that rests on `mac` has to say in `why` what is not known")
-
-    def type(self, where, definition):
-        self.keys(where, definition, TYPE_KEYS, ("kind", "field" if definition.get("kind") == "struct" else "wire", "summary"))
-        self.evidence(where, definition)
-        kind = definition.get("kind")
-        if kind not in KINDS:
-            self.bad(where, f"no kind {kind!r}")
-        if kind == "struct":
-            self.struct(where, definition)
-        elif kind != "bytes":
-            match = WIRE.fullmatch(str(definition.get("wire")))
-            if not match or match[1] not in NUMBERS:
-                self.bad(where, f"no wire type {definition.get('wire')!r}")
-        if "apple" in definition:
-            self.keys(f"{where} apple", definition["apple"], APPLE_KEYS, ("name", "source", "where"))
-            if definition["apple"].get("source") not in NAME_SOURCES:
-                self.bad(where, f"Apple's name has no source: {definition['apple'].get('source')!r}")
-        key = "bit" if kind == "flags" else "value"
-        numbers = [value.get(key) for value in definition.get("value", [])]
-        for value in definition.get("value", []):
-            at = f"{where} {key} {value.get(key)}"
-            self.keys(at, value, VALUE_KEYS, (key,))
-            self.evidence(at, value)
-            if numbers.count(value.get(key)) > 1:
-                self.bad(at, "it is there twice")
-            if ("unknown" in value) == ("name" in value or "meaning" in value):
-                self.bad(at, "it has either a `name` with a `meaning`, or `unknown`")
-        if "other_values" in definition:
-            self.evidence(where, definition, "other_values_evidence")
-        if "life" in definition:
-            self.keys(f"{where} life", definition["life"], LIFE_KEYS, ("made_by",))
-            self.evidence(f"{where} life", definition["life"])
-        self.facts_and_rules(where, definition)
-
-    def struct(self, where, definition):
-        """The fields of a structure. Every one starts at a multiple of 4."""
-        if "wire" in definition:
-            self.bad(where, "what a structure is on the wire follows from its fields, so it has no `wire`")
-        names = [field.get("name") for field in definition.get("field", [])]
-        for field in definition.get("field", []):
-            at = f"{where} field `{field.get('name')}`"
-            self.keys(at, field, STRUCT_KEYS, ("type",))
-            if "unknown" not in field or field["unknown"]:
-                self.evidence(at, field)
-            if "name" in field and names.count(field["name"]) > 1:
-                self.bad(at, "it is there twice")
-            if "unknown" in field and "meaning" in field or not {"unknown", "meaning", "name"} & set(field):
-                self.bad(at, "it needs a `name`, and at most one of `meaning` and `unknown`")
-            try:
-                size_of(field.get("type"), self.definitions.types)
-            except DefinitionError as error:
-                self.bad(at, str(error))
-
-    def routine(self, where, name, definition):
-        self.keys(where, definition, ROUTINE_KEYS, ("id", "port", "summary"))
-        if not set(ports_of(definition)) <= SERVED_ON or not ports_of(definition):
-            self.bad(where, f"no port {definition.get('port')!r}")
-        if "summary_evidence" in definition:
-            self.evidence(where, definition, "summary_evidence")
-        samples = self.definitions.samples(name)
-        if definition.get("one_way"):
-            if definition.get("reply") or definition.get("status_only"):
-                self.bad(where, "a one-way routine has no reply")
-            is_counted = set(self.definitions.counted(name)) == set(self.definitions.recordings)
-            if is_counted and not samples or "one_way_evidence" in definition:
-                self.evidence(where, definition, "one_way_evidence")
-        elif bool(definition.get("reply")) == bool(definition.get("status_only")):
-            self.bad(where, "say what the reply is: `[[reply]]` fields, `status_only = true` or `one_way = true`")
-
-        for error in definition.get("error", []):
-            at = f"{where} error {error.get('code')}"
-            self.keys(at, error, ERROR_KEYS, ("code", "when"))
-            self.evidence(at, error)
-        codes = [error.get("code") for error in definition.get("error", [])]
-        marked = [error.get("code") for error in definition.get("error", []) if error.get("recorded")]
-        for code in sorted(set(codes)):
-            if marked.count(code) > 1 or not marked.count(code) and codes.count(code) > 1 and self.definitions.refused(name, code):
-                self.bad(where, f"several errors have the code {code}, and one needs `recorded = true`: the one the recordings have")
-        self.facts_and_rules(where, definition)
-
-        for fact in definition.get("fact", []):
-            for holds in fact.get("holds", []):
-                for field in [*holds.get("when", {}), *holds.get("then", {})]:
-                    if way_of(self.definitions, name, field) is None:
-                        self.bad(where, f"`holds` names `{field}`, which is no field")
-                if samples and holds.get("in", next(iter(samples))) not in samples:
-                    self.bad(where, f"`holds` is about `{holds['in']}`, which has no samples")
-
-        for way in ("request", "reply"):
-            fields = definition.get(way, [])
-            names = [field["name"] for field in fields if "name" in field]
-            for name_twice in sorted({each for each in names if names.count(each) > 1}):
-                self.bad(where, f"{way}: two fields are named `{name_twice}`")
-            for index, field in enumerate(fields):
-                self.field(f"{where} {way} `{field.get('name', f'number {index + 1}')}`", field, names, fields)
-        self.layout(where, name, definition)
-
-    def field(self, where, field, names, fields):
-        # The length of a string is made by `with_strings`, and never written.
-        self.keys(where, field, FIELD_KEYS | ({"length_of"} if field.get("name") == f"{field.get('length_of')}_length" else set()), ("type",))
-        ways = [key for key in ("meaning", "unknown", "ignored") if key in field]
-        if len(ways) > 1:
-            self.bad(where, "it needs one of `meaning`, `unknown` and `ignored`")
-        if not ways and field.get("type") not in self.definitions.types:
-            self.bad(where, "it can do without a `meaning` only if its type is one of types/")
-        said = field.get("meaning", "").removeprefix("The ").rstrip(".").lower()
-        if said and said == field.get("name", "").replace("_", " "):
-            self.bad(where, "its `meaning` only repeats its name: leave it out")
-        if ways != ["unknown"] or field["unknown"]:
-            self.evidence(where, field)
-        if ways != ["unknown"] and "name" not in field:
-            self.bad(where, "it needs a `name`")
-        if not re.fullmatch(r"[a-z][a-z0-9_]*", field.get("name", "x")):
-            self.bad(where, "a name has lowercase letters, digits and underscores")
-        for text in prose(field):
-            if re.search(r"\b(always|every sample)\b", text):
-                self.bad(where, f"the values that were seen are in counts/: {text!r}")
-        if field.get("in") == "port":
-            if field.get("type") not in PORTS:
-                self.bad(where, f"no kind of port {field.get('type')!r}")
-            if field.get("right") not in RIGHTS.values():
-                self.bad(where, f"no `right` {field.get('right')!r}")
-        elif field.get("in") == "memory" and not field.get("list") and not is_bytes(field, self.definitions.types):
-            self.bad(where, f"memory is `bytes`, a type of that kind, or a list, not {field.get('type')!r}")
-        if field.get("list") and is_bytes(field, self.definitions.types):
-            self.bad(where, "a list is of numbers or structures")
-        for key in ("size_of", "length_of", "count_of"):
-            if key in field and field[key] not in names:
-                self.bad(where, f"`{key}` names `{field[key]}`, which is no field")
-        if field.get("in") == "memory":
-            counts = [key for other in fields for key in ("size_of", "count_of") if other.get(key) == field.get("name")]
-            if len(counts) != 1 or counts == ["count_of"] and not field.get("list"):
-                self.bad(where, "one field has to have the size of this memory in bytes (`size_of`), or in items (`count_of`)")
-
-    def format(self, where, name, definition):
-        kind = definition.get("kind")
-        self.keys(where, definition, FORMAT_KEYS, ("kind",))
-        if kind not in FORMAT_KINDS:
-            self.bad(where, f"no kind {kind!r}")
-        if definition.get("sent_by", "both") not in SENDERS:
-            self.bad(where, f"it is `sent_by` the server, the client or both, not {definition['sent_by']!r}")
-        if (kind == "memory") != ("from" in definition) or not set(definition) & {"size", "mapped", "access"} <= ({"size", "mapped", "access"} if kind == "memory" else set()):
-            self.bad(where, "`from`, `size`, `mapped` and `access` are for `memory`, which needs a `from`")
-        if "size_chosen" in definition and (definition["size_chosen"] is not True or "size" not in definition):
-            self.bad(where, "`size_chosen` is `true`, next to a `size`")
-        if (kind == "sequence") != ("part" in definition):
-            self.bad(where, "a `sequence` has a `[[part]]` with steps, and nothing else has one")
-        if "summary_evidence" in definition:
-            self.evidence(where, definition, "summary_evidence")
-        if kind == "memory":
-            self.evidence(where, definition)
-            routine, _, field = definition.get("from", "").partition(".")
-            fields = self.definitions.routines.get(routine, {}).get("reply", [])
-            if not any(each.get("name") == field and each.get("in") == "port" for each in fields):
-                self.bad(where, f"`from` names a port in a reply, as in `GetEventShmem.scoreboard`, and not {definition.get('from')!r}")
-        for part in definition.get("part", []):
-            at = f"{where} part {part.get('title')!r}"
-            self.keys(at, part, PART_KEYS, ("title",))
-            if part.get("repeats", True) is not True:
-                self.bad(at, "`repeats` is `true`, or is left out")
-            if not part.get("step"):
-                self.bad(at, "it has no `[[part.step]]`")
-            for number, step in enumerate(part.get("step", []), 1):
-                self.keys(f"{at} step {number}", step, STEP_KEYS, ("text",))
-                self.evidence(f"{at} step {number}", step)
-                if ("routine" in step) == ("title" in step):
-                    self.bad(f"{at} step {number}", "it needs a `routine` or, if no message is sent, a `title`, and not both")
-                if "routine" in step and step["routine"] not in self.definitions.routines:
-                    self.bad(f"{at} step {number}", f"no definition of the routine {step['routine']!r}")
-        titles = [panel.get("title") for panel in definition.get("panel", [])]
-        for panel in definition.get("panel", []):
-            at = f"{where} panel {panel.get('title')!r}"
-            self.keys(at, panel, PANEL_KEYS, ("title", "field"))
-            if titles.count(panel.get("title")) > 1:
-                self.bad(at, "it is there twice")
-            for field in panel.get("field", []):
-                self.format_field(f"{at} `{field.get('name')}`", field, titles, [each.get("name") for each in panel["field"]])
-            try:
-                panel_layout(self.definitions, panel, definition.get("size"))
-            except (DefinitionError, KeyError, ValueError) as error:
-                self.bad(at, f"cannot lay it out: {error}")
-        numbers = [field["key"] for panel in definition.get("panel", []) for field in panel.get("field", []) if "key" in field]
-        for number in sorted({each for each in numbers if name == "Event" and numbers.count(each) > 1}):
-            self.bad(where, f"the field {number} is there twice")
-        self.facts_and_rules(where, definition)
-        try:
-            for vector, data in format_examples(self.definitions, name):
-                read_format(self.definitions, name, data)
-        except (DefinitionError, KeyError, ValueError, struct.error) as error:
-            self.bad(where, f"cannot read an example: {error}")
-
-    def format_field(self, where, field, titles, names):
-        self.keys(where, field, FORMAT_FIELD_KEYS, () if "repeats" in field or "bits" in field else ("type",))
-        self.evidence(where, field)
-        says = [key for key in ("meaning", "unknown", "value") if field.get(key) is not None]
-        if len(says) > 1 or not says and field.get("type") not in self.definitions.types:
-            self.bad(where, "it needs one of `meaning`, `unknown` and a list of `value`, or a type from `types/`")
-        if not re.fullmatch(r"[a-z][a-z0-9_]*", field.get("name", "x")) or "name" not in field and "unknown" not in field:
-            self.bad(where, "it needs a `name`, with lowercase letters, digits and underscores")
-        if len({"at", "key", "bits"} & set(field)) > 1:
-            self.bad(where, "it needs one of `at`, `key` and `bits`, or none")
-        if "repeats" in field and field["repeats"] not in titles:
-            self.bad(where, f"it repeats {field['repeats']!r}, which is no panel here")
-        if "size_of" in field and field["size_of"] not in names:
-            self.bad(where, f"`size_of` names `{field['size_of']}`, which is no field")
-        for value in field.get("value", []):
-            self.keys(f"{where} value {value.get('value')}", value, {"value", "meaning", "evidence"}, ("value", "meaning"))
-            self.evidence(f"{where} value {value.get('value')}", value)
-        if re.search(r"\b(always|every sample)\b", field.get("meaning", "")):
-            self.bad(where, "the values that were seen go in `seen`")
-
-    def counts(self, where, group, counts):
-        """What the tool wrote. An edit by hand, or a field that has another name now, is found here."""
-        if group not in self.definitions.recordings:
-            self.bad(where, "no such recording in recordings.toml")
-            return
-        for name, found in counts.items():
-            at = f"{where} {name}"
-            if name not in self.definitions.routines:
-                self.bad(at, "no such routine")
-                continue
-            self.keys(at, found, COUNT_KEYS, ("samples",))
-            codes = [str(error["code"]) for error in self.definitions.routines[name].get("error", [])]
-            for code in sorted(set(found.get("refused", {})) - set(codes)):
-                self.bad(at, f"the status {code} was seen, and no error has it")
-            for way in ("request", "reply"):
-                try:
-                    message = layout(self.definitions, name, way)
-                except (DefinitionError, KeyError):
-                    continue
-                parts = {part.name: part for part in message.fields()} if message else {}
-                for field in sorted(set(found.get(way, {})) - set(parts)):
-                    self.bad(at, f"`{field}` is no field of the {way}")
-                for field in sorted(set(found.get(way, {})) & set(parts)):
-                    self.seen(f"{at} {way} `{field}`", parts[field].field, found[way][field], self.definitions.answered(name, way).get(group, 0))
-                for size in found.get("sizes" if way == "request" else "reply_sizes", []):
-                    if not message.least <= size <= message.most:
-                        self.bad(at, f"a {way} of {size} bytes was recorded, outside of {message.least} to {message.most}")
-
-    def seen(self, where, field, seen, answered):
-        self.keys(where, seen, SEEN_KEYS)
-        if not self.definitions.is_counted(field):
-            self.bad(where, "its values are not to be written down (`counted`)")
-        known = self.definitions.types.get(field.get("type"), {})
-        listed = {value["value"] for value in known.get("value", []) if "value" in value}
-        if "distinct" in seen:
-            return
-        total = sum(count for _, count in seen.get("values", [])) + seen.get("not_saved", 0)
-        if total != answered:
-            self.bad(where, f"the values add up to {total}, and there are {answered} samples")
-        for value, _ in seen.get("values", []):
-            if known.get("kind") == "enum" and value not in listed:
-                self.bad(where, f"{value} was seen, and {field['type']} does not list it")
-
-    def layout(self, where, name, definition):
-        row = self.table.get(name)
-        if row is None:
-            self.bad(where, "the table has no such routine")
-            return
-        if int(row["msgh_id"]) != definition.get("id"):
-            self.bad(where, f"the table has the id {row['msgh_id']}, not {definition.get('id')}")
-        for way in ("request", "reply"):
-            try:
-                message = layout(self.definitions, name, way)
-            except (DefinitionError, KeyError) as error:
-                self.bad(where, f"cannot lay out the {way}: {error}")
-                continue
-            if message is None:
-                continue
-            if way == "reply":
-                want = {"most": int(row["max_reply_size"])}
-            else:
-                want = {"least": int(row["min_request_size"]), "most": int(row["max_request_size"])}
-                has_descriptors = any("in" in field for field in definition.get("request", []))
-                if has_descriptors != (row["request_complex"] == "yes"):
-                    self.bad(where, "the table says something else about whether the request has descriptors")
-            for which, size in want.items():
-                if getattr(message, which) != size:
-                    self.bad(where, f"the {way} is {getattr(message, which)} bytes at {which}, and the table has {size}")
-
-    def origin(self, where, vector):
-        if vector.get("from") == "recorded":
-            files = [file for group in self.definitions.recordings.values() for file in group["files"]]
-            if vector.get("recording") not in files:
-                self.bad(where, f"no recording {vector.get('recording')!r}")
-        elif vector.get("from") == "constructed":
-            self.evidence(where, vector)
-        else:
-            self.bad(where, "a vector is either `recorded` or `constructed`")
-
-    def message(self, where, vector):
-        """A message that is no call of a routine, such as a wakeup."""
-        self.keys(where, vector, {"name", "title", "from", "recording", "evidence", "message"}, ("name", "title", "from", "message"))
-        data = bytes.fromhex(vector.get("message", ""))
-        if len(data) < 24 or word(data, 4) != len(data):
-            self.bad(where, f"it is {len(data)} bytes, and its header does not say so")
-        elif unnamed(data) != data:
-            self.bad(where, "it has a port name or an address, which should be 0")
-
-    def vectors(self, where, name, vectors):
-        if name in self.definitions.formats:
-            for vector in vectors:
-                at = f"{where} `{vector.get('name')}`"
-                self.origin(at, vector)
-                self.message(at, vector)
-            return
-        if name not in self.definitions.routines:
-            self.bad(where, "no such routine")
-            return
-        definition = self.definitions.routines[name]
-        for vector in vectors:
-            at = f"{where} `{vector.get('name')}`"
-            self.keys(at, vector, VECTOR_KEYS, ("name", "title", "from", "request"))
-            self.origin(at, vector)
-            if ("reply" in vector) == bool(definition.get("one_way") or "status" in vector or vector.get("no_reply")):
-                self.bad(at, "it has a `reply`, or its routine is one-way, or it has the `status` of a refusal or `no_reply`")
-            try:
-                self.vector(at, name, definition, vector)
-            except (DefinitionError, KeyError, ValueError, struct.error) as error:
-                self.bad(at, f"cannot read it: {error}")
-
-    def vector(self, where, name, definition, vector):
-        read = read_vector(self.definitions, name, vector)
-        for way, extra in (("request", 0), ("reply", 100)):
-            if way not in vector:
-                continue
-            data = bytes.fromhex(vector[way])
-            if word(data, 4) != len(data):
-                self.bad(where, f"the {way} is {len(data)} bytes, and its header says {word(data, 4)}")
-            if word(data, 20) != definition["id"] + extra:
-                self.bad(where, f"the {way} has the id {word(data, 20)}")
-            if neutral(data) != data:
-                self.bad(where, f"the {way} has a port name or an address, which should be 0")
-        for way, pieces, given in (("request", read.request, read.memory), ("reply", read.reply or [], read.reply_memory)):
-            self.memory(f"{where} {way}", pieces, given, vector.get("cut", False))
-        for piece in [*read.request, *(read.reply or [])]:
-            known = self.definitions.types.get((piece.part.field or {}).get("type"), {})
-            if known.get("kind") == "enum" and piece.part.role == "number" and "status" not in vector:
-                if piece.value not in {value["value"] for value in known.get("value", [])}:
-                    self.bad(where, f"`{piece.part.name}` is {piece.value}, which its type does not list")
-
-
-    def memory(self, where, pieces, given, cut):
-        """Whether the memory, its descriptor and the count in the message agree."""
-        regions = [piece for piece in pieces if piece.part.role == "memory"]
-        if len(regions) != len(given):
-            self.bad(where, f"it has {len(regions)} regions, and the vector the bytes of {len(given)}")
-        sizes = {}
-        for piece, data in zip(regions, given):
-            size = sizes[piece.part.name] = word(piece.data, 12)
-            if len(data) > size or len(data) < size and not cut:
-                self.bad(where, f"`{piece.part.name}` has {len(data)} bytes, its descriptor says {size}")
-        for piece in pieces:
-            field = piece.part.field or {}
-            of, items = field.get("size_of", field.get("count_of")), "count_of" in field
-            if of in sizes:
-                kind = next(region.part.field["type"] for region in regions if region.part.name == of)
-                each = size_of(kind, self.definitions.types) if items else 1
-                if piece.value * each != sizes[of]:
-                    self.bad(where, f"`{piece.part.name}` is {piece.value}, and `{of}` has {sizes[of]} bytes")
-
-
-def check(definitions, table):
-    return Checker(definitions, table).run()
-
-
-def not_counted(definitions):
-    """Notes about the routines that no `verify --write` has counted. That needs the recordings, so it is no error."""
-    for group in definitions.recordings:
-        missing = [name for name in definitions.routines if name not in definitions.counts.get(group, {})]
-        if missing:
-            some = ", ".join(missing[:3]) + (f" and {len(missing) - 3} more" if len(missing) > 3 else "")
-            yield f"not counted in `{group}`: {some}. `verify --write` does it"
-
-
-# --- Export ----------------------------------------------------------------------------------------------------------
-
-
-MOST_VALUES = 8  # A field with more different values has only their number, as in counts/.
-
-
-def all_seen(definitions, routine, way, name):
-    """The values of a field in all recordings together: `{"values": [[value, count], ...]}`, the most frequent first, or their
-    number if they are many. That is `at_least` so many if several recordings have the field and one of them has only a number.
-    `not_saved` counts the samples whose memory is missing. `None` if nothing was written down."""
-    seen = definitions.seen(routine, way, name)
-    if not seen:
-        return None
-    counts = {}
-    for each in seen.values():
-        for value, count in each.get("values", []):
-            old = counts.get(str(value), (value, 0))
-            counts[str(value)] = (value, old[1] + count)
-    numbers = [each["distinct"] for each in seen.values() if "distinct" in each]
-    if numbers or len(counts) > MOST_VALUES:
-        result = {"distinct": max([len(counts), *numbers])}
-        if numbers and len(seen) > 1:
-            result["at_least"] = True
-    else:
-        result = {"values": [list(each) for each in sorted(counts.values(), key=lambda each: -each[1])]}
-    missing = sum(each.get("not_saved", 0) for each in seen.values())
-    return result | ({"not_saved": missing} if missing else {})
-
-
-def export(definitions, table):
-    """Everything a program needs to build, read and test the messages, and everything that the definitions say about them,
-    with its evidence, so that code can have the same documentation as the book. `table` has every routine of the server, also
-    those without a definition."""
-
-    def some(value, *keys):
-        """These keys of a table, those that it has."""
-        return {key: value[key] for key in keys if key in value}
-
-    def said(definition):
-        """What a routine, a type and a format can all have."""
-        return {
-            "facts": [some(fact, "text", "evidence") for fact in definition.get("fact", [])],
-            "rules": [some(rule, "id", "who", "level", "text", "why", "evidence") for rule in definition.get("rule", [])],
-            "unknowns": [unknown["text"] for unknown in definition.get("unknown", [])],
-        }
-
-    def texts(field):
-        hexadecimal = {"hex": True} if is_hex(definitions, field) else {}
-        return some(field, "meaning", "unknown", "ignored", "note", "evidence") | hexadecimal
-
-    def message(name, way):
-        found = layout(definitions, name, way)
-        if found is None:
-            return None
-        fields = []
-        for part in found.fields():
-            entry = {"name": part.name, "at": part.at, "type": part.field["type"]}
-            if part.after:
-                entry["after"] = [{"count": count, "each": each, "padded": is_padded} for count, each, is_padded in part.after]
-            if part.role in ("memory", "port"):
-                entry["in"] = part.role
-                if part.role == "port":
-                    entry["right"] = part.field["right"]
-            else:
-                entry["wire"] = part.role if part.role in ("text", "bytes") else on_wire(part.field["type"], definitions.types)
-            entry |= some(part.field, "list", "times", "size_of", "length_of", "count_of", "max") | texts(part.field)
-            if seen := all_seen(definitions, name, way, part.name):
-                entry["seen"] = finite(seen)
-            fields.append(entry)
-        result = {"size": found.least if found.least == found.most else [found.least, found.most], "fields": fields}
-        return result | ({"recorded_sizes": sizes} if (sizes := definitions.sizes(name, way)) else {})
-
-    def errors(name, definition):
-        """The errors in their order. `refused` has how many requests got the status, by recording. If several errors have the
-        same code, it is with the one that was recorded."""
-        codes = [error["code"] for error in definition.get("error", [])]
-        for error in definition.get("error", []):
-            is_the_one = error.get("recorded") or codes.count(error["code"]) == 1
-            refused = definitions.refused(name, error["code"]) if is_the_one else {}
-            yield some(error, "code", "when", "evidence") | ({"refused": refused} if refused else {})
-
-    def vector(name, one):
-        read = read_vector(definitions, name, one)
-        result = some(one, "name", "title", "from", "recording", "evidence", "status", "cut", "no_reply")
-        result["request"] = bytes.fromhex(one["request"]).hex()
-        if read.memory:
-            result["request_memory"] = [data.hex() for data in read.memory]
-        if read.reply is not None:
-            result["reply"] = bytes.fromhex(one["reply"]).hex()
-            if read.reply_memory:
-                result["reply_memory"] = [data.hex() for data in read.reply_memory]
-        for way, pieces in (("request", read.request), ("reply", read.reply or [])):
-            values = {p.part.name: p.value for p in pieces if p.part.field and p.part.role != "padding" and p.value is not None}
-            result[f"{way}_values"] = finite(values)
-        return result
-
-    def finite(value):
-        """JSON has no infinity, so that is a text."""
-        if isinstance(value, dict):
-            return {key: finite(inner) for key, inner in value.items()}
-        if isinstance(value, list):
-            return [finite(inner) for inner in value]
-        return str(value) if isinstance(value, float) and not math.isfinite(value) else value
-
-    def placed(part):
-        """A field of a format, at its offset, with its key in an event, or with its bits. `wire` is one of its numbers."""
-        place = {"key": part.at} if part.role == "key" else {"bits": part.field["bits"]} if part.role == "bits" else {"at": part.at}
-        result = {"name": part.name} | place | some(part.field, "type", "list", "times", "size_of", "repeats", "big_endian", "events", "seen")
-        if "type" in part.field and not is_bytes(part.field, definitions.types):
-            result["wire"] = on_wire(part.field["type"], definitions.types)
-        result |= texts(part.field)
-        if "value" in part.field:
-            result["values"] = [some(value, "value", "meaning", "evidence") for value in part.field["value"]]
-        return result
-
-    types = {}
-    for name, definition in definitions.types.items():
-        types[name] = some(definition, "kind", "summary", "evidence", "apple") | ({"hex": True} if definition.get("hex") else {})
-        if definition["kind"] == "struct":
-            types[name]["size"] = size_of(name, definitions.types)
-            types[name]["fields"], at = [], 0
-            for field in definition["field"]:
-                types[name]["fields"].append(some(field, "name", "type", "times") | {"at": at} | texts(field))
-                at += padded(size_of(field["type"], definitions.types, field.get("times", 1)))
-        else:
-            types[name]["wire"] = definition["wire"]
-            key = "bit" if definition["kind"] == "flags" else "value"
-            types[name]["values"] = [
-                {key: value[key], "name": value.get("name")} | some(value, "apple", "meaning", "unknown", "evidence") for value in definition.get("value", [])
-            ]
-        types[name] |= some(definition, "other_values", "other_values_evidence", "life") | said(definition)
-    formats = {}
-    for name, definition in definitions.formats.items():
-        formats[name] = some(definition, "kind", "sent_by", "summary", "summary_evidence", "from", "size", "size_chosen", "mapped", "access", "evidence")
-        formats[name]["panels"] = [
-            some(panel, "title", "summary") | {"fields": [placed(part) for part in panel_layout(definitions, panel).fields()]}
-            for panel in definition.get("panel", [])
-        ]
-        formats[name]["parts"] = [
-            some(part, "title", "repeats") | {"steps": [some(step, "routine", "title", "only", "text", "evidence") for step in part["step"]]}
-            for part in definition.get("part", [])
-        ]
-        formats[name]["examples"] = [
-            some(vector, "name", "title", "from", "recording")
-            | {"bytes": data.hex(), "values": [[p.part.name, finite(p.value)] for p in read_format(definitions, name, data)]}
-            for vector, data in format_examples(definitions, name)
-        ]
-        formats[name] |= said(definition)
-    routines = {}
-    for name, definition in definitions.routines.items():
-        routines[name] = {
-            "id": definition["id"],
-            "ports": ports_of(definition),
-            "subject": definitions.subjects[name],
-            **some(definition, "summary", "summary_evidence"),
-            "one_way": definition.get("one_way", False),
-            **some(definition, "one_way_evidence"),
-            **({"samples": definitions.samples(name)} if definitions.counted(name) else {}),
-            "request": message(name, "request"),
-            "reply": message(name, "reply"),
-            "errors": list(errors(name, definition)),
-            **said(definition),
-            "vectors": [vector(name, one) for one in definitions.vectors.get(name, [])],
-        }
-    return {"format": EXPORT_FORMAT, "build": BUILD, "types": types, "formats": formats, "routines": routines, "table": list(rows(table))}
-
-
-def rows(table):
-    """The stubs' table in the order of the file. What was not read out of a stub is `None`: how many bytes a request has at most, or
-    its size and whether it is complex."""
-    for row in table.values():
-        least, most = (int(row[key]) if row[key] else None for key in ("min_request_size", "max_request_size"))
-        yield {
-            "subsystem": row["subsystem"],
-            "id": int(row["msgh_id"]),
-            "routine": row["routine"],
-            "size": least if row["request_size_kind"] == "fixed" or least is None else [least, most],
-            "complex": {"yes": True, "no": False}.get(row["request_complex"]),
-        }
-
-
 # --- Command line ----------------------------------------------------------------------------------------------------
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    one = commands.add_parser("check")
-    one.add_argument("definitions", type=Path)
-    one.add_argument("table", type=Path)
-    one = commands.add_parser("export")
-    one.add_argument("definitions", type=Path)
-    one.add_argument("table", type=Path, nargs="?")
     one = commands.add_parser("verify")
     one.add_argument("definitions", type=Path)
     one.add_argument("recordings", type=Path, nargs="+", metavar="RECORDING")
     one.add_argument("--write", action="store_true", help="write the counts of these recordings first")
     args = parser.parse_args()
 
+    import recordings
+
     try:
         definitions = load(args.definitions)
-        if args.command == "export":
-            table = load_table(args.table or args.definitions.resolve().parent / f"{BUILD}.tsv")
-            print(json.dumps(export(definitions, table), indent=1, ensure_ascii=False))
-            return 0
-        if args.command == "check":
-            problems, notes = check(definitions, load_table(args.table)), list(not_counted(definitions))
-        else:
-            import recordings
-
-            if args.write:
-                for path in recordings.write(definitions, args.definitions, args.recordings):
-                    print(f"wrote {path}")
-                definitions = load(args.definitions)
-            problems, notes = recordings.verify(definitions, args.recordings), []
+        if args.write:
+            for path in recordings.write(definitions, args.definitions, args.recordings):
+                print(f"wrote {path}")
+            definitions = load(args.definitions)
+        problems = recordings.verify(definitions, args.recordings)
     except DefinitionError as error:
-        problems, notes = [str(error)], []
-    for note in notes:
-        print(f"note: {note}")
+        problems = [str(error)]
     for problem in problems:
         print(f"error: {problem}", file=sys.stderr)
     if not problems:
-        print(f"{args.command}: ok, {len(definitions.routines)} routines, {len(definitions.types)} types, {len(definitions.formats)} formats")
+        print(f"verify: ok, {len(definitions.routines)} routines")
     return bool(problems)
 
 

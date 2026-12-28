@@ -1,0 +1,25 @@
+/// Takes the next show or hide request for this process.
+routine DequeueHideOrShowServiceReq = 29448 on connection {
+    reply {
+        /// `HIDE` or `SHOW`.
+        #[binary] operation: ShowHideOperation,
+        /// The request's id, for [CompleteServiceReq].
+        #[binary] id: ServiceRequestId,
+        #[recorded] process: ProcessSerialNumber,
+    }
+
+    errors {
+        /// The connection's process is not registered.
+        #[binary] -600,
+    }
+
+    facts {
+        #[recorded]
+        "An [AppShowHideOp] of 7 arrived here as 3 and one of 2 as 2, for the same processes in the
+         same order.",
+        #[binary]
+        "The server only asks a process to hide (2) or to show (3), so both kinds of show arrive as
+         3.",
+        #[binary] "With no request waiting, the reply repeats the last operation, with a new id.",
+    }
+}

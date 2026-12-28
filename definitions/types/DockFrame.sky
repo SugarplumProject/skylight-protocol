@@ -1,0 +1,16 @@
+/// Where the Dock is, and why.
+#[recorded, tally]
+struct DockFrame {
+    /// In points.
+    #[recorded] x: f32,
+    /// In points.
+    #[recorded] y: f32,
+    /// In points.
+    #[recorded] width: f32,
+    /// In points.
+    #[recorded] height: f32,
+    /// 5 is the only one recorded.
+    #[recorded, unknown] reason: i32,
+    /// 2 for a Dock at the bottom. No other value was recorded.
+    #[recorded] orientation: i32,
+}

@@ -1,0 +1,18 @@
+/// Gets the name of a Space.
+routine SpaceCopyName = 29533 on connection {
+    request {
+        #[recorded] space: SpaceId,
+    }
+
+    reply {
+        /// The name in UTF-8. It was empty in the recordings.
+        #[recorded, tally, max = 1024] name: str,
+    }
+
+    errors {
+        /// The Space does not exist.
+        #[binary] 1010,
+        /// The Space has no name object.
+        #[binary] 1000,
+    }
+}

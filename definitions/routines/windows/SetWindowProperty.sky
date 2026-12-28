@@ -1,0 +1,20 @@
+/// Sets a named property of a window.
+routine SetWindowProperty = 29248 on connection -> none {
+    request {
+        #[recorded] value: Memory<PropertyList>,
+        #[recorded] window: WindowId,
+        /// The property's name.
+        #[recorded, tally, max = 128] key: str,
+        /// Byte count of `value`.
+        #[recorded] value_size: SizeOf<value>,
+    }
+
+    facts {
+        #[binary]
+        "A key that is not UTF-8 sets nothing, and the status is 0 for a window that the sender may
+         change.",
+        #[recorded]
+        "The value of `kCGSWindowTitle` is a string, and that of `FadeDuration` a number. The other
+         recorded keys have booleans.",
+    }
+}

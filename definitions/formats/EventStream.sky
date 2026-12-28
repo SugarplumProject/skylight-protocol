@@ -1,0 +1,21 @@
+/// What [GetPortStreamOutofline] returns: records one after another, little-endian unless a row
+/// says otherwise.
+encoding EventStream from server {
+    layout "Each record" {
+        #[recorded] kind: u32 {
+            /// An [event](format:event).
+            #[recorded] 0,
+            /// A [notification](format:notification).
+            #[recorded] 1,
+        },
+        /// Length of what follows, in bytes.
+        #[recorded] length: SizeOf<record>,
+        /// The event or the notification.
+        #[recorded] record: bytes,
+    }
+
+    examples {
+        "GetPortStreamOutofline.notification",
+        "GetPortStreamOutofline.entered",
+    }
+}

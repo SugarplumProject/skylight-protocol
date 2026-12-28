@@ -1,0 +1,21 @@
+/// Makes the sender's process the one that a special key is for, or gives the key back.
+routine RegisterForKey = 29344 on connection -> status {
+    request {
+        /// The sender's own.
+        #[recorded] psn: ProcessSerialNumber,
+        #[binary] key: SpecialKey,
+        /// 1 to register, 0 to give the key back.
+        #[binary] register: u32,
+    }
+
+    errors {
+        /// The key is above 6.
+        #[binary] -50,
+        /// The psn is not known.
+        #[binary] -600,
+        /// The psn is not the sender's, or it does not have the key that it gives back.
+        #[binary] 1010,
+        /// Another process has the key.
+        #[binary] 1011,
+    }
+}

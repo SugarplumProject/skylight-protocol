@@ -1,0 +1,16 @@
+/// One of the rights to a window, which different connections can have.
+#[binary]
+enum WindowRight: u32 {
+    /// The owner's.
+    #[binary] _ = 1,
+    /// Has a holder of its own in the window's record. It is the owner's when that is empty.
+    #[binary, unknown] _ = 2,
+    /// Has a holder of its own in the window's record. It is the owner's when that is empty.
+    #[binary, unknown] _ = 4,
+    /// Refused with status 1000.
+    #[binary] others,
+
+    unknowns {
+        "What rights 2 and 4 allow, and what sets their holders.",
+    }
+}

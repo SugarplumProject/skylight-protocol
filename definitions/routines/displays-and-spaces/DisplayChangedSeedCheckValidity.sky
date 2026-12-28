@@ -1,0 +1,12 @@
+/// Asks whether the display configuration is still the one with this seed.
+routine DisplayChangedSeedCheckValidity = 29672 on connection {
+    request {
+        /// The seed that the client knows.
+        #[recorded] seed: DisplayChangedSeed,
+    }
+
+    reply {
+        /// 1 if it is.
+        #[recorded] current: u8,
+    }
+}

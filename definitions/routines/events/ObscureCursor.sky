@@ -1,0 +1,20 @@
+/// Hides the cursor until the pointer moves.
+routine ObscureCursor = 29818 on session -> status {
+    request {
+        /// The sender's in the recordings.
+        #[recorded] connection: ConnectionId,
+    }
+
+    errors {
+        /// The connection is 0, or does not exist.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[recorded] "AppKit asks while the user types in TextEdit.",
+        #[binary]
+        "Nothing is hidden for a connection that may not set the cursor, and the status is still
+         0.",
+        #[binary] "Nothing changes if the cursor is hidden already.",
+    }
+}

@@ -1,0 +1,7 @@
+/// Detaches every window that is attached to this one.
+#[binary]
+routine ClearWindowMovementGroup = 29389 on connection -> #[binary] none {
+    request {
+        #[binary] window: WindowId,
+    }
+}

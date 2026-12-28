@@ -1,0 +1,14 @@
+/// Names a surface of a window.
+#[recorded, hex]
+#[apple = "CGSSurfaceID", source = community, found_in = "NUIKit/CGSInternal, CGSSurface.h"]
+id SurfaceId: u32 {
+    /// No surface.
+    #[binary] NONE = 0,
+
+    #[binary]
+    lifetime {
+        made_by: "The server, in the reply to [AddSurface].",
+        ends_with: "[RemoveSurface], or the end of the window.",
+        after_end: "The server can give the number to another surface.",
+    }
+}

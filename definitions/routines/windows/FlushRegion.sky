@@ -1,0 +1,14 @@
+/// Shows what the client drew in a window's backing.
+routine FlushRegion = 29281 on connection -> none {
+    request {
+        /// In window coordinates. An empty one means the whole window.
+        #[binary] region: Memory<Region>,
+        #[recorded] window: WindowId,
+        /// Byte count of `region`.
+        #[recorded] size: SizeOf<region>,
+    }
+
+    unknowns {
+        "Whether the client has scaled the region by the resolution of the window.",
+    }
+}

@@ -1,0 +1,10 @@
+/// Gets a window's tag bits.
+routine GetWindowTags = 29246 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] tags: WindowTags,
+    }
+}

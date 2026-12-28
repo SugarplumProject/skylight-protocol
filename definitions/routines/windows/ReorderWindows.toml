@@ -1,5 +1,0 @@
-id = 29380
-port = "connection"
-one_way = true
-summary = "By the name, applies pending reordering."
-summary_evidence = "inferred"

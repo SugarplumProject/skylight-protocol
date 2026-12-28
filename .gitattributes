@@ -1,0 +1,2 @@
+# The definitions look like Rust.
+*.sky linguist-language=Rust

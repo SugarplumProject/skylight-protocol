@@ -1,0 +1,24 @@
+/// The session has one scoreboard for all clients.
+#[binary]
+shmem Scoreboard from server {
+    #[binary]
+    page { port: GetEventShmem.scoreboard, size: 0x400, mapped: 0x400, access: read }
+
+    layout "Page" {
+        /// The pointer's position, x and then y, in screen points from the top left.
+        /// `SLSGetCurrentCursorLocation` reads it.
+        #[binary, offset = 0x0] pointer: [f32; 2],
+        /// The current event flags. `SLSCurrentEventFlags` reads them.
+        #[binary, offset = 0x8] event_flags: EventFlags,
+        /// The keyboard event seed. `SLSCurrentKeyboardEventSeed` reads it.
+        #[binary, offset = 0xc] keyboard_event_seed: u32,
+        /// The cursor's seed ([RegisterCursorImages]). `SLSCurrentCursorSeed` reads it.
+        #[binary, offset = 0x10] cursor_seed: u32,
+    }
+
+    facts {
+        #[binary]
+        "Apple's server writes the position for events of type 5, 6, 7, 23, 24 and 27 (moves, drags
+         and tablet events), and not for presses.",
+    }
+}

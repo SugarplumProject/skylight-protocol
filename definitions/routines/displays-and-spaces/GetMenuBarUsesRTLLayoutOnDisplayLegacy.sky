@@ -1,0 +1,17 @@
+/// Gets whether the menu bar on a display is laid out from right to left.
+routine GetMenuBarUsesRTLLayoutOnDisplayLegacy = 29639 on connection {
+    request {
+        /// The display's UUID as text. All F is the main display.
+        #[recorded, tally, max = 128] display: str,
+    }
+
+    reply {
+        /// 1 if it is.
+        #[recorded] right_to_left: u8,
+    }
+
+    errors {
+        /// The text is empty, or the display does not exist.
+        #[binary] 1001,
+    }
+}

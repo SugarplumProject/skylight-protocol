@@ -1,0 +1,8 @@
+/// Asks whether the system's interface runs right to left.
+#[inferred]
+routine GetSystemUIHasRTLDirection = 29641 on connection {
+    reply {
+        /// 1 if it does.
+        #[recorded] right_to_left: u8,
+    }
+}

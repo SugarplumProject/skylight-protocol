@@ -1,0 +1,4 @@
+shmem DisplayInfo from server {
+    #[binary]
+    page { port: GetDisplayShmem.read_only_info, size: 0x17800, mapped: 0x2f00, access: read }
+}

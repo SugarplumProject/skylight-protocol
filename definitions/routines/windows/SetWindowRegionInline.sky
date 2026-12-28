@@ -1,0 +1,12 @@
+/// Sets a named region of a window. The region is inline, not in memory of its own.
+routine SetWindowRegionInline = 29462 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// `kPkgDragRegion`, `kPkgButtonRegion` or `kPkgActivationRegion`.
+        #[recorded, tally, max = 128] name: str,
+        /// Byte count of `region`.
+        #[binary, max = 16384] size: SizeOf<region>,
+        /// In window coordinates.
+        #[recorded] region: Region,
+    }
+}

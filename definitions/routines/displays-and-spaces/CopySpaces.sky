@@ -1,0 +1,19 @@
+/// Gets the Spaces that a mask selects.
+routine CopySpaces = 29524 on connection {
+    request {
+        #[binary] mask: SpaceMask,
+    }
+
+    reply {
+        /// The Spaces that the mask selects.
+        #[recorded, tally] spaces: Memory<[SpaceId]>,
+        /// Number of ids, not of bytes.
+        #[recorded] count: CountOf<spaces>,
+    }
+
+    facts {
+        #[recorded]
+        "Mask 0xb gets the three Spaces that Dock and Notification Center made, the newest first.
+         Every other mask gets only the user Space.",
+    }
+}

@@ -1,0 +1,18 @@
+/// Gets the color space that was registered under an id.
+routine CopyColorSpace = 29854 on session {
+    request {
+        #[recorded] color_space: ColorSpaceId,
+    }
+
+    reply {
+        /// An ICC profile, 3834 bytes for 0x7ba06ee3, or the name of a color space, 61 bytes for
+        /// 0xdf7d28d9.
+        #[recorded] plist: Memory<PropertyList>,
+        /// Byte count of `plist`.
+        #[recorded] size: SizeOf<plist>,
+    }
+
+    facts {
+        #[recorded] "The name of 0xdf7d28d9 is `kCGColorSpaceSRGB`.",
+    }
+}

@@ -1,0 +1,21 @@
+/// Gets a window's frame on the desktop.
+routine GetWindowShapeBounds = 29259 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// In points.
+        #[recorded] x: i32,
+        /// In points.
+        #[recorded] y: i32,
+        /// In points.
+        #[recorded] width: i32,
+        /// In points.
+        #[recorded] height: i32,
+    }
+
+    facts {
+        #[recorded] "A window that has no shape yet has a frame of four zeros.",
+    }
+}

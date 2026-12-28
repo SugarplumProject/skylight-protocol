@@ -1,0 +1,13 @@
+/// Names one taking of the keys.
+#[recorded]
+id KeyFocusId: i32 {
+    #[binary]
+    lifetime {
+        made_by: "The server, in the reply to [StealKeyFocusReturningID].",
+        ends_with: "[ReleaseKeyFocusWithID].",
+    }
+
+    facts {
+        #[binary] "Ids count up from 101, and start there again after the largest `i32`.",
+    }
+}

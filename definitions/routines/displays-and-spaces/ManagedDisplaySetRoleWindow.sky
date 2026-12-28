@@ -1,0 +1,28 @@
+/// Names the window that has a role on a display.
+routine ManagedDisplaySetRoleWindow = 29577 on connection -> none {
+    request {
+        /// The display's UUID as text. `Main` or a UUID of zeros is the main one, and an empty text
+        /// the one that the window is on.
+        #[binary, tally, max = 128] display: str,
+        /// 1 is the desktop window. The server knows no other role.
+        #[inferred] role: u64,
+        /// The window, or 0 to end the role.
+        #[binary] window: WindowId,
+    }
+
+    facts {
+        #[recorded] "Finder calls it once when it launches, with role 1 and its desktop window.",
+        #[recorded]
+        "In the Dock recording it sends the same message twice while it runs, 1.5 s apart, with the
+         UUID of all F.",
+        #[binary]
+        "The status is 0 even when nothing changes: for another role, a window that does not exist,
+         or a text that names no display.",
+        #[binary] "There is no check of who asks: any connection may name any window.",
+        #[binary] "A display has one window of the role. The role ends when the window does.",
+        #[binary]
+        "`ManagedDisplaysCopyRoleWindows` (29576) reads it back: for a list of displays, or all, the
+         window ids of the role. Nothing has been seen to call it, and our server does not handle
+         it.",
+    }
+}

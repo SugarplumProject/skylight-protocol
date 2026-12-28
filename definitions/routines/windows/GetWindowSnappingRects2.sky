@@ -1,0 +1,49 @@
+/// Gets what a window can snap to while it is resized.
+routine GetWindowSnappingRects2 = 29264 on connection {
+    request {
+        /// The window that is resized.
+        #[recorded] window: WindowId,
+        /// The most rectangles to send. The server sends at most 1024.
+        #[binary] max_rectangles: u64,
+        /// The most displays to send. The server sends at most 1024.
+        #[binary] max_displays: u64,
+    }
+
+    reply {
+        /// Number of `rectangles`.
+        #[recorded, max = 1024] rectangle_count: CountOf<rectangles>,
+        /// On the desktop, front to back. In the recordings Calculator's window, then the Dock.
+        #[recorded] rectangles: [Rect],
+        /// Number of `edges`, the same.
+        #[recorded, max = 1024] edge_count: CountOf<edges>,
+        /// The edges of each rectangle to snap to.
+        #[recorded] edges: [SnapEdges],
+        /// Number of rectangles there are, with those above the limit.
+        #[binary] all_rectangles: u64,
+        /// Number of `displays`.
+        #[recorded, max = 1024] display_count: CountOf<displays>,
+        /// The displays' frames.
+        #[recorded] displays: [Rect],
+        /// Number of displays there are.
+        #[binary] all_displays: u64,
+        /// The frame of the window asked about.
+        #[recorded] frame: Rect,
+    }
+
+    facts {
+        #[recorded] "AppKit asks when a live resize starts.",
+        #[binary]
+        "The windows are those on screen, except the one asked about, from level 0 up to its level,
+         with an opacity of at least 0.2.",
+        #[binary]
+        "A window that other windows of the list cover is left out. One that is partly covered gives
+         the rectangles that can be seen, with only the edges that can be seen.",
+        #[binary]
+        "Also left out are the windows of the same movement group, and those whose app set the
+         property `SLWindowDisallowSnappingTargetKey`.",
+        #[binary] "The Dock's rectangle comes last, if it is wider and taller than 4 points.",
+        #[binary]
+        "A window that does not exist gets status 0, no rectangles, the displays, and a frame whose
+         bits are all 1.",
+    }
+}

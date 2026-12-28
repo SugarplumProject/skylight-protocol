@@ -1,0 +1,18 @@
+/// Gets whether a window has an alpha channel.
+routine GetWindowHasAlpha = 29262 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// 1 if it has one, 0 if not.
+        #[recorded] has_alpha: u8,
+    }
+
+    facts {
+        #[binary] "The server writes only the first byte of the word of `has_alpha`.",
+        #[binary]
+        "For a window that does not exist the status is 0 too, and the server does not write
+         `has_alpha`.",
+    }
+}

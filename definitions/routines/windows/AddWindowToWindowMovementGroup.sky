@@ -1,0 +1,25 @@
+/// Attaches a window to a parent, with which it moves from then on.
+routine AddWindowToWindowMovementGroup = 29390 on connection -> none {
+    request {
+        #[recorded] parent: WindowId,
+        /// The window to attach.
+        #[recorded] window: WindowId,
+    }
+
+    facts {
+        #[recorded] "AppKit sends it for child windows and for the menu of a status item.",
+        #[binary] "The sender needs rights to both windows. Otherwise nothing happens.",
+        #[binary] "A window has one parent, and a new one takes the place of the old one.",
+        #[binary]
+        "A window that gets its first parent gets tag bit 7 (`0x80`), and loses it with its last.",
+        #[binary]
+        "The group moves when the server moves the parent itself: while the user drags it, or when a
+         status item gets another place in the bar.",
+        #[binary]
+        "A move that an app asks for with [MoveWindowOnMatchingDisplayChangedSeed] moves the one
+         window. `SLSMoveWindowWithGroup`, a transaction with operation 0x15, moves the group.",
+        #[binary]
+        "When a window goes, those attached to it are attached to its own parent, if it has one. An
+         ordering group only comes apart.",
+    }
+}

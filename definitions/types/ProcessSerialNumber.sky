@@ -1,0 +1,21 @@
+/// Names an app: the "psn".
+#[header, tally = false]
+#[apple = "ProcessSerialNumber", source = header, found_in = "MacTypes.h"]
+struct ProcessSerialNumber {
+    /// Apple's name is `highLongOfPSN`.
+    #[header] high: u32,
+    /// Apple's name is `lowLongOfPSN`.
+    #[header] low: u32,
+
+    #[recorded]
+    lifetime {
+        made_by: "The client, in [CreateApplication]. LaunchServices can reserve one for a process
+                  before that.",
+    }
+
+    facts {
+        #[recorded] "The high word was 0 in every message.",
+        #[header]
+        "0:0 is no process (`kNoProcess`), and 0:2 the sender itself (`kCurrentProcess`).",
+    }
+}

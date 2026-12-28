@@ -1,0 +1,15 @@
+/// Reads a property of a connection.
+routine GetConnectionProperty = 29382 on connection {
+    request {
+        #[recorded] connection: ConnectionId,
+        /// The property's name.
+        #[recorded, tally, max = 128] key: str,
+    }
+
+    reply {
+        /// The property's value. It is empty for a property that is not set, as in all recordings.
+        #[binary] value: Memory<PropertyList>,
+        /// Byte count of `value`.
+        #[recorded] size: SizeOf<value>,
+    }
+}

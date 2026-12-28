@@ -1,0 +1,26 @@
+/// The level of a window. Windows of a higher level are in front of those of a lower one.
+#[header]
+#[apple = "CGWindowLevel", source = header, found_in = "CGWindowLevel.h"]
+quantity WindowLevel: i32 {
+    /// Icons on the desktop.
+    #[header, apple = "kCGDesktopIconWindowLevel"] DESKTOP_ICON = -2147483603,
+    /// Ordinary windows.
+    #[header, apple = "kCGNormalWindowLevel"] NORMAL = 0,
+    /// The Dock.
+    #[header, apple = "kCGDockWindowLevel"] DOCK = 20,
+    /// The menu bar.
+    #[header, apple = "kCGMainMenuWindowLevel"] MAIN_MENU = 24,
+    /// Status items.
+    #[header, apple = "kCGStatusWindowLevel"] STATUS = 25,
+    /// Open menus.
+    #[header, apple = "kCGPopUpMenuWindowLevel"] POP_UP_MENU = 101,
+    /// The cursor.
+    #[header, apple = "kCGCursorWindowLevel"] CURSOR = 2147483630,
+
+    facts {
+        #[header]
+        "These are the levels in this book. Apple's header has more. An app can use any other
+         number.",
+        #[recorded] "[GetWindowLevel] also gave 23, -2147483624 and -2147483626.",
+    }
+}

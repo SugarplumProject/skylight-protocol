@@ -1,0 +1,15 @@
+/// Makes the connection the session's universal owner. Dock is it.
+routine SetUniversalOwner = 29201 on connection -> status {
+    errors {
+        /// The process does not have the entitlement.
+        #[binary] 1002,
+        /// Another connection is the universal owner.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "The universal owner may change every window, and only it may broadcast
+         ([PostBroadcastNotification]).",
+    }
+}

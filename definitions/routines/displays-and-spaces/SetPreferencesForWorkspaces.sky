@@ -1,0 +1,13 @@
+/// Sets the user's preferences for Spaces.
+routine SetPreferencesForWorkspaces = 29456 on connection -> status {
+    request {
+        /// A dictionary: `WorkspaceSwitchOnAppActivation` true.
+        #[recorded] preferences: Memory<PropertyList>,
+        /// Byte count of `preferences`. It was 80 in the recordings.
+        #[recorded] size: SizeOf<preferences>,
+    }
+
+    facts {
+        #[binary] "The status is always 0.",
+    }
+}

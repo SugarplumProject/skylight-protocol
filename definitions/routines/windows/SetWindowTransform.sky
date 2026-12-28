@@ -1,0 +1,27 @@
+/// Draws a window scaled, moved or turned, without changing its frame.
+routine SetWindowTransform = 29233 on connection -> none {
+    request {
+        #[recorded] placement: TransformPlacement,
+        /// Bits 0x1, 0x4 and 0x4000000 do something.
+        #[binary, unknown, hex] options: u32,
+        #[recorded] window: WindowId,
+        /// The inverse of what is drawn.
+        #[recorded] transform: Transform,
+    }
+
+    facts {
+        #[recorded] "AppKit animates TextEdit's window with it when the window opens.",
+        #[recorded]
+        "The transform takes a point of the picture to the point of the window that is shown there,
+         both from the top left corner of the frame. The opening animation starts at a scale of 1000
+         with -292707 and -237762: the window at a thousandth of its size, about its centre.",
+        #[binary]
+        "The window has one transform for each placement. The server applies them in ascending order
+         of the placement, as a signed number, after the translation by minus the window's origin.
+         [GetWindowTransform] returns that product as the main transform.",
+        #[binary] "The identity removes the transform, and is how each animation ends.",
+        #[binary]
+        "A transform whose determinant is 0 or not finite, or whose translation is not finite, is
+         logged as a singular matrix and changes nothing.",
+    }
+}

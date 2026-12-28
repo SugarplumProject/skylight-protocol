@@ -1,0 +1,9 @@
+/// Gets the display whose menu bar is in use.
+routine CopyActiveMenuBarDisplayIdentifier = 29566 on connection {
+    reply {
+        /// One string: the display's UUID as text. All F is the main display.
+        #[recorded] display: Memory<PropertyList>,
+        /// Byte count of `display`. It was 80 in the recordings.
+        #[recorded] size: SizeOf<display>,
+    }
+}

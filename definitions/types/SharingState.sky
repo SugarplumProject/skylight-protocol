@@ -1,0 +1,15 @@
+/// Whether other processes may read the contents of a window, or also change them.
+#[header]
+#[apple = "CGWindowSharingType", source = header, found_in = "CGWindow.h"]
+enum SharingState: u32 {
+    /// Other processes may not read them.
+    #[header, apple = "kCGWindowSharingNone"] NONE = 0,
+    /// Other processes may read them. This is AppKit's default.
+    #[header, apple = "kCGWindowSharingReadOnly"] READ_ONLY = 1,
+    /// Other processes may read and change them.
+    #[header, apple = "kCGWindowSharingReadWrite"] READ_WRITE = 2,
+
+    facts {
+        #[inferred] "The numbers in the messages are those of Apple's public type.",
+    }
+}

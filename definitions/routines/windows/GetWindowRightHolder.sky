@@ -1,0 +1,32 @@
+/// Gets the connection that has a right to a window.
+routine GetWindowRightHolder = 29216 on connection {
+    request {
+        #[recorded] window: WindowId,
+        #[binary] right: WindowRight,
+    }
+
+    reply {
+        #[recorded] holder: ConnectionId,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary, in_recordings] 1000,
+        /// `right` is not a value that [WindowRight] lists.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[recorded]
+        "In every sample about an app's window the holder is the owner, whether the owner itself
+         asks or another connection.",
+        #[recorded]
+        "All 8 refusals are for an app that asks for right 1 to a window it has just closed with
+         [TerminateWindow].",
+        #[binary]
+        "The menu bar, window 3, has no holder of its own. The answer is the front app's connection
+         (`_WSWindowResolveActivationDependentOwnership`), as in [FindWindow] and unlike
+         [GetWindowOwner].",
+        #[recorded] "All 7 samples for window 3 name the connection that asked.",
+    }
+}

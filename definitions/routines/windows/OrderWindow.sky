@@ -1,0 +1,23 @@
+/// Orders one window in or out.
+routine OrderWindow = 29210 on connection -> status {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] mode: OrderMode,
+        /// The window that it is placed against, or 0 for none.
+        #[binary, tally] against: WindowId,
+    }
+
+    errors {
+        /// The window does not exist, or the sender may not order it.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "If the connection has a certain transaction open, the order is put in it instead.",
+        #[recorded]
+        "Calculator closes a menu with it. Before that it sets the window's properties
+         `FadeOnOrderOut` and `FadeDuration`, and it orders the window out twice, about 240 ms
+         apart.",
+    }
+}

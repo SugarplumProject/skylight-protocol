@@ -1,0 +1,15 @@
+/// Where a window goes in the order of the windows.
+#[binary]
+#[apple = "CGSWindowOrderingMode", source = community, found_in = "NUIKit/CGSInternal, CGSWindow.h"]
+enum OrderMode: i32 {
+    /// Below another window, or at the bottom of its level.
+    #[recorded] BELOW = -1,
+    /// Out: the window is no longer on screen.
+    #[recorded] OUT = 0,
+    /// Above another window, or at the top of its level.
+    #[recorded] ABOVE = 1,
+    /// On top, whatever other window is named.
+    #[recorded] FRONT = 2,
+    /// [Refused](note:ordering).
+    #[recorded] others,
+}

@@ -1,0 +1,49 @@
+/// A set of event types, one bit for each: bit n is type n.
+#[recorded, hex]
+flags EventMask: u32 {
+    /// The left button goes down.
+    #[header, apple = "NSEventTypeLeftMouseDown"] LEFT_MOUSE_DOWN = 1 << 1,
+    /// The left button goes up.
+    #[header, apple = "NSEventTypeLeftMouseUp"] LEFT_MOUSE_UP = 1 << 2,
+    /// The right button goes down.
+    #[header, apple = "NSEventTypeRightMouseDown"] RIGHT_MOUSE_DOWN = 1 << 3,
+    /// The right button goes up.
+    #[header, apple = "NSEventTypeRightMouseUp"] RIGHT_MOUSE_UP = 1 << 4,
+    /// The pointer moves with no button down.
+    #[header, apple = "NSEventTypeMouseMoved"] MOUSE_MOVED = 1 << 5,
+    /// It moves with the left button down.
+    #[header, apple = "NSEventTypeLeftMouseDragged"] LEFT_MOUSE_DRAGGED = 1 << 6,
+    /// It moves with the right button down.
+    #[header, apple = "NSEventTypeRightMouseDragged"] RIGHT_MOUSE_DRAGGED = 1 << 7,
+    /// The pointer enters a region.
+    #[header, apple = "NSEventTypeMouseEntered"] MOUSE_ENTERED = 1 << 8,
+    /// It leaves a region.
+    #[header, apple = "NSEventTypeMouseExited"] MOUSE_EXITED = 1 << 9,
+    /// A key goes down.
+    #[header, apple = "NSEventTypeKeyDown"] KEY_DOWN = 1 << 10,
+    /// A key goes up.
+    #[header, apple = "NSEventTypeKeyUp"] KEY_UP = 1 << 11,
+    /// A modifier key goes down or up.
+    #[header, apple = "NSEventTypeFlagsChanged"] FLAGS_CHANGED = 1 << 12,
+    /// An event of AppKit's own.
+    #[header, apple = "NSEventTypeAppKitDefined"] KIT_DEFINED = 1 << 13,
+    /// The scroll wheel moves.
+    #[header, apple = "NSEventTypeScrollWheel"] SCROLL_WHEEL = 1 << 22,
+    /// Another button goes down.
+    #[header, apple = "NSEventTypeOtherMouseDown"] OTHER_MOUSE_DOWN = 1 << 25,
+    /// Another button goes up.
+    #[header, apple = "NSEventTypeOtherMouseUp"] OTHER_MOUSE_UP = 1 << 26,
+    /// The pointer moves with another button down.
+    #[header, apple = "NSEventTypeOtherMouseDragged"] OTHER_MOUSE_DRAGGED = 1 << 27,
+    /// A gesture.
+    #[header, apple = "NSEventTypeGesture"] GESTURE = 1 << 29,
+
+    facts {
+        #[inferred]
+        "The bits are those of AppKit's public event types (`NSEvent.h`), which has a few more. The
+         types in the [event stream](format:event-stream) agree with it for 1 to 13 and 22.",
+        #[recorded]
+        "Types 19, 20 and 21 in the stream are about processes, though the header has gestures
+         there.",
+    }
+}

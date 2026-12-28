@@ -1,0 +1,10 @@
+/// Names the login session's audit session.
+#[inferred]
+#[apple = "au_asid_t", source = header, found_in = "bsm/audit.h"]
+id AuditSessionId: u32 {
+    facts {
+        #[recorded]
+        "It was 100006 in the recordings, and 100007 in `goal27-mig-dock`. In
+         [CopySessionClientDictionary] the reply's `kCGSSessionAuditIDKey` repeats it.",
+    }
+}

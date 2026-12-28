@@ -1,0 +1,18 @@
+/// Tells the server that the client handles a system hot key.
+#[inferred]
+routine SetSymbolicHotKeyWithOption = 29409 on connection -> status {
+    request {
+        /// The client's number for it.
+        #[recorded] number: HotKeyNumber,
+        #[recorded] hot_key: HotKeyId,
+        /// It is 0 or 1.
+        #[recorded, unknown] option: u32,
+    }
+
+    facts {
+        #[recorded] "`number` counts up in each process, together with the numbers of [SetHotKey].",
+        #[recorded]
+        "The option isn't fixed for a hot key: 0xb0 came with both. Two processes sent 0xa3, 0xaf
+         and 0xbd with 1 in every recording.",
+    }
+}

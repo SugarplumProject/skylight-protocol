@@ -1,0 +1,10 @@
+/// Attaches a window to a parent, with which it is ordered from then on.
+routine AddWindowToWindowOrderingGroup = 29393 on connection -> none {
+    request {
+        /// The window to attach.
+        #[recorded] window: WindowId,
+        /// 1 for above the parent, -1 for below it.
+        #[inferred] place: i32,
+        #[recorded] parent: WindowId,
+    }
+}

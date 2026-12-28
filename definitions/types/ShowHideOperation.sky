@@ -1,0 +1,18 @@
+/// What an app is asked to do.
+#[binary]
+enum ShowHideOperation: u32 {
+    /// Hide.
+    #[binary] HIDE = 2,
+    /// Show. In [AppShowHideOp] with psn 0:0 it is the same as 6.
+    #[binary] SHOW = 3,
+    /// Hide all others.
+    #[binary] HIDE_OTHERS = 4,
+    /// Does nothing.
+    #[binary, unknown] _ = 5,
+    /// Show all.
+    #[binary] SHOW_ALL = 6,
+    /// Show. It arrives at the app as 3.
+    #[binary] _ = 7,
+    /// Do nothing. The status is 0.
+    #[binary] others,
+}

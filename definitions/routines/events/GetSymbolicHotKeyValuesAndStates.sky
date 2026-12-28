@@ -1,0 +1,37 @@
+/// Asks which keys several system hot keys are pressed with, and which of them are on.
+routine GetSymbolicHotKeyValuesAndStates = 29815 on session {
+    request {
+        /// Number of ids.
+        #[binary, max = 256] count: CountOf<hot_keys>,
+        #[recorded] hot_keys: [HotKeyId],
+    }
+
+    reply {
+        /// The number of ids.
+        #[binary, max = 256] character_count: CountOf<characters>,
+        /// The characters, or 0xffff for none.
+        #[binary, hex] characters: [u32],
+        /// The same number.
+        #[binary, max = 256] key_count: CountOf<keys>,
+        #[binary] keys: [KeyCode],
+        /// The same number.
+        #[binary, max = 256] modifier_count: CountOf<modifiers>,
+        #[binary] modifiers: [EventFlags],
+        /// The same number.
+        #[binary, max = 256] state_count: CountOf<states>,
+        /// 1 for a hot key that is on.
+        #[binary] states: [u32],
+    }
+
+    errors {
+        /// One id is above 0xbd. The reply then has no values.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[binary]
+        "The kind is not checked. The character and the key code are the low halves of the first two
+         words of [GetSymbolicHotKeyRepresentation], and the modifiers are the third.",
+        #[recorded] "Hot key 0xa4, which is modifiers alone, has 0xffff, 0 and 0.",
+    }
+}

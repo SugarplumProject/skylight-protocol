@@ -1,0 +1,23 @@
+/// Sets the mask that rounds a window's corners.
+routine SetWindowCornerMask = 29227 on connection -> none {
+    request {
+        /// One byte for each pixel. It was 529, 644 or 1452 bytes in the recordings.
+        #[inferred] mask: Memory<bytes>,
+        #[recorded] window: WindowId,
+        /// Byte count of `mask`: its width times its height.
+        #[recorded] size: SizeOf<mask>,
+        /// Width of the mask in pixels.
+        #[inferred] width: u32,
+        /// Height of the mask in pixels.
+        #[inferred] height: u32,
+        /// Probably one bit for each corner.
+        #[inferred] corners: u32,
+        /// The part of the mask that stretches, in fractions of its width and height.
+        #[inferred, tally] stretch: Rect,
+    }
+
+    facts {
+        #[recorded]
+        "One mask is 23×23 with 10/23, 10/23, 3/23, 3/23: the three pixels in the middle stretch.",
+    }
+}

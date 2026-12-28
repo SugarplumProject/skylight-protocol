@@ -1,0 +1,3 @@
+/// By the name, switches to a Space that shows the active app.
+#[inferred]
+routine EnsureSpaceSwitchToActiveProcess = 29650 on connection -> none;

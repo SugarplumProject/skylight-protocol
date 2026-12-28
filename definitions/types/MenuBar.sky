@@ -1,0 +1,36 @@
+/// One menu bar, as `SLSSetMenuBars` flattens its dictionary. The names in code are the
+/// dictionary's keys.
+#[binary, tally = false]
+struct MenuBar {
+    /// `menuBarImageWindow`, the window with the titles.
+    #[binary] image_window: WindowId,
+    /// `kSLMenuBarImageWindowLight`. It was 0 in the recordings.
+    #[binary] image_window_light: WindowId,
+    /// `kSLMenuBarImageWindowDark`. It was 0 in the recordings.
+    #[binary] image_window_dark: WindowId,
+    /// `menuBarInactiveImageWindow`.
+    #[binary] inactive_image_window: WindowId,
+    /// `kSLMenuBarInactiveImageWindowLight`. It was 0 in the recordings.
+    #[binary] inactive_image_window_light: WindowId,
+    /// `kSLMenuBarInactiveImageWindowDark`. It was 0 in the recordings.
+    #[binary] inactive_image_window_dark: WindowId,
+    /// `menuBarFlags`. It was 2 in the recordings.
+    #[binary, unknown] flags: u32,
+    /// `menuBarDisplayID`.
+    #[binary] display: DisplayId,
+    /// `menuBarSpaceID`. It was 0 in the recordings.
+    #[binary] space: SpaceId,
+    /// How far the bar is revealed: 1 or 0 from `kSLMenuBarIsRevealedKey`, else `menuBarReveal`. It
+    /// was 1 in the recordings.
+    #[binary] revealed: f32,
+    /// `kSLMenuBarRevealDurationKey`. It was 0 in the recordings.
+    #[binary] reveal_duration: f32,
+    /// `menuBarStatusBarAvailableSpace`, or -1 if it is absent. It was 758 for Calculator and 844
+    /// for TextEdit.
+    #[binary] status_bar_space: i32,
+    /// The first rectangle of `menuBarMenuTitlesArray`, in points of the bar: the highlighted
+    /// title. `CGRectNull` when no menu is open.
+    #[binary] title: Rect,
+    /// The second one, if the array has exactly two. Otherwise `CGRectNull`, as in the recordings.
+    #[binary] second_title: Rect,
+}

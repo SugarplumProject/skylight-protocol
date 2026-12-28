@@ -1,0 +1,39 @@
+/// Lists windows by owner and tag bits.
+routine GetWindowListWithTags = 29266 on connection {
+    request {
+        /// The owner, or 0 for all connections.
+        #[binary] connection: ConnectionId,
+        /// The most windows to return. The server returns at most 1024.
+        #[binary] max: u32,
+        /// A boolean: 1 for windows on screen, 0 for the others only.
+        #[binary] on_screen: u8,
+        /// At least one of these bits must be set, or 0 for any window.
+        #[binary] any_set: WindowTags,
+        /// At least one of these bits must be clear, or 0 for any window.
+        #[binary] any_clear: WindowTags,
+    }
+
+    reply {
+        /// Number of windows.
+        #[binary, max = 1024] count: CountOf<windows>,
+        /// Front to back.
+        #[recorded] windows: [WindowId],
+        /// The number of windows again.
+        #[binary] count_again: u32,
+    }
+
+    facts {
+        #[recorded]
+        "The windows on screen come front to back: a child window is ahead of its parent, in the
+         order that [GetWindowOrderingGroup] gives.",
+        #[binary]
+        "The number never exceeds `max`, so a client cannot tell that windows were left out.",
+        #[recorded]
+        "In the recordings each one follows a [GetOnScreenWindowCount], whose count it passes as
+         `max`.",
+    }
+
+    unknowns {
+        "The order of the windows that are not on screen.",
+    }
+}

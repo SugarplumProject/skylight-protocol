@@ -1,0 +1,30 @@
+/// Gets the graphics accelerator, an IOKit service, behind one unit of a display.
+routine AcceleratorForDisplayNumber = 32005 on session {
+    request {
+        /// 0x3f003d to 0x3f0040 are probably units with no screen.
+        #[recorded] display: DisplayId,
+        #[binary] unit: DisplayUnit,
+    }
+
+    reply {
+        /// Null in the recordings, where the VM has no GPU.
+        #[recorded] accelerator: Port<COPY_SEND>,
+        /// The accelerator's id.
+        #[binary] id: u32,
+    }
+
+    errors {
+        /// The display has no device.
+        #[binary] 1007,
+        /// The device does not have the unit.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[recorded] "The client asks once for each unit and keeps the answer.",
+        #[binary]
+        "`id` is not an echo of `unit`. CoreDisplay fills it in from the display device
+         (`CGXDisplayAcceleratorID`). A framebuffer without a GPU gets its unit number and this id
+         from one counter, so there they differ only by a fixed offset, 0 on the reference VM.",
+    }
+}

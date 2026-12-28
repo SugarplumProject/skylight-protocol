@@ -1,0 +1,21 @@
+/// Sets a window's size and shape. The window's origin stays.
+routine ShapeWindow = 29442 on connection -> status {
+    request {
+        /// In window coordinates.
+        #[recorded] shape: Memory<Region>,
+        /// It was empty in the recordings.
+        #[recorded, unknown] second_shape: Memory<Region>,
+        #[recorded] window: WindowId,
+        #[recorded, unknown] _: u32,
+        #[recorded, unknown] _: u32,
+        /// Byte count of `shape`.
+        #[recorded] size: SizeOf<shape>,
+        /// Byte count of `second_shape`.
+        #[recorded] second_size: SizeOf<second_shape>,
+    }
+
+    facts {
+        #[recorded] "The two numbers that are not known go together: 5 and 1, or 1 and 0.",
+        #[recorded] "Nearly every shape starts at (0, 0). One is a single point at (100, 100).",
+    }
+}

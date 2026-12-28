@@ -1,0 +1,39 @@
+/// Registers the process as an app.
+routine CreateApplication = 29483 on connection -> status {
+    request {
+        #[recorded] process: ProcessSerialNumber,
+        #[inferred] session: AuditSessionId,
+        #[recorded, unknown] _: u32,
+        /// It has to be 2, 3 or 4.
+        #[binary, unknown] _: u32,
+        /// The process id.
+        #[recorded] pid: i32,
+        /// The app's name.
+        #[recorded, tally = false, max = 128] name: str,
+        /// Whether to register the app for another connection of its process. The server reads only
+        /// the first of the 4 bytes.
+        #[binary] for_other: u32,
+        /// The other connection, if `for_other` is not 0.
+        #[binary, tally] connection: ConnectionId,
+        /// The first word of notification bits, which [SetNotifications] changes.
+        #[binary, hex] notifications: u32,
+    }
+
+    errors {
+        /// `process` is registered already, also by the same connection.
+        #[binary] -50,
+        /// `name` is empty, the word before `pid` is not 2, 3 or 4, or `pid` is below 2 and
+        /// `for_other` is 0.
+        #[binary] -50,
+        /// `for_other` is not 0, and `connection` does not exist or is of another process.
+        #[binary] -50,
+        /// `process` is 0:0.
+        #[binary] -108,
+    }
+
+    facts {
+        #[binary]
+        "LaunchServices can reserve a serial number for a process id, and then no other process gets
+         it. One that nobody reserved goes to whoever asks first.",
+    }
+}

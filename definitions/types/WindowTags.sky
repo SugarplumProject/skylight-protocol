@@ -1,0 +1,57 @@
+/// Properties of a window that are on or off, one bit each. The low word comes first.
+#[recorded, hex]
+#[apple = "CGSWindowTagBit", source = community, found_in = "NUIKit/CGSInternal, CGSWindow.h"]
+flags WindowTags: u64 {
+    /// The window has a parent in a movement group. The server sets the bit with the first parent
+    /// and clears it with the last.
+    #[binary] MOVES_WITH_PARENT = 1 << 7,
+    /// The window takes no events. A press in it does not take the key focus away.
+    #[binary] IGNORES_EVENTS = 1 << 9,
+    /// The window is in every Space, unless bit 42 is set too.
+    #[binary] STICKY = 1 << 11,
+    /// One of the five bits that decide how a click activates the app.
+    #[binary, apple = "SLSSetAvoidsActivation"] AVOIDS_ACTIVATION = 1 << 15,
+    /// One of the five. Set on every nonactivating panel.
+    #[binary, apple = "SLSSetPreventsActivation"] PREVENTS_ACTIVATION = 1 << 16,
+    /// One of the five.
+    #[binary, apple = "SLSSetDeferOrdering"] DEFER_ORDERING = 1 << 19,
+    /// One of the five.
+    #[binary, apple = "SLSSetDeferActivation"] DEFER_ACTIVATION = 1 << 20,
+    /// One of the five.
+    #[binary, apple = "SLSSetIgnoreAsFrontWindow"] IGNORE_AS_FRONT_WINDOW = 1 << 21,
+    /// [CopyWindowsWithOptionsAndTags] lists such a window only with option 0x10.
+    #[binary, unknown] _ = 1 << 36,
+    /// Cancels bit 11. More rules for user Spaces apply, which are not read.
+    #[binary, unknown] _ = 1 << 42,
+    /// The window is in every Space, whatever bits 11 and 42 say. [CopyWindowsWithOptionsAndTags]
+    /// lists it only with options 0x2 and 0x200.
+    #[binary, unknown] _ = 1 << 44,
+    /// With option 0x80000000, [CopyWindowsWithOptionsAndTags] lists such a window without checking
+    /// its owner.
+    #[binary, unknown] _ = 1 << 49,
+
+    #[binary]
+    lifetime {
+        made_by: "Given in [CreateWindow], changed with [SetWindowListTags]. Bit 7 is the
+                  server's.",
+        ends_with: "The window.",
+    }
+
+    facts {
+        #[inferred]
+        "The community header's names fit bits 7, 9, 11, 15, 16, 19, 20 and 21. They do not fit 42
+         and 44, so its names for bits 32 and up are only hints.",
+    }
+
+    rules {
+        /// A client could set a bit and read it back. No run has shown that one does.
+        #[inferred]
+        server should keep_unknown_bits {
+            "keep the bits it does not know, and return them in [GetWindowTags]"
+        }
+    }
+
+    unknowns {
+        "The other 52 bits. Dock sets 10, 12, 23, 41, 50 and 55 on windows it makes.",
+    }
+}

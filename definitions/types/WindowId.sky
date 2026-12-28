@@ -1,0 +1,47 @@
+/// Names a window. The number is good in the whole login session, not only on the connection that
+/// made the window.
+#[header, tally = false]
+#[apple = "CGWindowID", source = header, found_in = "CGWindow.h"]
+id WindowId: u32 {
+    /// No window. Apple's name is `kCGNullWindowID`.
+    #[header] NONE = 0,
+    /// The menu bar, which the server owns.
+    #[recorded] MENU_BAR = 3,
+
+    #[recorded]
+    lifetime {
+        made_by: "The server, in the reply to [CreateWindow].",
+        ends_with: "[TerminateWindow].",
+        after_end: "An app that asked [GetWindowRightHolder] about a window it had just closed got
+                    status 1000, in all 8 samples.",
+    }
+
+    facts {
+        #[recorded]
+        "Each new window got the id after the last one, also when another app made it. In seven
+         recordings no id was used twice.",
+        #[recorded]
+        "The server's own windows are 2, 3, 4 and 6. [GetWindowOwner] gives 0 as their owner.",
+        #[recorded]
+        "For a window that does not exist, [GetWindowOwner] and [GetWindowRightHolder] answered with
+         status 1000.",
+        #[inferred] "The other routines about a window do the same.",
+    }
+
+    rules {
+        /// Apple's public API uses 0 for no window.
+        #[header]
+        server must not not_zero { "give a window the id 0" }
+
+        /// Apps still ask about a window after they close it. With a reused id they would get the
+        /// answer for another window. How they would take that is not known.
+        #[recorded]
+        server should not no_quick_reuse { "give a new window the id of one that has just closed" }
+    }
+
+    unknowns {
+        "Whether Big Sur ever uses an id again.",
+        "What happens to a window when its connection closes and the client never sent
+         [TerminateWindow].",
+    }
+}

@@ -1,0 +1,12 @@
+/// Sets the number of pixels per point of a window.
+routine SetWindowResolution = 29479 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// Pixels per point.
+        #[recorded] resolution: f32,
+    }
+
+    facts {
+        #[binary] "SkyLight's `SLSSetWindowResolution` sends it. That takes an `f64`.",
+    }
+}

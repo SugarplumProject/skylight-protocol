@@ -1,0 +1,11 @@
+/// The event source page is made for each client, by its audit token.
+#[binary]
+shmem EventSource from server {
+    #[binary]
+    page { port: GetEventShmem.event_source, size: 0x3c8, mapped: 0x3c8, access: read }
+
+    layout "Page" {
+        /// For each button, whether it is down: buttons 0 to 31. `SLSInputButtonState` reads it.
+        #[binary, offset = 0x194] buttons: [u8; 32],
+    }
+}

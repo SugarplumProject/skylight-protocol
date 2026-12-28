@@ -1,0 +1,53 @@
+/// What the connection that owns a [status item](flow:status-items) gets about it. No other
+/// connection does.
+record StatusItemEvents from server {
+    layout "Notification 1310" {
+        /// 1310: the item is in the menu bar now, which includes one that was just registered.
+        #[recorded] type: NotificationKind,
+        /// As in every [notification](format:notification).
+        #[recorded] sequence: u32,
+        /// 0.
+        #[recorded] zero: u32,
+        /// The item.
+        #[recorded] window: WindowId,
+    }
+
+    layout "Notification 1311" {
+        /// 1311: the bar has no more room for the item.
+        #[binary] type: NotificationKind,
+        /// As in every [notification](format:notification).
+        #[binary] sequence: u32,
+        /// 0.
+        #[binary] zero: u32,
+        /// The item.
+        #[binary] window: WindowId,
+    }
+
+    layout "Event 13 with subtype 4" {
+        /// 13.
+        #[recorded] _ = 55,
+        /// 4: the server gave the item its place.
+        #[recorded] _ = 83,
+        /// The item.
+        #[recorded] _ = 51,
+        /// The item's connection.
+        #[recorded] _ = 52,
+        /// The new origin of the window.
+        #[recorded] _ = 56,
+        /// (0, 0).
+        #[recorded] _ = 57,
+        /// 0.
+        #[recorded] _ = 59,
+        /// `data1` and `data2` are the width and height as the bits of an `f32`, and the other 13
+        /// integers 0.
+        #[recorded] _ = 84,
+    }
+
+    facts {
+        #[recorded] "The event comes after 1310. Menu windows get events of this subtype too.",
+        #[binary] "Neither notification is sent for an item with flag 0x2.",
+        #[recorded]
+        "SystemUIServer does not name them among the kinds it wants; it was woken for others that
+         came with them.",
+    }
+}

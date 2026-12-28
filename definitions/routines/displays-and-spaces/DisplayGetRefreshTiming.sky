@@ -1,0 +1,18 @@
+/// Gets a display's refresh timing.
+routine DisplayGetRefreshTiming = 30023 on connection {
+    request {
+        #[recorded] display: DisplayId,
+    }
+
+    reply {
+        #[recorded, unknown] _: u32,
+        #[recorded, unknown] _: u32,
+        /// A refresh interval in nanoseconds. 33,333,333 is 1/30 s.
+        #[inferred, hex = false] interval: u32,
+        #[recorded, unknown] _: u32,
+    }
+
+    facts {
+        #[recorded] "It always comes right after [GetRealtimeDisplayDataShmemPort].",
+    }
+}

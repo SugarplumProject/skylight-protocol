@@ -1,0 +1,4 @@
+shmem RealtimeDisplayInfo from server {
+    #[binary]
+    page { port: GetRealtimeDisplayInfoShmem.info, size: 0x1408 }
+}

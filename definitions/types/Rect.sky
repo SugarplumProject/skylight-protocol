@@ -1,0 +1,16 @@
+/// A rectangle.
+#[header, tally]
+#[apple = "CGRect", source = header, found_in = "CGGeometry.h"]
+struct Rect {
+    /// Left edge.
+    #[header] x: f64,
+    /// Top edge.
+    #[header] y: f64,
+    #[header] width: f64,
+    #[header] height: f64,
+
+    facts {
+        #[header]
+        "The rectangle with infinity for x and y and a size of 0 is `CGRectNull`: no rectangle.",
+    }
+}
