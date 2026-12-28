@@ -38,3 +38,7 @@ check-commit: check
 check-definitions:
     python3 -B tools/protospec.py check definitions 20G1443.tsv
     python3 -B -m unittest discover -s tools
+
+# Check that the definitions can move to the language of skylight-idl without a loss: name its program. It goes with SugarplumProject/sugarplum#222
+compare-sky tool:
+    python3 -B tools/toml_to_sky.py compare definitions --tool {{ quote(tool) }}
