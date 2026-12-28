@@ -1,4 +1,0 @@
-kind = "bytes"
-wire = "bplist00"
-summary = "A value as a [binary property list](format:property-list)."
-evidence = "mac"

@@ -1,5 +1,0 @@
-id = 29650
-port = "connection"
-one_way = true
-summary = "By the name, switches to a Space that shows the active app."
-summary_evidence = "inferred"

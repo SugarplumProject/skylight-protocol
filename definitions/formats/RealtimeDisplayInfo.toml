@@ -1,5 +1,0 @@
-kind = "memory"
-sent_by = "server"
-size = 0x1408
-from = "GetRealtimeDisplayInfoShmem.info"
-evidence = "binary"

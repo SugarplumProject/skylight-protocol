@@ -1,9 +1,0 @@
-kind = "id"
-wire = "u32"
-hex = true
-apple = { name = "CGSSymbolicHotKey", source = "community", where = "NUIKit/CGSInternal, CGSHotKeys.h" }
-summary = "Names one of the system's hot keys, 0 to 0xbd."
-evidence = "binary"
-
-[[unknown]]
-text = "Which id is which hot key."

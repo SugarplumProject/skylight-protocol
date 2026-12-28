@@ -1,11 +1,15 @@
-# Development shell with the link checker and Python for the definitions.
+# Development shell with the tool for the definitions, the link checker and Python.
 {
   description = "The Mach protocol between Big Sur's SkyLight and WindowServer";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Checks, formats and exports the definitions. Its nixpkgs is its own, so that it is built as it was tested.
+    skylight-idl.url = "github:SugarplumProject/skylight-idl";
+  };
 
   outputs =
-    { nixpkgs, ... }:
+    { nixpkgs, skylight-idl, ... }:
     let
       systems = [
         "aarch64-darwin"
@@ -22,6 +26,7 @@
             just
             lychee
             python3
+            skylight-idl.packages.${stdenv.hostPlatform.system}.default
           ];
         };
       });

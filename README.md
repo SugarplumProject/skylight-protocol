@@ -8,7 +8,9 @@ The Mach messages that Apple's SkyLight framework sends to WindowServer in macOS
 | --- | --- |
 | [`definitions/`](definitions/README.md) | One file for each routine, type and shared format we understand, recorded examples, and how often each value was seen. Its README explains the format. |
 | [`20G1443.tsv`](20G1443.tsv) | All 660 routines with their ids and sizes. [`skylight-mig-table.py`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/tools/skylight-mig-table.py) generates it from SkyLight's message tables, so do not edit it by hand. |
-| [`tools/`](tools/protospec.py) | The program that checks the definitions, compares them with recordings and writes them as JSON |
+| [`tools/`](tools/protospec.py) | The program that compares the definitions with recordings and counts what those have |
+
+The routines, types and formats are written in a small language of our own that looks like Rust. [`skylight-idl`](https://github.com/SugarplumProject/skylight-idl) checks, formats and exports them, and its [`SYNTAX.md`](https://github.com/SugarplumProject/skylight-idl/blob/main/docs/SYNTAX.md) describes the language.
 
 Every fact says how we know it, and what we don't know is named as such. The Rust types are in Sugarplum's [`crates/skylight-protocol`](https://github.com/SugarplumProject/rust/tree/main/crates/skylight-protocol), where a build [generates](https://github.com/SugarplumProject/rust/blob/main/README.md#generated-code) most of them from the export, and the tools that recorded Big Sur are in its [`harness/macos-probe`](https://github.com/SugarplumProject/sugarplum/tree/main/harness/macos-probe).
 
@@ -18,7 +20,7 @@ Issues are kept in one place, the [Sugarplum repository](https://github.com/Suga
 
 ## Checks
 
-`just check` checks the definitions, tests the program and checks the links. `just export` writes the definitions and the table of routines as JSON. `just verify RECORDING...` compares the definitions with the recordings, and `just count RECORDING...` writes their counts. Both need the recordings, which are not public. The dev shell (`nix develop`, or direnv) has what it needs.
+`just check` checks the definitions and their form, tests the program and checks the links. `just fmt` brings the definitions into their one form. `just export` writes the definitions and the table of routines as JSON. `just verify RECORDING...` compares the definitions with the recordings, and `just count RECORDING...` writes their counts. Both need the recordings, which are not public. The dev shell (`nix develop`, or direnv) has what it needs.
 
 ## License
 
