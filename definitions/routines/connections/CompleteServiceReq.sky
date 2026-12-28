@@ -1,0 +1,13 @@
+/// Says that a show or hide request is done.
+routine CompleteServiceReq = 29341 on connection -> none {
+    request {
+        #[recorded] id: ServiceRequestId,
+        /// 0 when it is done. For anything else the server only logs.
+        #[binary] result: u32,
+    }
+
+    facts {
+        #[inferred]
+        "The server records the process as hidden or shown only now, not at the request.",
+    }
+}

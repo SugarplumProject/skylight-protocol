@@ -1,0 +1,23 @@
+/// How a window's pixels are kept.
+#[header]
+#[apple = "CGWindowBackingType", source = header, found_in = "CGWindow.h"]
+enum BackingType: u32 {
+    /// Buffered. The only type that AppKit's header does not mark as deprecated.
+    #[header, apple = "kCGBackingStoreBuffered"] BUFFERED = 2,
+    /// The server takes it. It has no public name. Dock, SystemUIServer and ControlCenter use it.
+    #[binary, unknown] _ = 3,
+    /// The server takes it. It has no public name. Apps use it for a window without a shape.
+    #[binary, unknown] _ = 5,
+    /// Refused with status 1001.
+    #[binary] others,
+
+    facts {
+        #[binary]
+        "Apple's public header also names 0 (`kCGBackingStoreRetained`) and 1
+         (`kCGBackingStoreNonretained`). [CreateWindow] refuses both.",
+    }
+
+    unknowns {
+        "How 2, 3 and 5 differ.",
+    }
+}

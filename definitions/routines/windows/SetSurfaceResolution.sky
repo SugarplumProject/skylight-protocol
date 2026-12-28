@@ -1,0 +1,17 @@
+/// Says how many pixels of a surface make a point.
+routine SetSurfaceResolution = 29481 on connection -> #[binary] none {
+    request {
+        #[binary] window: WindowId,
+        #[binary] surface: SurfaceId,
+        /// 0 stands for 1.
+        #[binary] resolution: f32,
+    }
+
+    facts {
+        #[tested] "Dock sends it to our server on a display with a scale of 2.",
+        #[binary]
+        "A value that is not from 1 to 16 changes nothing, and `SLSSetSurfaceResolution` does not
+         send one, except 0.",
+        #[binary] "The status is 0, whatever the server makes of it.",
+    }
+}

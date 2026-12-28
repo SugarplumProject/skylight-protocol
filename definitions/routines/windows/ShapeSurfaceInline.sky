@@ -1,0 +1,29 @@
+/// Sets where a surface is in its window.
+routine ShapeSurfaceInline = 29300 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] surface: SurfaceId,
+        /// In points from the top left of the window.
+        #[recorded] x: i32,
+        /// In points from the top left of the window.
+        #[recorded] y: i32,
+        /// In points.
+        #[recorded] width: i32,
+        /// In points.
+        #[recorded] height: i32,
+        /// Byte count of `shape`.
+        #[binary, max = 16384] size: SizeOf<shape>,
+        /// The shape, or nothing for all of the bounds.
+        #[binary] shape: Region,
+    }
+
+    errors {
+        /// The bytes of `shape` are not a region.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary] "`SLSSetSurfaceBounds` and `SLSSetSurfaceShape` send it.",
+        #[binary] "The status is 0 for a window the sender may not change.",
+    }
+}

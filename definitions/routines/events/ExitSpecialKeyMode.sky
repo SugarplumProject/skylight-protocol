@@ -1,0 +1,11 @@
+/// Ends the mode that a special key is in.
+routine ExitSpecialKeyMode = 29348 on connection -> none {
+    request {
+        #[binary] key: SpecialKey,
+    }
+
+    facts {
+        #[recorded] "Dock sends it as the app switcher closes.",
+        #[binary] "The status is 0, whatever the server makes of it.",
+    }
+}

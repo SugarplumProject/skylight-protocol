@@ -1,0 +1,12 @@
+/// Tells the server whether a window looks like the main window.
+routine SetWindowHasMainAppearance = 29379 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// 1 if it does.
+        #[recorded] main: u8,
+    }
+
+    facts {
+        #[binary] "The server reads only the first byte of `main`.",
+    }
+}

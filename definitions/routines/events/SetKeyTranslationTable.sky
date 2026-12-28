@@ -1,0 +1,18 @@
+/// Gives the server the table that turns key codes into characters.
+routine SetKeyTranslationTable = 29426 on connection -> none {
+    request {
+        /// A keyboard layout: `uchr` data, as `UCKeyTranslate` reads it. It was 5032 bytes in the
+        /// recordings.
+        #[binary] layout: Memory<bytes>,
+        /// Byte count of `layout`.
+        #[recorded] size: SizeOf<layout>,
+    }
+
+    facts {
+        #[binary] "Empty memory clears the table.",
+        #[binary]
+        "The server keeps one table for the session, whichever client sent it, and fills the
+         character fields of key events from it. [Key characters](note:key-characters) has the
+         rules.",
+    }
+}

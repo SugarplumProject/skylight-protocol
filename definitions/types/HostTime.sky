@@ -1,0 +1,3 @@
+/// A time in nanoseconds, on the clock of the events.
+#[recorded, tally = false]
+quantity HostTime: u64;

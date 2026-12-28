@@ -1,0 +1,32 @@
+/// Finishes the ordering that a click on an inactive window put off.
+#[inferred]
+routine DoDeferredOrdering = 29368 on connection -> none {
+    request {
+        #[recorded] psn: ProcessSerialNumber,
+        /// A flag. All 32 bits are read.
+        #[binary] force: u32,
+        /// A flag. All 32 bits are read.
+        #[binary] activate: u32,
+        #[recorded] window: WindowId,
+        /// The time of the event.
+        #[binary] time: HostTime,
+        /// The number of the event.
+        #[binary] event_number: i32,
+        /// 0 when `activate` is 0.
+        #[binary, tally = false] activation_number: u32,
+    }
+
+    facts {
+        #[recorded] "`activation_number` is 0 exactly when `activate` is 0.",
+        #[binary]
+        "WindowServer brings the window to the front if `force` is set or `event_number` is newer
+         than the last one it handled. Then it activates the process if `activate` is set.",
+        #[binary] "If neither holds, `activate` counts only for a window with a certain attribute.",
+        #[recorded]
+        "Where `activation_number` is not 0, it counts up from one message to the next.",
+    }
+
+    unknowns {
+        "Which attribute that is.",
+    }
+}

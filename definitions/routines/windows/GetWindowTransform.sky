@@ -1,0 +1,28 @@
+/// Gets the transform from desktop points to a window's own points.
+routine GetWindowTransform = 29234 on connection {
+    request {
+        #[recorded] window: WindowId,
+        /// The window's main transform, or one that [SetWindowTransform] stored.
+        #[binary] placement: TransformPlacement,
+    }
+
+    reply {
+        /// The options of the stored transform, `options & 0xfeffffff`. 0 for the main one, and
+        /// when none is stored.
+        #[binary, hex] options: u32,
+        #[recorded] transform: Transform,
+    }
+
+    facts {
+        #[binary] "`SLSGetWindowTransform` passes 0 and nothing else.",
+        #[binary] "For a placement with no transform stored under it the reply is the identity.",
+        #[recorded]
+        "At rest the main transform is the translation by minus the window's origin: 1, 0, 0, 1,
+         -118, -54 for a window at (118, 54) in the same recording, as [GetWindowShapeBounds]
+         says.",
+        #[recorded]
+        "In one sample the window was opening with a scale. The reply is that translation, followed
+         by the transform that [SetWindowTransform] had set just before: a scale of 11.815763, and
+         -4563.279 = 11.815763 × -118 - 3169.019 for x, the same way for y.",
+    }
+}

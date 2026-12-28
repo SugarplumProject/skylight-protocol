@@ -1,0 +1,69 @@
+/// Type 21 [events](format:event), sent when a connection takes the keys
+/// ([StealKeyFocusReturningID]) or they go back. Field 64 is the kind.
+record KeyFocusEvents from server {
+    layout "Kind 0x1000" {
+        /// 0x1000, sent to a connection that was dropped, and does not get the keys back.
+        #[binary] kind = 64,
+        /// The process that has the keys now.
+        #[binary] _ = 67,
+        /// Whether the typing focus goes too.
+        #[binary] typing_focus: u32 = 69,
+        /// The pid of the process in field 67.
+        #[binary] process_pid: u32 = 73,
+    }
+
+    layout "Kind 0x4000" {
+        /// 0x4000, sent to the app that loses the keys for now.
+        #[recorded] kind = 64,
+        /// The process that has them now.
+        #[recorded] _ = 67,
+        /// 1 if the typing focus goes too, 0 if not.
+        #[recorded] typing_focus: u32 = 69,
+        /// The pid of the process in field 67.
+        #[recorded] process_pid: u32 = 73,
+    }
+
+    layout "Kind 0x8000" {
+        /// 0x8000, sent to the app that gets them back.
+        #[recorded] kind = 64,
+        /// The app itself.
+        #[recorded] _ = 67,
+        /// 1.
+        #[recorded, seen = "1 in every sample"] typing_focus: u32 = 69,
+        /// The pid of the process in field 67.
+        #[recorded] process_pid: u32 = 73,
+    }
+
+    layout "Kind 0xf105" {
+        /// 0xf105, sent to the connection that takes or gives back the typing focus.
+        #[recorded] kind = 64,
+        /// The process that has it now.
+        #[recorded] _ = 67,
+        /// 1 for taken, 0 for given back.
+        #[recorded] typing_focus: u32 = 69,
+        /// The pid of the process in field 67.
+        #[recorded] process_pid: u32 = 73,
+    }
+
+    facts {
+        #[recorded]
+        "Taking the keys with option 0x400 leaves the typing focus where it is: no 0xf105 comes, and
+         field 69 of 0x4000 is 0.",
+        #[recorded]
+        "Fields 51, 59, 65, 66, 70 to 72 and 74 are 0 in every sample. 75 is 3 in most samples and 2
+         in the others.",
+        #[binary]
+        "A connection is sent a kind only if its [SetNotifications] word has the bit for it. Big Sur
+         does not check that for the 0x1000 it sends when the front app changes.",
+        #[recorded]
+        "One process that is not concerned was sent copies of all of them, with field 105 set to
+         1.",
+    }
+
+    unknowns {
+        "What field 75 means.",
+        "What kind 0xf102 reports. It was recorded in the same recordings as 0xf105, four times as
+         often or twice as often.",
+        "Why a process that is not concerned was sent copies.",
+    }
+}

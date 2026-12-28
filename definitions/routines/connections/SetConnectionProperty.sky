@@ -1,0 +1,23 @@
+/// Sets a property of a connection.
+routine SetConnectionProperty = 29381 on connection -> none {
+    request {
+        /// The property's value.
+        #[recorded] value: Memory<PropertyList>,
+        #[recorded] connection: ConnectionId,
+        /// The property's name.
+        #[recorded, tally, max = 128] key: str,
+        /// Byte count of `value`.
+        #[recorded] size: SizeOf<value>,
+    }
+
+    errors {
+        /// The key is not UTF-8.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[recorded]
+        "The value was `true`, but for `kSLMenuBarTrackingIsActive`. Calculator and SystemUIServer
+         set that to a display's UUID, as a string, and then to nothing.",
+    }
+}

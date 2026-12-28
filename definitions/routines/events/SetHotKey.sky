@@ -1,0 +1,30 @@
+/// Registers a hot key of the client's own.
+routine SetHotKey = 29400 on connection -> status {
+    request {
+        #[recorded] number: HotKeyNumber,
+        /// The character in UTF-16, or 0xffff for any.
+        #[binary, hex] character: u16,
+        #[binary] key: KeyCode,
+        /// 0xffffffff is for any.
+        #[binary] modifiers: EventFlags,
+        /// Bit 0 asks for the key alone.
+        #[binary, hex] options: u32,
+    }
+
+    errors {
+        /// There are modifiers outside 0xbe0000, not counting bit 21.
+        #[binary] 1001,
+        /// The key code is 0x7f and there is no character.
+        #[binary] 1010,
+        /// Another client has the key alone.
+        #[binary] 1011,
+    }
+
+    facts {
+        #[binary] "A number that is used again replaces the hot key it had.",
+        #[recorded]
+        "Calculator registers Control-F4 and Control-F6 while a menu is open. In another recording
+         an app also registers Control-F2.",
+        #[binary] "The server uses only the low 16 bits of the key code.",
+    }
+}

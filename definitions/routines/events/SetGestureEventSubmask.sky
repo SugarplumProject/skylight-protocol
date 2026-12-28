@@ -1,0 +1,14 @@
+/// Sets the gesture events the connection wants.
+#[inferred]
+routine SetGestureEventSubmask = 29451 on connection -> none {
+    request {
+        /// Which gestures. The bits are not known.
+        #[recorded, hex] mask: u64,
+    }
+
+    facts {
+        #[recorded]
+        "Twelve masks were recorded: 0, and from 0x2000000000000000 to 0x6800008100410120. In
+         `goal27-mig-dock` one had all bits.",
+    }
+}

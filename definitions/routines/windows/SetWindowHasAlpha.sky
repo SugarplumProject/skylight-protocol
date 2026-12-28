@@ -1,0 +1,19 @@
+/// Sets whether a window has an alpha channel.
+routine SetWindowHasAlpha = 29261 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// 1 for an alpha channel.
+        #[recorded] has_alpha: u8,
+    }
+
+    facts {
+        #[binary]
+        "SkyLight's `SLSSetWindowOpacity` sends it. That takes the opposite, whether the window is
+         opaque.",
+        #[binary] "The server reads only the first byte of `has_alpha`.",
+    }
+
+    unknowns {
+        "What takes the alpha channel away. By the function that sends it, that would be 0.",
+    }
+}

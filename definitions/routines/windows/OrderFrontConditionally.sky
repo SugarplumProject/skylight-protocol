@@ -1,0 +1,10 @@
+/// Brings a window to the front, unless a newer ordering happened since the given time.
+#[inferred]
+routine OrderFrontConditionally = 29369 on connection -> none {
+    request {
+        #[recorded] psn: ProcessSerialNumber,
+        #[recorded] window: WindowId,
+        /// The time of an event, or 0. Most messages have 0.
+        #[recorded] time: HostTime,
+    }
+}

@@ -1,0 +1,43 @@
+/// Sets size limits of a window.
+routine PackagesSetWindowConstraints = 29607 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// The smallest width.
+        #[inferred] min_width: f64,
+        /// The smallest height.
+        #[inferred] min_height: f64,
+        /// The largest width. 100000 or the largest double for no limit.
+        #[inferred] max_width: f64,
+        /// The largest height. 100000 or the largest double for no limit.
+        #[inferred] max_height: f64,
+        /// The width now.
+        #[inferred] width: f64,
+        /// The height now.
+        #[inferred] height: f64,
+    }
+
+    facts {
+        #[recorded]
+        "For a window of 232×321 the six numbers were 220, 170, 100000, 100000, 232 and 321."
+        holds {
+            { width: 232.0, height: 321.0 } => {
+                min_width: 220.0,
+                min_height: 170.0,
+                max_width: 100000.0,
+                max_height: 100000.0,
+            } count 12 in "paired",
+        },
+        #[recorded]
+        "Some windows have one size as the smallest, the largest and the size now."
+        holds {
+            { max_width: 36.0 } => {
+                min_width: 36.0,
+                width: 36.0,
+                min_height: 24.0,
+                max_height: 24.0,
+                height: 24.0,
+            } count 28 in "status-items",
+        },
+        #[binary] "The server reads the six numbers as doubles.",
+    }
+}

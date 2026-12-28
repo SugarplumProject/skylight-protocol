@@ -1,0 +1,16 @@
+/// Gets the login session's description.
+routine CopySessionClientDictionary = 29016 on service {
+    request {
+        #[recorded] session: AuditSessionId,
+        /// The user id.
+        #[recorded] user: u32,
+        #[recorded, unknown] _: u32,
+    }
+
+    reply {
+        /// A dictionary of 11 session keys.
+        #[recorded] description: Memory<PropertyList>,
+        /// Byte count of `description`. It was 427 in the recordings.
+        #[recorded] size: SizeOf<description>,
+    }
+}

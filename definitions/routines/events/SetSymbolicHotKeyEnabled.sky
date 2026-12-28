@@ -1,0 +1,27 @@
+/// Turns a system hot key on or off for the whole session.
+routine SetSymbolicHotKeyEnabled = 29814 on session -> status {
+    request {
+        #[recorded] hot_key: HotKeyId,
+        /// 0 for off, anything else for on.
+        #[binary] enabled: u32,
+    }
+
+    errors {
+        /// The id is above 0xbd.
+        #[binary] 1007,
+    }
+
+    facts {
+        #[binary]
+        "The server keeps one bit for each hot key of the session, set for off.
+         [IsSymbolicHotKeyEnabled] and [GetSymbolicHotKeyValuesAndStates] read it.",
+        #[binary] "If the bit changes, clients get a notification, 0x2f9 for off and 0x2fa for on.",
+        #[recorded]
+        "It comes twice when a session starts, both times to turn 0x9c off. Nobody asks about 0x9c
+         afterwards.",
+    }
+
+    unknowns {
+        "What hot key 0x9c does.",
+    }
+}

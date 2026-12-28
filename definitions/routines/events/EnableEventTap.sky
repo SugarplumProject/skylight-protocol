@@ -1,0 +1,19 @@
+/// Switches an event tap on or off.
+routine EnableEventTap = 29831 on session -> status {
+    request {
+        /// The id of the tap, or 0 for every tap in every chain.
+        #[binary, tally = false] tap: u32,
+        /// 0 to switch it off, else on. All 32 bits are read.
+        #[binary] enable: u32,
+    }
+
+    errors {
+        /// There is no such tap.
+        #[binary] 1007,
+    }
+
+    facts {
+        #[inferred] "`CGEventTapEnable` sends it.",
+        #[binary] "The tap may be another client's.",
+    }
+}

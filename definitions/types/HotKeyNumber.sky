@@ -1,0 +1,16 @@
+/// A process's own number for a hot key it asks for.
+#[recorded, hex, tally = false]
+id HotKeyNumber: u64 {
+    #[recorded]
+    lifetime {
+        made_by: "The client, in [SetHotKey] or [SetSymbolicHotKeyWithOption].",
+        ends_with: "For a hot key of its own, [RemoveHotKey].",
+        after_end: "The client can use the number again.",
+    }
+
+    facts {
+        #[recorded]
+        "The numbers of a process count up from 1. Both routines, and all its connections, share the
+         count.",
+    }
+}

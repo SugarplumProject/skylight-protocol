@@ -1,0 +1,16 @@
+/// Names the part of a window that is opaque.
+routine SetWindowOpaqueShape = 29225 on connection -> none {
+    request {
+        /// In window coordinates.
+        #[recorded] shape: Memory<Region>,
+        #[recorded] window: WindowId,
+        /// Byte count of `shape`.
+        #[recorded] size: SizeOf<shape>,
+    }
+
+    facts {
+        #[recorded]
+        "About two thirds of the shapes are empty, which is 12 bytes. The others have rounded
+         corners, in 68 bytes.",
+    }
+}

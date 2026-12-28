@@ -1,0 +1,7 @@
+/// Gets the Dock's frame.
+routine GetDockRectWithReason = 29447 on connection {
+    reply {
+        /// What [SetDockRectWithReason] set.
+        #[recorded] dock: DockFrame,
+    }
+}

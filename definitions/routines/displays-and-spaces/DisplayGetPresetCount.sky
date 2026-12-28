@@ -1,0 +1,20 @@
+/// Gets how many presets, such as reference modes, a display has.
+#[inferred]
+routine DisplayGetPresetCount = 29709 on connection {
+    request {
+        #[recorded] display: DisplayId,
+    }
+
+    reply {
+        /// Number of presets.
+        #[recorded] count: u32,
+    }
+
+    facts {
+        #[inferred] "The meaning of \"preset\" is from the name.",
+    }
+
+    unknowns {
+        "What a display that does not exist gets.",
+    }
+}

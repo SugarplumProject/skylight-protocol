@@ -1,0 +1,449 @@
+/// A record of the [event stream](format:event-stream): a format word, then fields until the end of
+/// the record. Each field is a `u32` key and its values.
+#[recorded]
+record Event from server {
+    layout "An event" {
+        /// A format word.
+        #[recorded, seen = "3 in every sample"] format: Be<u32>,
+        /// Fields until the end of the record.
+        #[recorded] fields: ["Each field"],
+    }
+
+    layout "Each field" {
+        /// Which field it is, and what values follow.
+        #[recorded] key: u32,
+        /// The values.
+        #[recorded] values: bytes,
+    }
+
+    layout "The bits of a key" {
+        /// The id of the field.
+        #[recorded, bits(0..=11)] field_id,
+        #[recorded, bits(12..=15)] value_type {
+            /// An 8-byte integer.
+            #[recorded] 0,
+            /// A byte. No padding follows the last one.
+            #[recorded] 1,
+            /// A 4-byte integer.
+            #[recorded] 4,
+            /// A 4-byte big-endian float.
+            #[recorded] 12,
+        },
+        /// The number of values.
+        #[recorded, bits(16..=31)] value_count,
+    }
+
+    layout "Every event" {
+        /// What happened.
+        #[recorded] type: EventType = 55,
+
+        #[recorded, unknown]
+        #[seen = "3 in nearly every sample, and 0 in a few of types 8, 9 and 14"]
+        _: u32 = 53,
+
+        #[recorded, unknown, seen = "0 in every sample"] _: u32 = 54,
+
+        /// Timestamp in nanoseconds.
+        #[recorded] timestamp: HostTime = 58,
+
+        /// The pointer on the desktop, in points from the top left.
+        #[recorded] location: [Be<f32>; 2] = 56,
+
+        /// The pointer relative to the window's top left.
+        #[recorded] location_in_window: [Be<f32>; 2] = 57,
+
+        /// Modifier flags.
+        #[recorded] modifiers: EventFlags = 59,
+
+        /// The window's id, 0 for none.
+        #[recorded] window: WindowId = 51,
+
+        /// The connection that owns the window, or the receiver's own; 0 on some server events.
+        #[recorded] window_owner: ConnectionId = 52,
+
+        /// Height of the window in points, 0 for none.
+        #[recorded] window_height: u32 = 106,
+
+        /// Height of the display in points.
+        #[recorded, seen = "800 in all but a few samples, which have 0"] display_height: u32 = 107,
+
+        /// The connection that receives the event.
+        #[recorded] receiver: ConnectionId = 85,
+
+        /// The receiver's psn, low word then high word.
+        #[recorded] receiver_psn: [u32; 2] = 39,
+
+        /// The receiver's pid.
+        #[recorded] receiver_pid: u32 = 40,
+
+        /// 1 if the receiver does not own the window (a background event).
+        #[recorded] is_background: u32 = 105,
+    }
+
+    #[folded]
+    layout "Mouse" {
+        /// Event number, 0 on events that a program posted.
+        #[recorded] event_number: u32 = 0,
+
+        /// Click state: 1 on press, release and drag, 0 on a move.
+        #[recorded] click_state: u32 = 1,
+
+        /// Pressure: 255 on press and drag, otherwise 0.
+        #[recorded] pressure: u32 = 2,
+
+        /// The button: 0 left, 1 right, 2 middle, then the others.
+        #[header]
+        #[seen = "0 on moves and for the left button, and 1 and 2 once each"]
+        button: u32 = 3,
+
+        /// How far the pointer moved to the right since the last movement (`kCGMouseEventDeltaX`).
+        #[header]
+        #[seen = "0 on events that a program posted, and 508 on the one movement of a device"]
+        delta_x: i32 = 4,
+
+        /// How far the pointer moved down since the last movement (`kCGMouseEventDeltaY`).
+        #[header]
+        #[seen = "0 on events that a program posted, and 204 on the one movement of a device"]
+        delta_y: i32 = 5,
+
+        /// Not 0 if Inkwell should ignore the event (`kCGMouseEventInstantMouser`).
+        #[header, seen = "0 in every sample"] instant_mouser: u32 = 6,
+
+        /// 0 for a mouse, 1 for a point of a tablet, 2 for a pen that comes near one or leaves it
+        /// (`kCGMouseEventSubtype`).
+        #[header, seen = "0 in every sample"] mouse_subtype: u32 = 7,
+
+        /// 1 while a button is held.
+        #[recorded] is_button_held: u32 = 108,
+
+        /// A window id, usually the same as field 51. In moves and drags (types 5 and 6) it can be
+        /// another one.
+        #[recorded]
+        #[note = "Apple calls it `kCGMouseEventWindowUnderMousePointer`."]
+        window_again: WindowId = 91,
+
+        /// A window id, usually the same as field 51. In moves and drags (types 5 and 6) it can be
+        /// another one.
+        #[recorded]
+        #[note = "Apple calls it `kCGMouseEventWindowUnderMousePointerThatCanHandleThisEvent`."]
+        window_once_more: WindowId = 92,
+
+        #[recorded, unknown]
+        #[seen = "0 in every sample but the one movement of a device, which has 1"]
+        _: u32 = 89,
+
+        #[recorded, unknown, seen = "0 in every sample"] _: u32 = 90,
+    }
+
+    /// An event of type 22. An amount is positive towards the top or the left of the document,
+    /// after any inversion. The recorded ones are all of a mouse wheel.
+    #[folded]
+    layout "Scrolling" {
+        /// The event of the device as IOKit serializes it, an `IOHIDEvent`.
+        #[inferred, seen = "236 bytes in every sample"] device_event: bytes = 109,
+
+        /// Whole lines, vertically. A smaller scroll of the wheel is still 1 or -1.
+        #[recorded, note = "Apple calls it `kCGScrollWheelEventDeltaAxis1`."] lines: i32 = 11,
+
+        /// Whole lines, horizontally.
+        #[recorded]
+        #[note = "Apple calls it `kCGScrollWheelEventDeltaAxis2`."]
+        lines_horizontal: i32 = 12,
+
+        /// Whole lines on a third axis.
+        #[header]
+        #[seen = "0 in every sample"]
+        #[note = "Apple calls it `kCGScrollWheelEventDeltaAxis3`."]
+        lines_third: i32 = 13,
+
+        /// 1 if the device measures in points, as a trackpad does, and 0 if in lines, as a wheel
+        /// does.
+        #[header]
+        #[seen = "0 in every sample"]
+        #[note = "Apple calls it `kCGScrollWheelEventIsContinuous`."]
+        is_continuous: u32 = 88,
+
+        /// 1 if the amounts are the opposite of the device's direction, as with natural scrolling.
+        #[inferred]
+        #[seen = "1 in every sample, and natural scrolling was on"]
+        is_inverted: u32 = 137,
+
+        /// The lines, vertically, as 16.16 fixed point.
+        #[recorded]
+        #[seen = "6554, a tenth of a line, for a slow notch, and up to 586832"]
+        #[note = "Apple calls it `kCGScrollWheelEventFixedPtDeltaAxis1`."]
+        fixed_lines: i32 = 93,
+
+        /// The lines, horizontally, as 16.16 fixed point.
+        #[recorded]
+        #[note = "Apple calls it `kCGScrollWheelEventFixedPtDeltaAxis2`."]
+        fixed_lines_horizontal: i32 = 94,
+
+        /// The lines on the third axis, as 16.16 fixed point.
+        #[header]
+        #[seen = "0 in every sample"]
+        #[note = "Apple calls it `kCGScrollWheelEventFixedPtDeltaAxis3`."]
+        fixed_lines_third: i32 = 95,
+
+        /// Points, vertically: ten times the lines of 93, rounded away from 0.
+        #[recorded, note = "Apple calls it `kCGScrollWheelEventPointDeltaAxis1`."] points: i32 = 96,
+
+        /// Points, horizontally.
+        #[recorded]
+        #[note = "Apple calls it `kCGScrollWheelEventPointDeltaAxis2`."]
+        points_horizontal: i32 = 97,
+
+        /// Points on the third axis.
+        #[header]
+        #[seen = "0 in every sample"]
+        #[note = "Apple calls it `kCGScrollWheelEventPointDeltaAxis3`."]
+        points_third: i32 = 98,
+
+        /// Where the event is in the scrolling that goes on after a gesture.
+        #[header]
+        #[seen = "0 in every sample"]
+        #[note = "Apple calls it `kCGScrollWheelEventMomentumPhase`."]
+        momentum_phase: u32 = 123,
+
+        #[header]
+        #[seen = "0 in every sample"]
+        #[note = "Apple calls it `kCGScrollWheelEventScrollPhase`."]
+        phase: u32 = 99 {
+            /// No gesture, as with a wheel.
+            #[recorded] 0,
+            /// A gesture began.
+            #[header] 1,
+            /// The fingers moved on.
+            #[header] 2,
+            /// The gesture ended.
+            #[header] 4,
+        },
+
+        /// The scroll count (`kCGScrollWheelEventScrollCount`).
+        #[header, seen = "0 in every sample"] count: u32 = 100,
+    }
+
+    #[folded]
+    layout "Keys" {
+        /// Autorepeat.
+        #[inferred, events = "key, flags-changed", seen = "0 in every sample"] autorepeat: u32 = 8,
+
+        /// Virtual key code.
+        #[recorded, events = "key, flags-changed"] key_code: KeyCode = 9,
+
+        /// Keyboard type.
+        #[recorded]
+        #[events = "key, flags-changed"]
+        #[seen = "46 in every sample"]
+        keyboard_type: u32 = 10,
+
+        /// 252 when 77 and 78 were translated.
+        #[recorded, events = "key"] is_translated: u32 = 76,
+
+        /// The character with all modifiers, 16 bits. How it is made is in
+        /// [Key characters](note:key-characters).
+        #[recorded, events = "key"] character: u32 = 77,
+
+        /// The character with only Shift and Caps Lock, 16 bits sign-extended.
+        #[recorded, events = "key"] plain_character: u32 = 78,
+
+        /// Flags: 2 for 77 and 78, 8 for 82, 32 for the built-in US map.
+        #[binary, events = "key", seen = "10 in every sample"] key_flags: u32 = 80,
+
+        #[recorded, unknown]
+        #[events = "key, flags-changed"]
+        #[seen = "0 in most samples, and 1 in the others"]
+        _: u32 = 79,
+
+        /// Dead-key state after the key.
+        #[binary, events = "key", seen = "0 in every sample"] dead_key_state: u32 = 81,
+
+        /// The string the key types, one integer per UTF-16 unit, at most 20.
+        #[binary, events = "key"] text: [u32] = 82,
+
+        #[recorded, unknown]
+        #[events = "key, flags-changed"]
+        #[seen = "0 in every sample"]
+        _: u32 = 127,
+
+        #[recorded, unknown]
+        #[events = "key, flags-changed"]
+        #[seen = "0 in every sample"]
+        _: u32 = 128,
+    }
+
+    /// Mouse events have these fields too, all 0 except in the one movement of a device.
+    #[folded]
+    layout "Entered and exited" {
+        #[recorded, unknown, seen = "0 in every sample"] _: u32 = 60,
+
+        /// Id of the tracking region.
+        #[recorded] tracking_region: u64 = 61,
+
+        #[recorded, unknown, seen = "0 in every sample"] _: u64 = 62,
+
+        #[recorded, unknown]
+        #[seen = "5 in nearly every entered and exited event and 0 in the others, 0 in mouse events,
+                  and 13369852 in the one movement of a device"]
+        _: u32 = 63,
+    }
+
+    #[folded]
+    layout "Types 19, 20 and 21" {
+        /// Flags.
+        #[recorded, seen = "0 on types 19 and 20"] flags: u32 = 64,
+
+        #[recorded, unknown]
+        #[seen = "64 on types 19 and 20, and once 80. On type 21 3 or 0"]
+        _: u32 = 65,
+
+        #[recorded, unknown, seen = "0 in every sample"] _: u32 = 66,
+
+        /// The low word of the psn of the process the event is about.
+        #[recorded] process: u32 = 67,
+
+        /// The high word of that psn.
+        #[recorded, seen = "0 in every sample"] process_high: u32 = 68,
+
+        /// On type 20 it may count activations. On [key focus events](format:key-focus-events) it
+        /// says whether the typing focus goes along.
+        #[recorded, unknown]
+        #[seen = "8 to 21 on type 20, 0 to 3 on type 21, and 0 on type 19"]
+        _: u32 = 69,
+
+        #[recorded, unknown]
+        #[seen = "0 on types 19 and 20 and on most of type 21. The others have 100, 101 or a large
+                  number"]
+        _: u32 = 70,
+
+        #[recorded, unknown, seen = "0 in every sample"] _: u32 = 71,
+
+        #[recorded, unknown, seen = "0 in every sample"] _: u32 = 72,
+
+        /// The pid of that process on type 21, and 0 on types 19 and 20.
+        #[recorded, events = "types 19, 20 and 21"] process_pid: u32 = 73,
+
+        #[recorded, unknown, seen = "0 in every sample"] _: u32 = 74,
+
+        #[recorded, unknown]
+        #[seen = "3 in most events of type 21 and 2 in the others, and 0 on types 19 and 20"]
+        _: u32 = 75,
+    }
+
+    #[folded]
+    layout "Type 13" {
+        #[recorded] subtype: u32 = 83 {
+            /// The app became active. `data1` is 8.
+            #[recorded] 1,
+            /// The server moved a window, such as a [status item](format:status-item-events). Field
+            /// 56 is its new origin, and `data1` and `data2` are its width and height as the bits
+            /// of an `f32`.
+            #[recorded] 4,
+            /// A click made an app active. `data1` counts up.
+            #[recorded] 9,
+            /// A drag of a window by its title begins, just before the press.
+            #[recorded] 20,
+            /// Such a drag is over, after the release. Field 56 is the window's new origin.
+            #[recorded] 21,
+            /// A window gets or loses key or main status.
+            #[inferred] 22,
+            /// The same.
+            #[inferred] 23,
+        },
+        /// 15 integers; `data1` and `data2` come first.
+        #[recorded] data: [u32; 15] = 84,
+    }
+
+    #[folded]
+    layout "Who posted it" {
+        /// The pid of the process that posted the event, 0 if the server made it.
+        #[recorded, events = "all"] poster_pid: u32 = 41,
+
+        /// What the program that posted the event put into its source (`kCGEventSourceUserData`).
+        #[header, events = "all", seen = "0 in every sample"] user_data: u64 = 42,
+
+        /// The uid of that process, 0 if the server made the event.
+        #[recorded, events = "all"] poster_uid: u32 = 43,
+
+        /// The gid of that process, 0 if the server made the event.
+        #[recorded, events = "all"] poster_gid: u32 = 44,
+
+        /// The state of the event's source: 0 for the session's, 1 for the devices'
+        /// (`kCGEventSourceStateID`).
+        #[header]
+        #[events = "all"]
+        #[seen = "1 on the events of a device and on type 0, 0 on nearly all others"]
+        source_state: u32 = 45,
+
+        #[recorded, unknown]
+        #[events = "all"]
+        #[seen = "60 on input events and type 0, 0 on what the server makes, and 32 on a few entered
+                  and exited events"]
+        _: u32 = 101,
+
+        #[recorded, unknown]
+        #[events = "all"]
+        #[seen = "63 on input events that a program posted, and 0 on the others"]
+        _: u32 = 102,
+
+        #[recorded, unknown, events = "all", seen = "0 in every sample"] _: u32 = 103,
+
+        #[recorded, unknown, events = "all", seen = "0 in every sample"] _: u32 = 104,
+
+        /// The audit token of the process that posted the event.
+        #[recorded, events = "posted events"] poster_audit_token: [u32; 8] = 172,
+
+        /// The id of the device that made the event, or 0. The same number is in field 109.
+        #[inferred, events = "all"] device: u64 = 87,
+
+        /// The timestamp again.
+        #[recorded, events = "events the server or a device made"] timestamp_again: HostTime = 169,
+    }
+
+    examples {
+        "GetPortStreamOutofline.entered",
+        "GetPortStreamOutofline.scroll",
+    }
+
+    facts {
+        #[recorded]
+        "On an active app a click is three events: moved, left down, left up. On an inactive one it
+         is [notifications](format:notification) 1507 and 1508, event 13 with subtype 9, left down,
+         entered, subtypes 22 and 23, and left up.",
+        #[recorded]
+        "Field 52 is 0 on events 13 with subtype 9, 20, 22 and 23, though they name a window in 51,
+         on most events of type 21, and on a release that is a background event.",
+        #[recorded] "Key and flags-changed events have (0, 0) in field 57.",
+        #[recorded] "Flags-changed events have 0 in fields 76 to 78, 80 and 81, and nothing in 82.",
+        #[binary]
+        "Field 76 is 252 for a special key too, such as an arrow key, whose characters are fixed and
+         not translated.",
+        #[recorded]
+        "The fields of a type always come in the same order. Every event begins with 53 to 59, 51,
+         52, then 169 if no program posted it, 41, 43, 44, 101, 42, 45, 102 to 104, 87, then 172 if
+         a program posted it, 40, 39, 85 and 105 to 107.",
+        #[recorded]
+        "After those, a mouse event has 7, 0 to 6, 89 to 92, 108 and 60 to 63, and a scroll event
+         109, 11 to 13, 88, 137, 93 to 98, 123, 99 and 100. Entered and exited events have 60 to 63,
+         key and flags-changed events 9, 8, 10, 76 to 81, 127, 128 and 82, type 13 has 83 and 84,
+         and types 19 to 21 have 64 to 75.",
+        #[recorded] "The scroll events of a device have 0 in the fields of the poster.",
+        #[binary]
+        "Fields 0 to 7, 83 and 84 are the integer fields of an `NSEvent`. AppKit reads the integers
+         of 84 as fields 149, 150 and so on.",
+        #[recorded]
+        "Events of types 19 and 20 are at (0, 0), and have 64 as their modifier flags, once 80.",
+    }
+
+    unknowns {
+        "Types of values other than these four. They never occur.",
+        "What the button and key events of a device have. The recorded ones were posted by a
+         program.",
+        "What most events of type 21 report. Their field 64 is 0x2 or 0x10, and they probably say
+         that a process was launched, quit or came to the front.",
+        "What types 0 and 14 say. Type 14 came with two subtypes, one of which has the fields 100,
+         there an 8-byte integer, 121 and 122 in place of 83 and 84.",
+        "Which event an app needs to become active after its launch. In one recording it was type 13
+         with subtype 1 and then type 21, in another type 20.",
+    }
+}

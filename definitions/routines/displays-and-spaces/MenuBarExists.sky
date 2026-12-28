@@ -1,0 +1,20 @@
+/// Gets whether the session has a menu bar.
+routine MenuBarExists = 29370 on connection {
+    reply {
+        /// 1 if it has one. It is a byte of the session's state.
+        #[recorded] exists: u32,
+    }
+
+    facts {
+        #[recorded]
+        "SystemUIServer waits for a menu bar before it loads its [menu extras](note:status-items).",
+        #[binary] "The server writes all 4 bytes of `exists`.",
+    }
+
+    rules {
+        /// SystemUIServer waits for that before it loads its menu extras. What it does without one
+        /// is not known.
+        #[recorded]
+        server should has_bar { "answer 1 once it draws a menu bar" }
+    }
+}

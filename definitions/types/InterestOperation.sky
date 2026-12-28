@@ -1,0 +1,14 @@
+/// How a list of [SetProcessNotifyInterests] has to go with the kinds that the server keeps.
+#[binary]
+enum InterestOperation: u32 {
+    /// The list takes the place of the kept kinds.
+    #[binary] REPLACE = 0,
+    /// The list is kept if none was yet. Otherwise it has to be the kept kinds.
+    #[binary] CONFIRM = 1,
+    /// The list is the kept kinds and one more.
+    #[binary] ADD = 2,
+    /// The list is the kept kinds without one of them.
+    #[binary] REMOVE = 3,
+    /// The status is 1010.
+    #[binary] others,
+}

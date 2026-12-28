@@ -1,0 +1,10 @@
+/// Names one request to hide or to show, so that the app can say that it is done: a counter times
+/// 4, plus 1 for a hide.
+#[binary, tally = false]
+id ServiceRequestId: u32 {
+    #[binary]
+    lifetime {
+        made_by: "The server, in the reply to [DequeueHideOrShowServiceReq].",
+        ends_with: "[CompleteServiceReq].",
+    }
+}

@@ -1,0 +1,21 @@
+/// Turns on notifications about changes to the connection's windows.
+#[inferred]
+routine PackagesEnableConnectionWindowModificationNotifications = 29472 on connection {
+    request {
+        /// 1 to turn them on, 0 to turn them off.
+        #[binary] enable: u8,
+    }
+
+    reply {
+        /// Probably whether no window of the connection has changed yet.
+        #[inferred] unchanged: u8,
+    }
+
+    facts {
+        #[binary]
+        "The server clears bit 1 of the connection's flag byte and ORs twice the byte into it, so
+         another value than 0 or 1 would set other bits.",
+        #[binary]
+        "The reply is 1 while a time that the server keeps for the connection, a `double`, is 0.",
+    }
+}

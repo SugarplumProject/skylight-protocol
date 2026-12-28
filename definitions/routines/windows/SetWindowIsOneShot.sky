@@ -1,0 +1,20 @@
+/// Sets the one-shot attribute of a window. By its name, that is the attribute of the same name of
+/// AppKit's `NSWindow`.
+#[inferred]
+routine SetWindowIsOneShot = 29256 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// The attribute, on or off.
+        #[binary] one_shot: u8,
+    }
+
+    facts {
+        #[binary] "The server reads only the first byte of `one_shot`.",
+        #[binary]
+        "The server passes it on as the window's one-shot attribute, to `WSWindowSetIsOneShot`.",
+    }
+
+    unknowns {
+        "What the attribute changes in the server.",
+    }
+}

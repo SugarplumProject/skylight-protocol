@@ -1,0 +1,45 @@
+/// Adds an event tap, which gets the events of all apps before the apps do.
+routine PlaceTap = 29828 on session {
+    request {
+        /// Where the events go.
+        #[binary] tap: Port<MOVE_SEND>,
+        /// 0 HID, 1 session, 2 annotated session.
+        #[binary] location: u32,
+        /// Taps with a higher one come first.
+        #[binary] priority: u32,
+        /// Among the taps with the same location and priority: 0 before them, else after them.
+        #[binary] placement: u32,
+        /// Bit 0 is listen-only.
+        #[binary, hex] options: u32,
+        /// The low word of the event mask.
+        #[recorded, hex] events: u32,
+    }
+
+    reply {
+        /// The id of the tap, never 0. It looks random.
+        #[binary, tally = false] id: u32,
+        /// The events that the tap gets.
+        #[binary, hex] events: u32,
+    }
+
+    errors {
+        /// `location` is above 2, or no event is left in the mask of a client that may not see
+        /// keys.
+        #[binary] 1007,
+        /// The tap is not listen-only, and the client does not have the right to change events.
+        #[binary] 1002,
+    }
+
+    facts {
+        #[tested]
+        "`CGEventTapCreate` sends it. FinderKit places a tap for a save or open panel, with the mask
+         `0x1000` (modifier keys changed).",
+        #[binary]
+        "Each location has a chain of taps, and an event passes through them in order. A tap is on
+         from the start.",
+        #[binary]
+        "If the client does not have the right to see keys (Input Monitoring), the key bits `0xc00`
+         are taken out of the mask of a listen-only tap. A client with uid 0 has the right.",
+        #[binary] "The server releases the taps of a port that dies.",
+    }
+}

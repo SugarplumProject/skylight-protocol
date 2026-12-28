@@ -1,0 +1,16 @@
+/// Gets the IOKit service of one unit of a display.
+routine ServiceForDisplayNumber = 32004 on session {
+    request {
+        #[recorded] display: DisplayId,
+        #[recorded] unit: DisplayUnit,
+    }
+
+    reply {
+        /// The IOKit service.
+        #[recorded] service: Port<COPY_SEND>,
+    }
+
+    facts {
+        #[recorded] "ControlCenter asks.",
+    }
+}

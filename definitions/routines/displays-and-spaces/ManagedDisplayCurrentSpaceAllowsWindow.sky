@@ -1,0 +1,28 @@
+/// Asks whether a window may be on the Space that a display shows.
+routine ManagedDisplayCurrentSpaceAllowsWindow = 29573 on connection {
+    request {
+        #[recorded] display: DisplayUuid,
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// 1 if it may.
+        #[recorded] allowed: u8,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1001,
+        /// The display does not exist.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "A user Space allows every window, except that more rules apply to one with tag bit 42.",
+    }
+
+    unknowns {
+        "The rules for a window with tag bit 42.",
+    }
+}

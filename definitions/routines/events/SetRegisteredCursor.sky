@@ -1,0 +1,7 @@
+/// Sets the connection's cursor by name.
+routine SetRegisteredCursor = 29328 on connection -> none {
+    request {
+        /// The cursor's name.
+        #[recorded, tally, max = 128] name: str,
+    }
+}

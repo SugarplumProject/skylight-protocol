@@ -1,0 +1,36 @@
+/// Asks what a system hot key is.
+routine GetSymbolicHotKeyRepresentation = 29822 on session {
+    request {
+        #[recorded] hot_key: HotKeyId,
+    }
+
+    reply {
+        /// The same id.
+        #[binary] hot_key: HotKeyId,
+        /// What it is. Read it as `kind` says.
+        #[binary, hex] words: [u32; 3],
+        /// Always 0.
+        #[binary] zeros: [u32; 6],
+        /// A word of the server's table.
+        #[binary, unknown] _: u32,
+        #[binary] kind: HotKeyKind,
+        /// 1 for kind 2, otherwise 0.
+        #[binary] is_mouse_button: u32,
+    }
+
+    errors {
+        /// The id is above 0xbd.
+        #[binary] 1007,
+        /// The kind is above 3.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "The server reads the session's copy of a table of defaults, which clients can change.",
+        #[binary] "The default of 0xa4 is kind 3 with 0x1e0000 and 0x800000: Fn alone.",
+        #[recorded]
+        "Every sample has 0xfffbffff and 0x40000 (Control) for 0xa4 instead, so something on the
+         reference VM had changed it.",
+    }
+}

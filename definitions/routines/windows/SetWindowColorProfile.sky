@@ -1,0 +1,8 @@
+/// Sets a window's color space.
+routine SetWindowColorProfile = 29452 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        /// The color space, from [RegisterColorSpace].
+        #[recorded] color_space: ColorSpaceId,
+    }
+}

@@ -1,0 +1,8 @@
+shmem RealtimeDisplayData from server {
+    #[binary, our_size]
+    page { port: GetRealtimeDisplayDataShmemPort.page, size: 0x1000, mapped: 0x40, access: read }
+
+    unknowns {
+        "The page's real size.",
+    }
+}

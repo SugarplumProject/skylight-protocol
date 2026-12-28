@@ -1,0 +1,10 @@
+/// Waits until the display is done with a window's backing, before the client draws.
+routine SynchronizeWindowBackingStore = 29286 on connection -> status {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    facts {
+        #[binary] "The status is 0 even for a window that does not exist.",
+    }
+}

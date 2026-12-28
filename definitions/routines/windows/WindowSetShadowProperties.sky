@@ -1,0 +1,11 @@
+/// Sets a window's shadow from a dictionary.
+routine WindowSetShadowProperties = 29224 on connection -> none {
+    request {
+        /// Keys that start with `com.apple.WindowShadow`, for density, radius, rim and vertical
+        /// offset. It was 236, 1118 or 1140 bytes in the recordings.
+        #[recorded] properties: Memory<PropertyList>,
+        #[recorded] window: WindowId,
+        /// Byte count of `properties`.
+        #[recorded] size: SizeOf<properties>,
+    }
+}

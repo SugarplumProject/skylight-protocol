@@ -1,0 +1,14 @@
+/// Detaches a window from its parent.
+routine RemoveWindowFromWindowMovementGroup = 29391 on connection -> none {
+    request {
+        #[recorded] parent: WindowId,
+        /// The window to detach.
+        #[recorded] window: WindowId,
+    }
+
+    facts {
+        #[binary] "Nothing happens if the window has another parent or none.",
+        #[binary]
+        "Big Sur also takes the window out of the Spaces that it was in because of its parent.",
+    }
+}

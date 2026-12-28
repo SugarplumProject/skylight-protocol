@@ -1,0 +1,16 @@
+/// By the name, asks whether a display is dimmed because it is too hot.
+#[inferred]
+routine DisplayIsThermallyLimited = 29719 on connection {
+    request {
+        #[recorded] display: DisplayId,
+    }
+
+    reply {
+        /// 1 if it is.
+        #[recorded] limited: u8,
+    }
+
+    unknowns {
+        "What a display that does not exist gets.",
+    }
+}

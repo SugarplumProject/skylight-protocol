@@ -1,0 +1,33 @@
+/// Asks for events wherever the app's own windows are: on the whole screen, or only
+/// [inside a shape](note:background-events).
+routine SetBackgroundEventMaskAndShape = 29253 on connection -> none {
+    request {
+        /// In desktop coordinates.
+        #[inferred] shape: Memory<Region>,
+        #[recorded] mask: EventMask,
+        /// Byte count of `shape`.
+        #[recorded] size: SizeOf<shape>,
+        /// Whether the request sets the shape, a boolean.
+        #[binary] sets_shape: u8,
+    }
+
+    facts {
+        #[binary]
+        "`SLSSetBackgroundEventMask` sends it to change the mask alone,
+         `SLSSetBackgroundEventMaskAndShape` to change both.",
+        #[binary]
+        "With `sets_shape` 0 the connection keeps the shape it has, and the shape in the request is
+         not read. With 1 the shape replaces it, and no bytes leave the connection without one.",
+        #[inferred] "A connection without a shape gets the events of the whole screen.",
+        #[binary] "A zero mask does not forget the shape.",
+        #[recorded]
+        "Three kinds of shape were recorded: the whole 1280×800 screen, one point along its left and
+         right edges, and one point along part of its top edge. That is why the coordinates are
+         taken to be the desktop's.",
+        #[recorded]
+        "`sets_shape` was 1 with every shape. It was also 1 in requests with no shape and a zero
+         mask.",
+        #[recorded]
+        "The requests with `sets_shape` 0 set mask 0x4000014, and 0 again 30 to 350 ms later.",
+    }
+}

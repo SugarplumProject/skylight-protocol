@@ -1,0 +1,27 @@
+/// The modifier keys that are down.
+#[header, hex]
+#[apple = "CGEventFlags", source = header, found_in = "CGEventTypes.h"]
+flags EventFlags: u32 {
+    /// Caps Lock is on.
+    #[header, apple = "kCGEventFlagMaskAlphaShift"] CAPS_LOCK = 1 << 16,
+    /// Shift.
+    #[header, apple = "kCGEventFlagMaskShift"] SHIFT = 1 << 17,
+    /// Control.
+    #[header, apple = "kCGEventFlagMaskControl"] CONTROL = 1 << 18,
+    /// Option.
+    #[header, apple = "kCGEventFlagMaskAlternate"] OPTION = 1 << 19,
+    /// Command.
+    #[header, apple = "kCGEventFlagMaskCommand"] COMMAND = 1 << 20,
+    /// The key is on the numeric pad, or is an arrow key.
+    #[header, apple = "kCGEventFlagMaskNumericPad"] NUMERIC_PAD = 1 << 21,
+    /// Help.
+    #[header, apple = "kCGEventFlagMaskHelp"] HELP = 1 << 22,
+    /// Fn.
+    #[header, apple = "kCGEventFlagMaskSecondaryFn"] FN = 1 << 23,
+
+    facts {
+        #[header]
+        "Bits 0 to 6 and 13 say which side's Control, Shift, Command or Option key is down. Their
+         names, such as `NX_DEVICELSHIFTKEYMASK`, are in IOKit's `IOLLEvent.h`.",
+    }
+}

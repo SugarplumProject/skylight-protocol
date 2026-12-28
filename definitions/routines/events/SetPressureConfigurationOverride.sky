@@ -1,0 +1,18 @@
+/// By the name, changes how a trackpad with pressure sensing behaves.
+#[inferred]
+routine SetPressureConfigurationOverride = 29592 on connection -> none {
+    request {
+        /// A dictionary with `Version` and `Behaviors`, 88 or 91 bytes in the recordings.
+        #[recorded] configuration: Memory<PropertyList>,
+        /// Has to be 0.
+        #[binary] reserved: u64,
+        /// Byte count of `configuration`.
+        #[binary] size: SizeOf<configuration>,
+    }
+
+    errors {
+        /// `reserved` is not 0, or the plist is not a valid configuration
+        /// ([TrackingRegionSetForceConfig]).
+        #[binary] 1001,
+    }
+}

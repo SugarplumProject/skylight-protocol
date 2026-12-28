@@ -1,0 +1,37 @@
+/// Changes a process's word of notification bits and returns the new word.
+routine SetNotifications = 29319 on connection {
+    request {
+        #[recorded] process: ProcessSerialNumber,
+        /// The bits to set.
+        #[recorded, hex] set: u32,
+        /// The bits to clear.
+        #[recorded, hex] clear: u32,
+    }
+
+    reply {
+        /// The new word.
+        #[recorded, hex] bits: u32,
+    }
+
+    errors {
+        /// `process` is not known, or is not the sender.
+        #[binary] -50,
+        /// A flag in the server's record of `process` is set. What it means is not known.
+        #[binary] -600,
+    }
+
+    facts {
+        #[recorded]
+        "The new word is `(set & 0x24d01e) | ((~clear | 0xffdb2fe1) & old)`. The first `old` was
+         0x10.",
+        #[binary] "[CreateApplication] sets the first word, with its `notifications`.",
+        #[binary]
+        "Each bit asks for one kind of type 21 event, which has the kind in field 64. Bit n is for
+         the kind `1 << n`, and `0x10000 << n` for the kind `0xf100 + n`. The kinds that are known
+         are the [key focus events](format:key-focus-events).",
+    }
+
+    unknowns {
+        "What the other bits are for.",
+    }
+}

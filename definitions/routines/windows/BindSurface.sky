@@ -1,0 +1,27 @@
+/// Says what a surface shows.
+routine BindSurface = 29293 on connection -> status {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] surface: SurfaceId,
+        #[binary] kind: SurfaceContentKind,
+        /// Flags.
+        #[recorded, unknown] _: u32,
+        /// The id of what it shows. For a layer context it is a [LayerContextId].
+        #[recorded, hex, tally = false] content: u32,
+    }
+
+    errors {
+        /// The sender may not change the window.
+        #[binary] 1000,
+        /// The window does not have the surface, `kind` is 3, or `kind` is 1 and the window to show
+        /// does not exist.
+        #[binary] 1001,
+        /// The window to show has the wrong type.
+        #[binary] 1004,
+    }
+
+    facts {
+        #[binary]
+        "Binding the context that is already bound, with the same flags, changes nothing.",
+    }
+}

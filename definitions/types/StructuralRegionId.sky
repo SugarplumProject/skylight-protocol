@@ -1,0 +1,12 @@
+/// Names a structural region.
+#[recorded, tally = false]
+id StructuralRegionId: u64 {
+    /// No region.
+    #[binary] NONE = 0,
+
+    #[recorded]
+    lifetime {
+        made_by: "The client, from a range that [ReserveStructuralRegionIDRange] gave it.",
+        ends_with: "[RemoveStructuralRegion].",
+    }
+}

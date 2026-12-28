@@ -1,0 +1,24 @@
+/// Gets whether an app has stopped taking its events.
+routine EventAppUnresponsiveStatus = 29407 on connection {
+    request {
+        #[recorded] process: ProcessSerialNumber,
+    }
+
+    reply {
+        /// Seconds that it has not taken its events.
+        #[binary] seconds: f32,
+        /// Bits 0 to 2 are set for an app that is stuck.
+        #[binary, hex] flags: u32,
+    }
+
+    errors {
+        /// No application that is connected has this serial number.
+        #[recorded, in_recordings] 1001,
+    }
+
+    facts {
+        #[recorded]
+        "loginwindow asks just before a process sends its [CreateApplication], and gets 1001.",
+        #[recorded] "Dock asks about two other apps as it starts, and gets status 0.",
+    }
+}

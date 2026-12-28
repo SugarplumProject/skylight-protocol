@@ -1,0 +1,16 @@
+/// The edges of a rectangle that a window can snap to.
+#[inferred]
+flags SnapEdges: u64 {
+    /// The left edge.
+    #[inferred] LEFT = 1 << 0,
+    /// The top edge.
+    #[inferred] TOP = 1 << 1,
+    /// The right edge.
+    #[inferred] RIGHT = 1 << 2,
+    /// The bottom edge.
+    #[inferred] BOTTOM = 1 << 3,
+
+    facts {
+        #[recorded] "All four were set in every message.",
+    }
+}

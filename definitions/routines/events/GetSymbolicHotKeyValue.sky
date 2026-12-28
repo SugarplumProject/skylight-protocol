@@ -1,0 +1,18 @@
+/// Asks which key a system hot key is pressed with.
+routine GetSymbolicHotKeyValue = 29811 on session {
+    request {
+        #[recorded] hot_key: HotKeyId,
+    }
+
+    reply {
+        /// The character in UTF-16, or 0xffff for none.
+        #[binary, hex] character: u32,
+        #[binary] key: KeyCode,
+        #[binary] modifiers: EventFlags,
+    }
+
+    errors {
+        /// The id is above 0xbd, or the hot key is not of kind 1.
+        #[binary] 1007,
+    }
+}

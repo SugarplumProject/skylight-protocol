@@ -1,0 +1,8 @@
+/// Changes when the displays do. A client sends the one it knows, so that the server can tell
+/// whether the client is out of date.
+#[binary]
+#[apple = "SLSDisplayChangedSeed", source = binary, found_in = "in SkyLight"]
+quantity DisplayChangedSeed: u32 {
+    #[binary]
+    lifetime { made_by: "The server, in the [display state](format:display-state)." }
+}

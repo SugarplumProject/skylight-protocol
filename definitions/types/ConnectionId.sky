@@ -1,0 +1,17 @@
+/// Names a client's connection to the server. It is the name that the connection's port has inside
+/// WindowServer.
+#[recorded, hex, tally = false]
+#[apple = "CGSConnectionID", source = community, found_in = "NUIKit/CGSInternal, CGSConnection.h"]
+id ConnectionId: u32 {
+    /// No client. [GetWindowOwner] gives it as the owner of the server's own windows.
+    #[recorded] NONE = 0,
+
+    facts {
+        #[recorded]
+        "The client gets it in the reply to [NewConnectionPort]. A request on the connection's port
+         does not name the connection, because the port does.",
+        #[tested]
+        "A client also works with a number that is not a port name. It took 65538 and got its own
+         process id back for it.",
+    }
+}

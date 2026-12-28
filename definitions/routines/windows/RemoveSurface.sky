@@ -1,0 +1,16 @@
+/// Removes a surface.
+routine RemoveSurface = 29291 on connection -> status {
+    request {
+        #[binary] window: WindowId,
+        #[binary] surface: SurfaceId,
+    }
+
+    errors {
+        /// The sender may not change the window.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary] "The status is 0 for a surface that the window does not have.",
+    }
+}

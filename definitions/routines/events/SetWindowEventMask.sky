@@ -1,0 +1,7 @@
+/// Sets the event types a window wants.
+routine SetWindowEventMask = 29251 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] mask: EventMask,
+    }
+}

@@ -1,0 +1,15 @@
+/// Gets the Space that a display shows.
+routine ManagedDisplayGetCurrentSpace = 29558 on connection {
+    request {
+        #[recorded] display: DisplayUuid,
+    }
+
+    reply {
+        #[recorded] space: SpaceId,
+    }
+
+    errors {
+        /// The display does not exist.
+        #[binary] 1001,
+    }
+}

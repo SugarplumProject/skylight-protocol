@@ -1,0 +1,21 @@
+/// Gets how far from the right end of the bar a status item wants to be.
+routine SystemStatusBarGetWindowPreferredPosition = 29274 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// In points, or the largest `f32` for none.
+        #[recorded] position: f32,
+    }
+
+    errors {
+        /// The window does not exist, or is no status item.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[recorded] "AppKit asks each time the item moved.",
+        #[binary] "The server checks that the client has a right to the window.",
+    }
+}

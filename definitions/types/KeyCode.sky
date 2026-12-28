@@ -1,0 +1,17 @@
+/// A virtual key code: which key on the keyboard, whatever is printed on it.
+#[header, hex]
+#[apple = "CGKeyCode", source = header, found_in = "CGRemoteOperation.h"]
+quantity KeyCode: u32 {
+    /// Space.
+    #[header, apple = "kVK_Space"] SPACE = 0x31,
+    /// F6.
+    #[header, apple = "kVK_F6"] F6 = 0x61,
+    /// F4.
+    #[header, apple = "kVK_F4"] F4 = 0x76,
+    /// F2.
+    #[header, apple = "kVK_F2"] F2 = 0x78,
+
+    facts {
+        #[header] "These are the keys in this book. All the names are in HIToolbox's `Events.h`.",
+    }
+}

@@ -1,0 +1,8 @@
+/// Sets a window's shadow.
+routine SetWindowShadowParametersWithStretch = 29450 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded, unknown] _: [u32; 6],
+        #[recorded, unknown] _: u32,
+    }
+}

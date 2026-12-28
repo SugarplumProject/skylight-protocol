@@ -1,0 +1,39 @@
+/// Describes the app's menu bar to the server, which [draws the bar](note:menu-bar).
+routine SetMenuBars = 29490 on connection -> none {
+    request {
+        /// One bar in the recordings.
+        #[binary] bars: Memory<[MenuBar]>,
+        /// Number of bars, not of bytes.
+        #[binary] count: CountOf<bars>,
+        /// `menuBarFullScreenFillWindow`.
+        #[binary, tally] full_screen_fill_window: WindowId,
+        /// `menuBarFullScreenAppleWindow`.
+        #[binary, tally] full_screen_apple_window: WindowId,
+        /// `menuBarFilter`.
+        #[binary] filter: u32,
+        /// `menuBarActiveMaterial`, or -1 for none.
+        #[binary] active_material: i32,
+        /// `menuBarInactiveMaterial`, or -1 for none.
+        #[binary] inactive_material: i32,
+        /// `menuBarTitleMaterial`, or -1 for none.
+        #[binary] title_material: i32,
+        /// `menuBarTitleMaterialTintColor` as red, green, blue and alpha in sRGB. All 0 without
+        /// one.
+        #[binary] title_tint: [f32; 4],
+        /// `kSLSMenuBarHasHiddenUserspaceBarKey`, a boolean.
+        #[binary] has_hidden_bar: u8,
+        /// `menuBarRTL`, a boolean.
+        #[binary] right_to_left: u8,
+        /// `kSLSMenuBarIncreasedContrast`, a boolean.
+        #[binary] increased_contrast: u8,
+        /// `kSLSMenuBarReduceTransparency`, a boolean.
+        #[binary] reduce_transparency: u8,
+    }
+
+    facts {
+        #[binary]
+        "The message is the two arguments of `SLSSetMenuBars(cid, bars, attributes)`, flattened. The
+         names in code above are the keys of the `attributes`.",
+        #[binary] "With no bars the server forgets what the connection said before.",
+    }
+}

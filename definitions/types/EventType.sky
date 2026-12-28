@@ -1,0 +1,57 @@
+/// What an [event](format:event) says that happened.
+#[recorded]
+#[apple = "CGEventType", source = header, found_in = "CGEventTypes.h"]
+enum EventType: u32 {
+    /// No event of its own.
+    #[header, apple = "kCGEventNull"] NULL = 0,
+    /// The left button went down.
+    #[recorded, apple = "NSEventTypeLeftMouseDown"] LEFT_MOUSE_DOWN = 1,
+    /// The left button went up.
+    #[recorded, apple = "NSEventTypeLeftMouseUp"] LEFT_MOUSE_UP = 2,
+    /// The right button went down.
+    #[header, apple = "NSEventTypeRightMouseDown"] RIGHT_MOUSE_DOWN = 3,
+    /// The right button went up.
+    #[recorded, apple = "NSEventTypeRightMouseUp"] RIGHT_MOUSE_UP = 4,
+    /// The pointer moved with no button held.
+    #[recorded, apple = "NSEventTypeMouseMoved"] MOUSE_MOVED = 5,
+    /// The pointer moved with the left button held.
+    #[recorded, apple = "NSEventTypeLeftMouseDragged"] LEFT_MOUSE_DRAGGED = 6,
+    /// The pointer moved with the right button held.
+    #[header, apple = "NSEventTypeRightMouseDragged"] RIGHT_MOUSE_DRAGGED = 7,
+    /// The pointer entered a tracking region.
+    #[recorded, apple = "NSEventTypeMouseEntered"] MOUSE_ENTERED = 8,
+    /// The pointer left a tracking region.
+    #[recorded, apple = "NSEventTypeMouseExited"] MOUSE_EXITED = 9,
+    /// A key that is not a modifier went down.
+    #[recorded, apple = "NSEventTypeKeyDown"] KEY_DOWN = 10,
+    /// A key that is not a modifier went up.
+    #[recorded, apple = "NSEventTypeKeyUp"] KEY_UP = 11,
+    /// The modifier flags changed.
+    #[recorded, apple = "NSEventTypeFlagsChanged"] FLAGS_CHANGED = 12,
+    /// For AppKit. Field 83 says what.
+    #[recorded, apple = "NSEventTypeAppKitDefined"] KIT_DEFINED = 13,
+    /// About the system.
+    #[header, apple = "NSEventTypeSystemDefined"] SYSTEM_DEFINED = 14,
+    /// The app is no longer the front one.
+    #[recorded] PROCESS_DEACTIVATED = 19,
+    /// The app became the front one.
+    #[recorded] PROCESS_ACTIVATED = 20,
+    /// About another process, or the [key focus](format:key-focus-events).
+    #[recorded] PROCESS_NOTIFICATION = 21,
+    /// Something scrolled: a mouse wheel, or fingers on a trackpad.
+    #[recorded, apple = "NSEventTypeScrollWheel"] SCROLL_WHEEL = 22,
+    /// Another button went down.
+    #[header, apple = "NSEventTypeOtherMouseDown"] OTHER_MOUSE_DOWN = 25,
+    /// Another button went up.
+    #[recorded, apple = "NSEventTypeOtherMouseUp"] OTHER_MOUSE_UP = 26,
+    /// The pointer moved with another button held.
+    #[header, apple = "NSEventTypeOtherMouseDragged"] OTHER_MOUSE_DRAGGED = 27,
+
+    facts {
+        #[inferred]
+        "The numbers are those of AppKit's public event types (`NSEvent.h`), and each is a bit of an
+         [EventMask]. Those that were recorded agree with it, except for types 19, 20 and 21.",
+        #[recorded]
+        "Types 19, 20 and 21 are about processes, though the header has gestures there.",
+    }
+}

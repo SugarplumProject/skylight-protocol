@@ -1,0 +1,28 @@
+/// A message that the server sends to the client's event port, the one from [NewConnectionPort]. It
+/// tells the client to call [GetPortStreamOutofline].
+message Wakeup from server {
+    layout "Message" {
+        /// The disposition of the remote port is `COPY_SEND`.
+        #[recorded, hex] header_bits: u32,
+        /// 24: the message is only a header.
+        #[recorded] size: u32,
+        /// The client's event port.
+        #[recorded] remote_port: u32,
+        /// 0.
+        #[recorded] local_port: u32,
+        /// A voucher port, the same one for every wakeup of a recording.
+        #[recorded] voucher: u32,
+        /// 0.
+        #[recorded] id: i32,
+    }
+
+    facts {
+        #[recorded] "Big Sur sends it with a send timeout (option 0x11).",
+        #[recorded]
+        "It makes a client fetch: 185 of the 235 replies that were not empty, in one recording, came
+         after a wakeup of that client. The others went to a client that was running already.",
+        #[recorded]
+        "Notifications have no messages of their own. They are in the
+         [event stream](format:event-stream) too.",
+    }
+}

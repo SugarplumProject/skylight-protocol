@@ -1,0 +1,6 @@
+/// Removes a structural region.
+routine RemoveStructuralRegion = 29594 on connection -> none {
+    request {
+        #[recorded] region: StructuralRegionId,
+    }
+}

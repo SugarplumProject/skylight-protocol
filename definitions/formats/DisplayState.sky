@@ -1,0 +1,8 @@
+shmem DisplayState from server {
+    #[binary]
+    page { port: GetDisplayShmem.state, size: 0x28, mapped: 0x28, access: read_write }
+
+    facts {
+        #[binary] "The client requires that mapping the display state for writing succeeds.",
+    }
+}

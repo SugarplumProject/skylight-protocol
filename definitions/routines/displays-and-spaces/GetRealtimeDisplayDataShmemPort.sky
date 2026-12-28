@@ -1,0 +1,11 @@
+/// Gets the [shared page](format:shared-pages) of one display's realtime data.
+routine GetRealtimeDisplayDataShmemPort = 29703 on connection {
+    request {
+        #[recorded] display: DisplayId,
+    }
+
+    reply {
+        /// The page, a memory entry.
+        #[recorded] page: Port<COPY_SEND>,
+    }
+}

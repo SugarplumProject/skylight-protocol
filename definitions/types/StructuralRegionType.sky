@@ -1,0 +1,10 @@
+/// What a structural region is for.
+#[binary]
+enum StructuralRegionType: u32 {
+    /// A plain structural region.
+    #[binary] PLAIN = 0,
+    /// A tracking region.
+    #[binary] TRACKING = 1,
+    /// Refused with 1008.
+    #[binary] others,
+}

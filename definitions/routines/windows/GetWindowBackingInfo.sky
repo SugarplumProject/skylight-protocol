@@ -1,0 +1,21 @@
+/// Gets the page that holds a window's backing generation.
+routine GetWindowBackingInfo = 29283 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// A memory entry. The client maps it read-only and reads one `u32`.
+        #[binary] page: Port<MOVE_SEND>,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "If the call fails, the client maps zeroed memory of its own in place of the page.",
+    }
+}

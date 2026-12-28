@@ -1,0 +1,19 @@
+/// Asks whether the server knows a cursor by this name.
+routine IsCursorRegistered = 29329 on connection {
+    request {
+        /// The cursor's name.
+        #[recorded, tally, max = 128] name: str,
+    }
+
+    reply {
+        /// 1 if it does.
+        #[recorded] known: u8,
+    }
+
+    facts {
+        #[recorded]
+        "`com.apple.coregraphics.Arrow` and `com.apple.coregraphics.IBeam` are always known.
+         `com.apple.cursor.34` is known only after a client has given it to
+         [RegisterCursorImages].",
+    }
+}

@@ -1,0 +1,10 @@
+/// Gets the factor that turns the server's times into nanoseconds.
+#[inferred]
+routine GetWindowServerTimebase = 29863 on session {
+    reply {
+        /// The number to multiply with.
+        #[recorded] numerator: u32,
+        /// The number to divide by.
+        #[recorded] denominator: u32,
+    }
+}

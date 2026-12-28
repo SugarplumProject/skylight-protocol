@@ -1,0 +1,10 @@
+/// By the name, puts windows in the Spaces of the display they are on now.
+#[inferred]
+routine ReassociateWindowsSpacesByGeometry = 29575 on connection -> none {
+    request {
+        /// One window in the recordings.
+        #[recorded] windows: Memory<[WindowId]>,
+        /// Number of windows, not of bytes.
+        #[recorded] count: CountOf<windows>,
+    }
+}

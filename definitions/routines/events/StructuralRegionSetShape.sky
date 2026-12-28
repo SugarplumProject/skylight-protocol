@@ -1,0 +1,10 @@
+/// Changes a structural region's shape.
+routine StructuralRegionSetShape = 29595 on connection -> none {
+    request {
+        /// In window coordinates.
+        #[recorded] shape: Memory<Region>,
+        #[recorded] region: StructuralRegionId,
+        /// Byte count of `shape`.
+        #[recorded] size: SizeOf<shape>,
+    }
+}

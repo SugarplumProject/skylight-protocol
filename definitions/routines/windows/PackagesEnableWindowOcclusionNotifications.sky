@@ -1,0 +1,18 @@
+/// Turns on notifications about a window being covered.
+#[inferred]
+routine PackagesEnableWindowOcclusionNotifications = 29471 on connection {
+    request {
+        #[recorded] window: WindowId,
+        /// 1 to turn them on.
+        #[recorded] enable: u8,
+    }
+
+    reply {
+        /// Probably whether the window is covered now.
+        #[inferred] covered: u8,
+    }
+
+    facts {
+        #[binary] "The server reads only the first byte of `enable`.",
+    }
+}

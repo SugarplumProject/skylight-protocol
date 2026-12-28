@@ -1,0 +1,15 @@
+/// Makes a window the mouse focus window of the session.
+routine SetMouseFocusWindow = 29288 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    facts {
+        #[recorded] "Calculator sends it for a menu it has just opened.",
+        #[binary] "The server remembers the window and its event receiver.",
+    }
+
+    unknowns {
+        "What reads the window and its receiver.",
+    }
+}

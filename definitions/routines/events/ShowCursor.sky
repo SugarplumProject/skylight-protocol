@@ -1,0 +1,15 @@
+/// Shows the cursor again after `HideCursor` (29816, not recorded).
+routine ShowCursor = 29817 on session -> none {
+    request {
+        /// The sender's in the recordings.
+        #[recorded] connection: ConnectionId,
+        /// 1 to set the count to 0 and show the cursor, 0 to take one off a count above 0.
+        #[binary] reset: u8,
+    }
+
+    facts {
+        #[binary] "The server counts the hides of each connection.",
+        #[binary]
+        "Nothing happens for connection 0 or one that does not exist. The status is always 0.",
+    }
+}

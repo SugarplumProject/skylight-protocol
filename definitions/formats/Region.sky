@@ -1,0 +1,37 @@
+/// An area made of rectangles, as an array of `i32` words: `INT_MIN`, band, y, band, y, …, band,
+/// `INT_MAX`. The frame of the coordinates (window or desktop) depends on the routine, and the
+/// entry says which.
+encoding Region from server, client {
+    layout "A region" {
+        /// `INT_MIN`.
+        #[recorded] start: i32,
+        /// The bands, with a y between each two.
+        #[recorded] bands: ["Each band"],
+        /// `INT_MAX`.
+        #[recorded] end: i32,
+    }
+
+    layout "Each band" {
+        /// 2 plus the number of x coordinates.
+        #[recorded] count: i32,
+        /// The x coordinates. They come in pairs, left and right edge.
+        #[recorded] x: [i32],
+        /// A band covers the rows between the y before it and the y after it.
+        #[recorded] y: i32,
+    }
+
+    examples {
+        "CreateWindow.menu-bar-window",
+        "SetWindowOpaqueShape.rounded",
+        "SetWindowOpaqueShape.empty",
+    }
+
+    facts {
+        #[recorded]
+        "One rectangle is 36 bytes. A 1280×24 window at (0, 0) is
+         `INT_MIN, 2, 0, 4, 0, 1280, 24, 2, INT_MAX`.",
+        #[recorded]
+        "An empty region is 12 bytes: `INT_MIN, 2, INT_MAX`. Some requests send 0 bytes instead.",
+        #[recorded] "The first and the last band have no x coordinates, so their count is 2.",
+    }
+}

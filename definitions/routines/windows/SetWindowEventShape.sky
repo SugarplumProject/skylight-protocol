@@ -1,0 +1,17 @@
+/// Names the part of a window that takes events.
+routine SetWindowEventShape = 29425 on connection -> none {
+    request {
+        /// In window coordinates.
+        #[recorded] shape: Memory<Region>,
+        #[recorded] window: WindowId,
+        /// Byte count of `shape`.
+        #[recorded] size: SizeOf<shape>,
+    }
+
+    facts {
+        #[recorded]
+        "Every shape that was saved is 4 points larger than the window on each side. Four are 0
+         bytes long.",
+        #[inferred] "The 4 points are the margin in which AppKit lets the user resize the window.",
+    }
+}

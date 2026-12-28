@@ -1,0 +1,11 @@
+/// Gets the [shared pages](format:shared-pages) of display state.
+routine GetDisplayShmem = 32006 on session {
+    reply {
+        /// The display state page.
+        #[binary] state: Port<MOVE_SEND>,
+        /// The read-only display info page.
+        #[binary] read_only_info: Port<MOVE_SEND>,
+        /// The callbacks page.
+        #[binary] callbacks: Port<MOVE_SEND>,
+    }
+}

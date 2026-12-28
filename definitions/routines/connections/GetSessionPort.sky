@@ -1,0 +1,16 @@
+/// Gets the session port from the bootstrap service. It is the first call a client makes.
+routine GetSessionPort = 29010 on service {
+    reply {
+        /// The session port.
+        #[recorded] session: Port<MAKE_SEND>,
+    }
+
+    errors {
+        /// Not known.
+        #[recorded, in_recordings] 1000,
+    }
+
+    unknowns {
+        "Why some requests in the recordings got the error 1000.",
+    }
+}

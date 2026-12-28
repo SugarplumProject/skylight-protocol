@@ -1,0 +1,14 @@
+/// Says where the Dock is.
+routine SetDockRectWithReason = 29446 on connection -> none {
+    request {
+        #[recorded] dock: DockFrame,
+    }
+
+    facts {
+        #[binary]
+        "The server keeps it for the session, whoever sent it, and [GetDockRectWithReason] returns
+         it. Nothing clears it when the Dock goes.",
+        #[recorded]
+        "Dock sends the same 24 bytes with [PostBroadcastNotification] 1 or 2 ms earlier.",
+    }
+}

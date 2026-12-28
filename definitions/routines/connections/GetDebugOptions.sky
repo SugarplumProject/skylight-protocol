@@ -1,0 +1,8 @@
+/// Gets the server's debug option bits.
+#[inferred]
+routine GetDebugOptions = 29803 on session {
+    reply {
+        /// The bits.
+        #[recorded] options: u32,
+    }
+}

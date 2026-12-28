@@ -1,0 +1,41 @@
+/// Opens a connection. The request carries the port that the server later wakes the client on.
+routine NewConnectionPort = 29800 on session {
+    request {
+        /// The client's event port, for the [wakeup](format:wakeup).
+        #[recorded] event_port: Port<MOVE_SEND>,
+        /// The client's bundle identifier.
+        #[recorded, tally = false, max = 1024] bundle: str,
+        /// The first of three flags.
+        #[recorded, unknown] _: u32,
+        /// The second.
+        #[recorded, unknown] _: u32,
+        /// The third.
+        #[recorded, unknown] _: u32,
+    }
+
+    reply {
+        /// The connection port.
+        #[recorded] connection: Port<MAKE_SEND>,
+        /// The connection's id: the port's name inside WindowServer.
+        #[recorded] id: ConnectionId,
+    }
+
+    facts {
+        #[binary]
+        "The stub refuses a port with another right than `MOVE_SEND` with `MIG_TYPE_ERROR`.",
+        #[recorded]
+        "The three flags were (0, 0, 1) from most apps, (0, 1, 0) from widget extensions, and (0, 0,
+         0) from XPC services and AppleSpell.",
+        #[recorded]
+        "Dock sent (1, 0, 0) for all its connections but the main one, and (0, 0, 0) for that.
+         Notification Center and SystemUIServer sent (0, 0, 1) for the first and (1, 0, 1) for
+         another. Notification Center has a third with (1, 1, 1).",
+    }
+
+    rules {
+        /// SkyLight uses 0 for no connection. It took 65538 in our runs, so the number need not be
+        /// a port's name. No other number was tried.
+        #[inferred]
+        server should not connection_id_not_zero { "give the connection id 0" }
+    }
+}

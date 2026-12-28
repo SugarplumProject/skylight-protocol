@@ -1,0 +1,13 @@
+/// Sets a window's level.
+routine SetWindowLevel = 29212 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] level: WindowLevel,
+    }
+
+    facts {
+        #[recorded]
+        "The window moves to the top of its new level. A level that it already has
+         [changes nothing](note:ordering).",
+    }
+}

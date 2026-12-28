@@ -1,0 +1,6 @@
+/// Names a `CAContext`, the root of a tree of layers. It is the context's `contextId`.
+#[recorded, hex, tally = false]
+id LayerContextId: u32 {
+    /// No context.
+    #[recorded] NONE = 0,
+}

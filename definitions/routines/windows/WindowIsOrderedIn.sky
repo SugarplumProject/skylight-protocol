@@ -1,0 +1,11 @@
+/// Gets whether a window is ordered in.
+routine WindowIsOrderedIn = 29511 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// 1 if it is.
+        #[recorded] ordered_in: u8,
+    }
+}

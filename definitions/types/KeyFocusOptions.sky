@@ -1,0 +1,11 @@
+/// How a connection takes the keys.
+#[binary, hex]
+flags KeyFocusOptions: u32 {
+    /// The taker gets the keys back when another connection that took them after it gives them
+    /// back.
+    #[binary] RESUMES = 1 << 7,
+    /// The typing focus stays where it is.
+    #[binary] NOT_TYPING = 1 << 10,
+    /// The keys stay with the taker when another app comes to the front or is clicked.
+    #[binary] PERSISTS = 1 << 11,
+}

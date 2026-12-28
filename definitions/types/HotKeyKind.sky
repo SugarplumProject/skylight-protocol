@@ -1,0 +1,11 @@
+/// What a system hot key consists of. It says how to read the three words of
+/// [GetSymbolicHotKeyRepresentation].
+#[binary]
+enum HotKeyKind: u32 {
+    /// A key: its character (0xffff for none), its key code and the modifiers.
+    #[inferred] KEY = 1,
+    /// A mouse button.
+    #[inferred] MOUSE_BUTTON = 2,
+    /// Modifiers alone: those that must be up, those that must be down, and 0.
+    #[inferred] MODIFIERS = 3,
+}

@@ -1,0 +1,23 @@
+/// Says that another connection belongs to the sender's application.
+routine SetAuxConn = 29351 on connection -> none {
+    request {
+        /// The sender.
+        #[recorded] process: ProcessSerialNumber,
+        #[recorded] connection: ConnectionId,
+    }
+
+    errors {
+        /// There is no such process.
+        #[binary] -600,
+        /// The connection does not exist, or `process` is not the sender.
+        #[binary] 1002,
+        /// The connection is of another application.
+        #[binary] 1010,
+    }
+
+    facts {
+        #[recorded]
+        "Dock, Notification Center and SystemUIServer send it, for the connections they open after
+         the first.",
+    }
+}

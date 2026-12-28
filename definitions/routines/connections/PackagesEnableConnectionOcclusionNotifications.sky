@@ -1,0 +1,20 @@
+/// Turns on notifications about windows being covered.
+#[inferred]
+routine PackagesEnableConnectionOcclusionNotifications = 29470 on connection {
+    request {
+        /// 1 to turn them on, 0 to turn them off.
+        #[binary] enable: u8,
+    }
+
+    reply {
+        /// Probably whether a window of the connection is covered.
+        #[inferred] covered: u8,
+    }
+
+    facts {
+        #[binary]
+        "The server clears bit 0 of the connection's flag byte and ORs the byte into it, so another
+         value than 0 or 1 would set other bits.",
+        #[binary] "The reply is 1 if a word that the server keeps for the connection is not 0.",
+    }
+}

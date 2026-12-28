@@ -1,0 +1,11 @@
+/// Removes a hot key of the client's own.
+routine RemoveHotKey = 29403 on connection -> status {
+    request {
+        #[recorded] number: HotKeyNumber,
+    }
+
+    errors {
+        /// The connection has not registered the number.
+        #[binary] 1007,
+    }
+}

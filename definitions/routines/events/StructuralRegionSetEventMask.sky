@@ -1,0 +1,7 @@
+/// Sets the event types a structural region wants.
+routine StructuralRegionSetEventMask = 29598 on connection -> none {
+    request {
+        #[recorded] region: StructuralRegionId,
+        #[recorded] mask: EventMask,
+    }
+}

@@ -1,0 +1,15 @@
+/// Fetches the queued events and notifications.
+routine GetPortStreamOutofline = 29317 on connection {
+    reply {
+        /// The [event stream](format:event-stream). It is empty in about half of the replies.
+        #[recorded] stream: Memory<bytes>,
+        /// Byte count of `stream`.
+        #[recorded] size: SizeOf<stream>,
+    }
+
+    facts {
+        #[recorded] "The client calls it after a [wakeup](format:wakeup).",
+        #[recorded]
+        "The stream was empty in 841 of the 1777 replies of the four `paired` recordings.",
+    }
+}

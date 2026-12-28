@@ -1,0 +1,10 @@
+/// Starts showing what the windows draw, which WindowServer holds back while it starts.
+routine InitialEnableOfDisplayUpdates = 29810 on session -> none {
+    facts {
+        #[binary] "Only the first one in WindowServer's lifetime does anything.",
+        #[inferred]
+        "It cancels a timer (`startupEnableUpdateTimeout`), which would do the same if none came.",
+        #[binary] "The status is always 0.",
+        #[recorded] "Dock sends it each time it starts.",
+    }
+}

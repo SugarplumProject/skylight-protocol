@@ -1,0 +1,15 @@
+/// Gets the managed display that a window is on.
+#[inferred]
+routine CopyManagedDisplayForWindow = 29571 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] display: DisplayUuid,
+    }
+
+    facts {
+        #[inferred] "Only the name says that it is about the window's display.",
+    }
+}

@@ -1,0 +1,7 @@
+/// Gets how much larger than normal the cursor is.
+routine GetCursorScale = 29335 on connection {
+    reply {
+        /// 1 is the normal size.
+        #[recorded] scale: f32,
+    }
+}

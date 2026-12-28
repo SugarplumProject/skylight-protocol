@@ -1,0 +1,12 @@
+/// Sets which hot keys work.
+#[inferred]
+routine SetGlobalHotKeyOperatingMode = 29410 on connection -> status {
+    request {
+        /// Dock sends 2 as the app switcher opens and 0 as it closes.
+        #[recorded, unknown] mode: u32,
+    }
+
+    facts {
+        #[binary] "The server keeps it on the connection.",
+    }
+}

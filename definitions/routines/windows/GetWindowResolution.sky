@@ -1,0 +1,11 @@
+/// Gets the number of pixels per point of a window.
+routine GetWindowResolution = 29480 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// Pixels per point.
+        #[recorded] resolution: f32,
+    }
+}

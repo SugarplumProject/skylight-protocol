@@ -1,0 +1,17 @@
+/// Gets a window's level.
+routine GetWindowLevel = 29213 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] level: WindowLevel,
+    }
+
+    facts {
+        #[recorded] "The menu bar, window 3, has level 24.",
+        #[binary]
+        "This is the window's own level, also while a system level ([TransactionCommitAsync]) is in
+         its place.",
+    }
+}

@@ -1,0 +1,4 @@
+shmem Callbacks from server {
+    #[binary]
+    page { port: GetDisplayShmem.callbacks, size: 0x1781c, mapped: 0x2f1c, access: read }
+}

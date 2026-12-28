@@ -1,0 +1,22 @@
+/// Sends events to the connection, whatever window they are for.
+routine SetEventCapture = 29255 on connection -> none {
+    request {
+        /// It was 0 in the recording.
+        #[recorded, tally] window: WindowId,
+        /// 0 ends the capture.
+        #[binary] mask: EventMask,
+        /// The server knows 0x1, 0x2, 0x4 (nobody else may capture meanwhile) and 0x10000.
+        #[binary, hex] options: u32,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1001,
+        /// Another connection has a capture with option 0x4.
+        #[binary] 1014,
+    }
+
+    facts {
+        #[recorded] "Only the app switcher asks for it.",
+    }
+}

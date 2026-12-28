@@ -1,0 +1,13 @@
+/// Says whether the app has stopped responding.
+routine ConnectionSetSpinning = 29582 on connection -> status {
+    request {
+        /// 1 if it has.
+        #[binary] spinning: u8,
+    }
+
+    facts {
+        #[tested] "TextEdit sends it in our runs on Darling.",
+        #[binary] "The server shows the wait cursor over the app's windows while it has.",
+        #[binary] "The status is 0 every time.",
+    }
+}

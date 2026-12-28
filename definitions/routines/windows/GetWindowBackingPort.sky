@@ -1,0 +1,31 @@
+/// Gets a window's pixels.
+routine GetWindowBackingPort = 29284 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// A memory entry. The client maps it for reading and writing.
+        #[binary] pixels: Port<MOVE_SEND>,
+        /// Size in bytes.
+        #[inferred] size: u64,
+        /// Bytes in a row.
+        #[recorded] row_bytes: u32,
+        /// Whether the window has alpha, a boolean.
+        #[binary] has_alpha: u8,
+    }
+
+    errors {
+        /// The caller may not write to the window.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[inferred]
+        "The size is taken to be one 64-bit number, because its high word is 0 in every message.",
+        #[recorded]
+        "0x1400 × 24 is 0x1e000: every window here is a menu bar of 1280×24, with 4 bytes for each
+         pixel.",
+        #[binary] "If the call fails, the client draws nowhere and goes on.",
+    }
+}

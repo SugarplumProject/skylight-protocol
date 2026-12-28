@@ -1,0 +1,14 @@
+/// One of the special keys, 0 to 6.
+#[binary, hex]
+enum SpecialKey: u32 {
+    /// Dock registers for it.
+    #[recorded, unknown] _ = 1,
+    /// Dock registers for it.
+    #[recorded, unknown] _ = 2,
+    /// Any of them.
+    #[binary] ANY = 0x3e7,
+
+    unknowns {
+        "Which key each number is.",
+    }
+}
