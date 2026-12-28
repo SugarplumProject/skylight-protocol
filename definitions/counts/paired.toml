@@ -886,7 +886,7 @@ samples = 192
 sizes = [112, 116, 120, 124, 128, 132, 136, 140, 144]
 
 [SetProcessNotifyInterests.request]
-unknown_32 = { values = [[2, 124], [0, 68]] }
+operation = { values = [[2, 124], [0, 68]] }
 count = { distinct = 9 }
 kinds = { distinct = 17 }
 

@@ -30,6 +30,11 @@ size_of = "value"
 meaning = "Byte count of `value`."
 evidence = "mac"
 
+[[error]]
+code = 1001
+when = "The key is not UTF-8."
+evidence = "binary"
+
 [[fact]]
 text = "The value was `true`, but for `kSLMenuBarTrackingIsActive`. Calculator and SystemUIServer set that to a display's UUID, as a string, and then to nothing."
 evidence = "mac"
