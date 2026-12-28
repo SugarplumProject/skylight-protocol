@@ -12,3 +12,11 @@ name = "has_alpha"
 type = "u8"
 meaning = "1 if it has one, 0 if not."
 evidence = "mac"
+
+[[fact]]
+text = "The server writes only the first byte of the word of `has_alpha`."
+evidence = "binary"
+
+[[fact]]
+text = "For a window that does not exist the status is 0 too, and the server does not write `has_alpha`."
+evidence = "binary"

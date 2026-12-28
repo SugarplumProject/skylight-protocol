@@ -13,3 +13,6 @@ evidence = "mac"
 [[fact]]
 text = "The status is always 0."
 evidence = "binary"
+
+[[unknown]]
+text = "What the connection is sent."

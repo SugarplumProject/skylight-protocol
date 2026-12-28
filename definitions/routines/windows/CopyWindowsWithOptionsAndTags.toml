@@ -71,3 +71,7 @@ evidence = "binary"
 [[fact]]
 text = "The server also follows the parent of a window with tag bit 7, and has a rule for windows at the desktop levels."
 evidence = "binary"
+
+[[fact]]
+text = "`space_count` must be the size of `spaces` in bytes divided by 8 and rounded down. If not, the status is -300."
+evidence = "binary"

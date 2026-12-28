@@ -19,8 +19,8 @@ evidence = "mac"
 name = "value"
 type = "PropertyList"
 in = "memory"
-meaning = "The property's value. It was empty in the recordings."
-evidence = "mac"
+meaning = "The property's value. It is empty for a property that is not set, as in all recordings."
+evidence = "binary"
 
 [[reply]]
 name = "size"

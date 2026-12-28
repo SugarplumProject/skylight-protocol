@@ -146,9 +146,9 @@ unknown_44 = { values = [[8240, 11]] }
 unknown_48 = { values = [[3, 11]] }
 pid = { distinct = 11 }
 name_offset = { values = [[0, 11]] }
-unknown_64 = { values = [[0, 11]] }
-unknown_68 = { values = [[0, 11]] }
-unknown_72 = { values = [[16, 11]] }
+for_other = { values = [[0, 11]] }
+connection = { values = [[0, 11]] }
+notifications = { values = [[16, 11]] }
 
 [CreateWindow]
 samples = 15
@@ -594,7 +594,7 @@ samples = 22
 enable = { values = [[1, 22]] }
 
 [PackagesEnableConnectionOcclusionNotifications.reply]
-unknown_36 = { values = [[0, 22]] }
+covered = { values = [[0, 22]] }
 
 [PackagesEnableConnectionWindowModificationNotifications]
 samples = 11
@@ -603,7 +603,7 @@ samples = 11
 enable = { values = [[1, 11]] }
 
 [PackagesEnableConnectionWindowModificationNotifications.reply]
-unknown_36 = { values = [[1, 11]] }
+unchanged = { values = [[1, 11]] }
 
 [PackagesEnableWindowOcclusionNotifications]
 samples = 3

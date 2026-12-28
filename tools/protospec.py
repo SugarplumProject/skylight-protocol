@@ -2,7 +2,7 @@
 """Read the definitions of the SkyLight protocol, lay the messages out, and check them.
 
     protospec.py check DEFINITIONS TABLE          every rule of definitions/README.md, against the stubs' table (20G1443.tsv)
-    protospec.py export DEFINITIONS               what a program needs, as JSON: layouts and values, without prose
+    protospec.py export DEFINITIONS               what a program needs, as JSON: layouts, values, and the texts for comments
     protospec.py verify DEFINITIONS RECORDING...  count again what was seen, in ws-dtrace.txt files, and compare
     protospec.py verify --write DEFINITIONS RECORDING...  the same, and first write the counts to counts/
 
@@ -21,7 +21,7 @@ import tomllib
 import uuid
 from pathlib import Path
 
-EXPORT_FORMAT = 3
+EXPORT_FORMAT = 4
 BUILD = "20G1443"
 
 # The formats of the numbers, for `struct`.
@@ -1286,7 +1286,12 @@ def not_counted(definitions):
 
 
 def export(definitions):
-    """Everything a program needs to build, read and test the messages. The texts stay in the definitions."""
+    """Everything a program needs to build, read and test the messages, and the texts that code can have as comments. The
+    facts and the rules stay in the definitions, and so does the evidence, except that it says what is inferred."""
+
+    def texts(field):
+        told = {key: field[key] for key in ("meaning", "unknown", "ignored", "note") if key in field}
+        return told | ({"inferred": True} if field.get("evidence") == "inferred" else {})
 
     def message(name, way):
         found = layout(definitions, name, way)
@@ -1304,8 +1309,7 @@ def export(definitions):
             else:
                 entry["wire"] = part.role if part.role in ("text", "bytes") else on_wire(part.field["type"], definitions.types)
             entry |= {key: part.field[key] for key in ("list", "times", "size_of", "length_of", "count_of", "max") if key in part.field}
-            entry |= {key: True for key in ("unknown", "ignored") if key in part.field}
-            fields.append(entry)
+            fields.append(entry | texts(part.field))
         return {"size": found.least if found.least == found.most else [found.least, found.most], "fields": fields}
 
     def vector(name, one):
@@ -1343,7 +1347,9 @@ def export(definitions):
         types[name] = {"kind": definition["kind"]}
         if definition["kind"] == "struct":
             types[name]["size"] = size_of(name, definitions.types)
-            types[name]["fields"] = [{key: field[key] for key in ("name", "type", "times") if key in field} for field in definition["field"]]
+            types[name]["fields"] = [
+                {key: field[key] for key in ("name", "type", "times") if key in field} | texts(field) for field in definition["field"]
+            ]
             continue
         types[name]["wire"] = definition["wire"]
         key = "bit" if definition["kind"] == "flags" else "value"
@@ -1369,10 +1375,12 @@ def export(definitions):
             "id": definition["id"],
             "ports": ports_of(definition),
             "subject": definitions.subjects[name],
+            "summary": definition["summary"],
+            **({"summary_inferred": True} if definition.get("summary_evidence") == "inferred" else {}),
             "one_way": definition.get("one_way", False),
             "request": message(name, "request"),
             "reply": message(name, "reply"),
-            "errors": sorted({error["code"] for error in definition.get("error", [])}),
+            "errors": [{"code": error["code"], "when": error["when"]} for error in definition.get("error", [])],
             "vectors": [vector(name, one) for one in definitions.vectors.get(name, [])],
         }
     return {"format": EXPORT_FORMAT, "build": BUILD, "types": types, "formats": formats, "routines": routines}

@@ -20,8 +20,8 @@ evidence = "mac"
 
 [[request]]
 type = "u32"
-unknown = ""
-evidence = "mac"
+unknown = "It has to be 2, 3 or 4."
+evidence = "binary"
 
 [[request]]
 name = "pid"
@@ -38,23 +38,38 @@ meaning = "The app's name."
 evidence = "mac"
 
 [[request]]
+name = "for_other"
 type = "u32"
-unknown = ""
-evidence = "mac"
+meaning = "Whether to register the app for another connection of its process. The server reads only the first of the 4 bytes."
+evidence = "binary"
 
 [[request]]
-type = "u32"
-unknown = ""
-evidence = "mac"
+name = "connection"
+type = "ConnectionId"
+counted = true
+meaning = "The other connection, if `for_other` is not 0."
+evidence = "binary"
 
 [[request]]
+name = "notifications"
 type = "u32"
-unknown = ""
-evidence = "mac"
+hex = true
+meaning = "The first word of notification bits, which [SetNotifications] changes."
+evidence = "binary"
 
 [[error]]
 code = -50
 when = "`process` is registered already, also by the same connection."
+evidence = "binary"
+
+[[error]]
+code = -50
+when = "`name` is empty, the word before `pid` is not 2, 3 or 4, or `pid` is below 2 and `for_other` is 0."
+evidence = "binary"
+
+[[error]]
+code = -50
+when = "`for_other` is not 0, and `connection` does not exist or is of another process."
 evidence = "binary"
 
 [[error]]

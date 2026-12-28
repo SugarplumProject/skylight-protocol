@@ -22,6 +22,11 @@ counted = true
 meaning = "Byte count of `windows`, not their number."
 evidence = "mac"
 
+[[error]]
+code = 1001
+when = "The window does not exist."
+evidence = "binary"
+
 [[fact]]
 text = "Only the windows attached to this one itself, in the order they were added, and not the window or those attached further down."
 evidence = "binary"

@@ -15,5 +15,14 @@ evidence = "mac"
 
 [[reply]]
 type = "u32"
-unknown = "It grows with the process id."
+unknown = "Perhaps a version, as the routine is called. It grows with the process id."
 evidence = "mac"
+
+[[error]]
+code = 1002
+when = "The connection is 0, or does not exist."
+evidence = "binary"
+
+[[fact]]
+text = "The server keeps both numbers as one of 64 bits."
+evidence = "binary"

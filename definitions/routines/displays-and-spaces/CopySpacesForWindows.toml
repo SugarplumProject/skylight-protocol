@@ -44,3 +44,7 @@ evidence = "mac"
 [[fact]]
 text = "A window that is only in Dock's own Space gets no id with masks 0x10007 and 0x80007."
 evidence = "mac"
+
+[[fact]]
+text = "`count` must be the size of `windows` in bytes divided by 4 and rounded down. If not, the status is -300."
+evidence = "binary"
