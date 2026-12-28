@@ -56,6 +56,10 @@ why = "SkyLight uses 0 for no connection. It took 65538 in our runs, so the numb
 evidence = "inferred"
 
 [[fact]]
+text = "The stub refuses a port with another right than `MOVE_SEND` with `MIG_TYPE_ERROR`."
+evidence = "binary"
+
+[[fact]]
 text = "The three flags were (0, 0, 1) from most apps, (0, 1, 0) from widget extensions, and (0, 0, 0) from XPC services and AppleSpell."
 evidence = "mac"
 

@@ -11,5 +11,5 @@ evidence = "mac"
 
 [[request]]
 type = "u32"
-unknown = "Our server reads it as a window id."
+unknown = "Probably a window id, by the routine's name."
 evidence = "inferred"

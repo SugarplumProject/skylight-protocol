@@ -34,3 +34,7 @@ evidence = "binary"
 [[fact]]
 text = "After a client added window 0x4b to 0x49 with [AddWindowToWindowMovementGroup], asking about 0x49 gave 0x4b."
 evidence = "mac"
+
+[[fact]]
+text = "In the 218 samples of `paired` the reply was empty 206 times and had one window 12 times."
+evidence = "mac"

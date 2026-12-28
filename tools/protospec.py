@@ -2,7 +2,8 @@
 """Read the definitions of the SkyLight protocol, lay the messages out, and check them.
 
     protospec.py check DEFINITIONS TABLE          every rule of definitions/README.md, against the stubs' table (20G1443.tsv)
-    protospec.py export DEFINITIONS               what a program needs, as JSON: layouts, values, and the texts for comments
+    protospec.py export DEFINITIONS [TABLE]       everything as JSON: layouts, values, vectors, what was seen, every text with its evidence, and
+                                                  the stubs' table, which is 20G1443.tsv beside DEFINITIONS by default
     protospec.py verify DEFINITIONS RECORDING...  count again what was seen, in ws-dtrace.txt files, and compare
     protospec.py verify --write DEFINITIONS RECORDING...  the same, and first write the counts to counts/
 
@@ -21,7 +22,7 @@ import tomllib
 import uuid
 from pathlib import Path
 
-EXPORT_FORMAT = 4
+EXPORT_FORMAT = 6
 BUILD = "20G1443"
 
 # The formats of the numbers, for `struct`.
@@ -372,6 +373,7 @@ class Layout:
 
 
 def label(field, at):
+    """The name of a field, which is that of its place if it has none: its offset, or the key of an event's field."""
     return field.get("name") or f"unknown_{at}"
 
 
@@ -454,7 +456,7 @@ def panel_layout(definitions, panel, size=None):
 
     for field in panel.get("field", []):
         types, times = definitions.types, field.get("times", 1)
-        name = field.get("name") or label(field, at)
+        name = label(field, field.get("key", at))
         if "bits" in field:
             first, last = field["bits"]
             parts.append(Part(name, "bits", first, size=last - first + 1, field=field))
@@ -563,7 +565,7 @@ def read_event(definitions, name, data):
                 wire = declared
             if (declared, times, field.get("big_endian", False)) != (wire, count, is_big):
                 raise DefinitionError(f"field {number} has {count} {wire}, and its definition says {times} {declared}")
-        part = Part(field["name"] if field else f"field_{number}", "key", number, size=end - at, field=field)
+        part = Part(label(field, number) if field else f"field_{number}", "key", number, size=end - at, field=field)
         if wire == "u8":
             value = data[at + 4 : end].hex()
         else:
@@ -1285,13 +1287,52 @@ def not_counted(definitions):
 # --- Export ----------------------------------------------------------------------------------------------------------
 
 
-def export(definitions):
-    """Everything a program needs to build, read and test the messages, and the texts that code can have as comments. The
-    facts and the rules stay in the definitions, and so does the evidence, except that it says what is inferred."""
+MOST_VALUES = 8  # A field with more different values has only their number, as in counts/.
+
+
+def all_seen(definitions, routine, way, name):
+    """The values of a field in all recordings together: `{"values": [[value, count], ...]}`, the most frequent first, or their
+    number if they are many. That is `at_least` so many if several recordings have the field and one of them has only a number.
+    `not_saved` counts the samples whose memory is missing. `None` if nothing was written down."""
+    seen = definitions.seen(routine, way, name)
+    if not seen:
+        return None
+    counts = {}
+    for each in seen.values():
+        for value, count in each.get("values", []):
+            old = counts.get(str(value), (value, 0))
+            counts[str(value)] = (value, old[1] + count)
+    numbers = [each["distinct"] for each in seen.values() if "distinct" in each]
+    if numbers or len(counts) > MOST_VALUES:
+        result = {"distinct": max([len(counts), *numbers])}
+        if numbers and len(seen) > 1:
+            result["at_least"] = True
+    else:
+        result = {"values": [list(each) for each in sorted(counts.values(), key=lambda each: -each[1])]}
+    missing = sum(each.get("not_saved", 0) for each in seen.values())
+    return result | ({"not_saved": missing} if missing else {})
+
+
+def export(definitions, table):
+    """Everything a program needs to build, read and test the messages, and everything that the definitions say about them,
+    with its evidence, so that code can have the same documentation as the book. `table` has every routine of the server, also
+    those without a definition."""
+
+    def some(value, *keys):
+        """These keys of a table, those that it has."""
+        return {key: value[key] for key in keys if key in value}
+
+    def said(definition):
+        """What a routine, a type and a format can all have."""
+        return {
+            "facts": [some(fact, "text", "evidence") for fact in definition.get("fact", [])],
+            "rules": [some(rule, "id", "who", "level", "text", "why", "evidence") for rule in definition.get("rule", [])],
+            "unknowns": [unknown["text"] for unknown in definition.get("unknown", [])],
+        }
 
     def texts(field):
-        told = {key: field[key] for key in ("meaning", "unknown", "ignored", "note") if key in field}
-        return told | ({"inferred": True} if field.get("evidence") == "inferred" else {})
+        hexadecimal = {"hex": True} if is_hex(definitions, field) else {}
+        return some(field, "meaning", "unknown", "ignored", "note", "evidence") | hexadecimal
 
     def message(name, way):
         found = layout(definitions, name, way)
@@ -1308,14 +1349,25 @@ def export(definitions):
                     entry["right"] = part.field["right"]
             else:
                 entry["wire"] = part.role if part.role in ("text", "bytes") else on_wire(part.field["type"], definitions.types)
-            entry |= {key: part.field[key] for key in ("list", "times", "size_of", "length_of", "count_of", "max") if key in part.field}
-            fields.append(entry | texts(part.field))
-        return {"size": found.least if found.least == found.most else [found.least, found.most], "fields": fields}
+            entry |= some(part.field, "list", "times", "size_of", "length_of", "count_of", "max") | texts(part.field)
+            if seen := all_seen(definitions, name, way, part.name):
+                entry["seen"] = finite(seen)
+            fields.append(entry)
+        result = {"size": found.least if found.least == found.most else [found.least, found.most], "fields": fields}
+        return result | ({"recorded_sizes": sizes} if (sizes := definitions.sizes(name, way)) else {})
+
+    def errors(name, definition):
+        """The errors in their order. `refused` has how many requests got the status, by recording. If several errors have the
+        same code, it is with the one that was recorded."""
+        codes = [error["code"] for error in definition.get("error", [])]
+        for error in definition.get("error", []):
+            is_the_one = error.get("recorded") or codes.count(error["code"]) == 1
+            refused = definitions.refused(name, error["code"]) if is_the_one else {}
+            yield some(error, "code", "when", "evidence") | ({"refused": refused} if refused else {})
 
     def vector(name, one):
         read = read_vector(definitions, name, one)
-        result = {"name": one["name"], "from": one["from"]}
-        result |= {key: one[key] for key in ("recording", "status", "cut", "no_reply") if key in one}
+        result = some(one, "name", "title", "from", "recording", "evidence", "status", "cut", "no_reply")
         result["request"] = bytes.fromhex(one["request"]).hex()
         if read.memory:
             result["request_memory"] = [data.hex() for data in read.memory]
@@ -1337,53 +1389,80 @@ def export(definitions):
         return str(value) if isinstance(value, float) and not math.isfinite(value) else value
 
     def placed(part):
-        """A field of a format, at its offset, with its key in an event, or with its bits."""
+        """A field of a format, at its offset, with its key in an event, or with its bits. `wire` is one of its numbers."""
         place = {"key": part.at} if part.role == "key" else {"bits": part.field["bits"]} if part.role == "bits" else {"at": part.at}
-        keys = ("type", "list", "times", "size_of", "repeats", "big_endian", "events")
-        return {"name": part.name} | place | {key: part.field[key] for key in keys if key in part.field}
+        result = {"name": part.name} | place | some(part.field, "type", "list", "times", "size_of", "repeats", "big_endian", "events", "seen")
+        if "type" in part.field and not is_bytes(part.field, definitions.types):
+            result["wire"] = on_wire(part.field["type"], definitions.types)
+        result |= texts(part.field)
+        if "value" in part.field:
+            result["values"] = [some(value, "value", "meaning", "evidence") for value in part.field["value"]]
+        return result
 
     types = {}
     for name, definition in definitions.types.items():
-        types[name] = {"kind": definition["kind"]}
+        types[name] = some(definition, "kind", "summary", "evidence", "apple") | ({"hex": True} if definition.get("hex") else {})
         if definition["kind"] == "struct":
             types[name]["size"] = size_of(name, definitions.types)
-            types[name]["fields"] = [
-                {key: field[key] for key in ("name", "type", "times") if key in field} | texts(field) for field in definition["field"]
+            types[name]["fields"], at = [], 0
+            for field in definition["field"]:
+                types[name]["fields"].append(some(field, "name", "type", "times") | {"at": at} | texts(field))
+                at += padded(size_of(field["type"], definitions.types, field.get("times", 1)))
+        else:
+            types[name]["wire"] = definition["wire"]
+            key = "bit" if definition["kind"] == "flags" else "value"
+            types[name]["values"] = [
+                {key: value[key], "name": value.get("name")} | some(value, "apple", "meaning", "unknown", "evidence") for value in definition.get("value", [])
             ]
-            continue
-        types[name]["wire"] = definition["wire"]
-        key = "bit" if definition["kind"] == "flags" else "value"
-        types[name]["values"] = [{key: value[key], "name": value.get("name")} for value in definition.get("value", [])]
+        types[name] |= some(definition, "other_values", "other_values_evidence", "life") | said(definition)
     formats = {}
     for name, definition in definitions.formats.items():
-        formats[name] = {key: definition[key] for key in ("kind", "sent_by", "from", "size", "mapped", "access") if key in definition}
+        formats[name] = some(definition, "kind", "sent_by", "summary", "summary_evidence", "from", "size", "size_chosen", "mapped", "access", "evidence")
         formats[name]["panels"] = [
-            {"title": panel["title"], "fields": [placed(part) for part in panel_layout(definitions, panel).fields()]} for panel in definition.get("panel", [])
+            some(panel, "title", "summary") | {"fields": [placed(part) for part in panel_layout(definitions, panel).fields()]}
+            for panel in definition.get("panel", [])
         ]
         formats[name]["parts"] = [
-            {key: part[key] for key in ("title", "repeats") if key in part}
-            | {"steps": [{key: step[key] for key in ("routine", "title", "only") if key in step} for step in part["step"]]}
+            some(part, "title", "repeats") | {"steps": [some(step, "routine", "title", "only", "text", "evidence") for step in part["step"]]}
             for part in definition.get("part", [])
         ]
         formats[name]["examples"] = [
-            {"name": vector["name"], "bytes": data.hex(), "values": [[p.part.name, finite(p.value)] for p in read_format(definitions, name, data)]}
+            some(vector, "name", "title", "from", "recording")
+            | {"bytes": data.hex(), "values": [[p.part.name, finite(p.value)] for p in read_format(definitions, name, data)]}
             for vector, data in format_examples(definitions, name)
         ]
+        formats[name] |= said(definition)
     routines = {}
     for name, definition in definitions.routines.items():
         routines[name] = {
             "id": definition["id"],
             "ports": ports_of(definition),
             "subject": definitions.subjects[name],
-            "summary": definition["summary"],
-            **({"summary_inferred": True} if definition.get("summary_evidence") == "inferred" else {}),
+            **some(definition, "summary", "summary_evidence"),
             "one_way": definition.get("one_way", False),
+            **some(definition, "one_way_evidence"),
+            **({"samples": definitions.samples(name)} if definitions.counted(name) else {}),
             "request": message(name, "request"),
             "reply": message(name, "reply"),
-            "errors": [{"code": error["code"], "when": error["when"]} for error in definition.get("error", [])],
+            "errors": list(errors(name, definition)),
+            **said(definition),
             "vectors": [vector(name, one) for one in definitions.vectors.get(name, [])],
         }
-    return {"format": EXPORT_FORMAT, "build": BUILD, "types": types, "formats": formats, "routines": routines}
+    return {"format": EXPORT_FORMAT, "build": BUILD, "types": types, "formats": formats, "routines": routines, "table": list(rows(table))}
+
+
+def rows(table):
+    """The stubs' table in the order of the file. What was not read out of a stub is `None`: how many bytes a request has at most, or
+    its size and whether it is complex."""
+    for row in table.values():
+        least, most = (int(row[key]) if row[key] else None for key in ("min_request_size", "max_request_size"))
+        yield {
+            "subsystem": row["subsystem"],
+            "id": int(row["msgh_id"]),
+            "routine": row["routine"],
+            "size": least if row["request_size_kind"] == "fixed" or least is None else [least, most],
+            "complex": {"yes": True, "no": False}.get(row["request_complex"]),
+        }
 
 
 # --- Command line ----------------------------------------------------------------------------------------------------
@@ -1397,6 +1476,7 @@ def main():
     one.add_argument("table", type=Path)
     one = commands.add_parser("export")
     one.add_argument("definitions", type=Path)
+    one.add_argument("table", type=Path, nargs="?")
     one = commands.add_parser("verify")
     one.add_argument("definitions", type=Path)
     one.add_argument("recordings", type=Path, nargs="+", metavar="RECORDING")
@@ -1406,7 +1486,8 @@ def main():
     try:
         definitions = load(args.definitions)
         if args.command == "export":
-            print(json.dumps(export(definitions), indent=1, ensure_ascii=False))
+            table = load_table(args.table or args.definitions.resolve().parent / f"{BUILD}.tsv")
+            print(json.dumps(export(definitions, table), indent=1, ensure_ascii=False))
             return 0
         if args.command == "check":
             problems, notes = check(definitions, load_table(args.table)), list(not_counted(definitions))

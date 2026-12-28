@@ -1,0 +1,164 @@
+kind = "enum"
+wire = "u32"
+apple = { name = "CGEventType", source = "public", where = "CGEventTypes.h" }
+summary = "What an [event](format:event) says that happened."
+evidence = "mac"
+
+[[value]]
+value = 0
+name = "NULL"
+apple = "kCGEventNull"
+meaning = "No event of its own."
+evidence = "public"
+
+[[value]]
+value = 1
+name = "LEFT_MOUSE_DOWN"
+apple = "NSEventTypeLeftMouseDown"
+meaning = "The left button went down."
+evidence = "mac"
+
+[[value]]
+value = 2
+name = "LEFT_MOUSE_UP"
+apple = "NSEventTypeLeftMouseUp"
+meaning = "The left button went up."
+evidence = "mac"
+
+[[value]]
+value = 3
+name = "RIGHT_MOUSE_DOWN"
+apple = "NSEventTypeRightMouseDown"
+meaning = "The right button went down."
+evidence = "public"
+
+[[value]]
+value = 4
+name = "RIGHT_MOUSE_UP"
+apple = "NSEventTypeRightMouseUp"
+meaning = "The right button went up."
+evidence = "mac"
+
+[[value]]
+value = 5
+name = "MOUSE_MOVED"
+apple = "NSEventTypeMouseMoved"
+meaning = "The pointer moved with no button held."
+evidence = "mac"
+
+[[value]]
+value = 6
+name = "LEFT_MOUSE_DRAGGED"
+apple = "NSEventTypeLeftMouseDragged"
+meaning = "The pointer moved with the left button held."
+evidence = "mac"
+
+[[value]]
+value = 7
+name = "RIGHT_MOUSE_DRAGGED"
+apple = "NSEventTypeRightMouseDragged"
+meaning = "The pointer moved with the right button held."
+evidence = "public"
+
+[[value]]
+value = 8
+name = "MOUSE_ENTERED"
+apple = "NSEventTypeMouseEntered"
+meaning = "The pointer entered a tracking region."
+evidence = "mac"
+
+[[value]]
+value = 9
+name = "MOUSE_EXITED"
+apple = "NSEventTypeMouseExited"
+meaning = "The pointer left a tracking region."
+evidence = "mac"
+
+[[value]]
+value = 10
+name = "KEY_DOWN"
+apple = "NSEventTypeKeyDown"
+meaning = "A key that is not a modifier went down."
+evidence = "mac"
+
+[[value]]
+value = 11
+name = "KEY_UP"
+apple = "NSEventTypeKeyUp"
+meaning = "A key that is not a modifier went up."
+evidence = "mac"
+
+[[value]]
+value = 12
+name = "FLAGS_CHANGED"
+apple = "NSEventTypeFlagsChanged"
+meaning = "The modifier flags changed."
+evidence = "mac"
+
+[[value]]
+value = 13
+name = "KIT_DEFINED"
+apple = "NSEventTypeAppKitDefined"
+meaning = "For AppKit. Field 83 says what."
+evidence = "mac"
+
+[[value]]
+value = 14
+name = "SYSTEM_DEFINED"
+apple = "NSEventTypeSystemDefined"
+meaning = "About the system."
+evidence = "public"
+
+[[value]]
+value = 19
+name = "PROCESS_DEACTIVATED"
+meaning = "The app is no longer the front one."
+evidence = "mac"
+
+[[value]]
+value = 20
+name = "PROCESS_ACTIVATED"
+meaning = "The app became the front one."
+evidence = "mac"
+
+[[value]]
+value = 21
+name = "PROCESS_NOTIFICATION"
+meaning = "About another process, or the [key focus](format:key-focus-events)."
+evidence = "mac"
+
+[[value]]
+value = 22
+name = "SCROLL_WHEEL"
+apple = "NSEventTypeScrollWheel"
+meaning = "Something scrolled: a mouse wheel, or fingers on a trackpad."
+evidence = "mac"
+
+[[value]]
+value = 25
+name = "OTHER_MOUSE_DOWN"
+apple = "NSEventTypeOtherMouseDown"
+meaning = "Another button went down."
+evidence = "public"
+
+[[value]]
+value = 26
+name = "OTHER_MOUSE_UP"
+apple = "NSEventTypeOtherMouseUp"
+meaning = "Another button went up."
+evidence = "mac"
+
+[[value]]
+value = 27
+name = "OTHER_MOUSE_DRAGGED"
+apple = "NSEventTypeOtherMouseDragged"
+meaning = "The pointer moved with another button held."
+evidence = "public"
+
+[[fact]]
+text = "The numbers are those of AppKit's public event types (`NSEvent.h`), and each is a bit of an [EventMask]. Those that were recorded agree with it, except for types 19, 20 and 21."
+evidence = "inferred"
+
+[[fact]]
+text = "Types 19, 20 and 21 are about processes, though the header has gestures there."
+evidence = "mac"

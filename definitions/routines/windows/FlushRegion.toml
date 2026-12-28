@@ -21,3 +21,6 @@ type = "u32"
 size_of = "region"
 meaning = "Byte count of `region`."
 evidence = "mac"
+
+[[unknown]]
+text = "Whether the client has scaled the region by the resolution of the window."
