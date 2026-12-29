@@ -1,0 +1,27 @@
+/// Says which `CAContext` fills a window. The server then draws the context's layers as the
+/// window's contents.
+routine SetWindowLayerContext = 29464 on connection -> none {
+    request {
+        #[recorded] window: WindowId,
+        #[recorded] context: LayerContextId,
+    }
+
+    facts {
+        #[binary]
+        "The client sends it only for a window made with [BackingType] 5, and never without a
+         context.",
+        #[binary] "The server ignores it if the sender may not change the window.",
+        #[binary]
+        "The context is in the CoreAnimation render server, `com.apple.CARenderServer`, which gave
+         it its id. An app with no render server to connect to asks for one with
+         `CreateLayerContext` first.",
+    }
+
+    rules {
+        /// No message to WindowServer has the layers, so without this the window stays empty.
+        #[inferred]
+        server should host_layers {
+            "have a render server draw the context into the window, again after each commit"
+        }
+    }
+}
