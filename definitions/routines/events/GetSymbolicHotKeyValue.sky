@@ -6,7 +6,7 @@ routine GetSymbolicHotKeyValue = 29811 on session {
 
     reply {
         /// The character in UTF-16, or 0xffff for none.
-        #[binary, hex] character: u32,
+        #[binary, hex, none = 0xffff] character: Utf16Unit<u32>,
         #[binary] key: KeyCode,
         #[binary] modifiers: EventFlags,
     }

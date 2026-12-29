@@ -7,7 +7,7 @@ routine BindSurface = 29293 on connection -> status {
         /// Flags.
         #[recorded, unknown] _: u32,
         /// The id of what it shows. For a layer context it is a [LayerContextId].
-        #[recorded, hex, tally = false] content: u32,
+        #[recorded, plain, hex, tally = false] content: u32,
     }
 
     errors {

@@ -5,7 +5,7 @@ routine SpaceCreate = 29528 on connection {
         /// with its own pid).
         #[recorded] attributes: Memory<PropertyList>,
         /// Bit 0 makes the Space the connection's.
-        #[binary, hex] options: u32,
+        #[binary, hex] options: SpaceCreateOptions,
         /// Byte count of `attributes`.
         #[recorded] size: SizeOf<attributes>,
     }

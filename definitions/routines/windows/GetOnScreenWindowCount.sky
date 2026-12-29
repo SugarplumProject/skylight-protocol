@@ -7,7 +7,7 @@ routine GetOnScreenWindowCount = 29268 on connection {
 
     reply {
         /// 0 for an unknown connection.
-        #[binary] count: u32,
+        #[binary, plain] count: u32,
     }
 
     facts {

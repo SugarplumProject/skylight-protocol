@@ -7,6 +7,6 @@ routine DisplayChangedSeedCheckValidity = 29672 on connection {
 
     reply {
         /// 1 if it is.
-        #[recorded] current: u8,
+        #[recorded] current: Bool<u8>,
     }
 }

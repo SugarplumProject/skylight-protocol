@@ -37,6 +37,8 @@ Everything starts with how we know it: `#[recorded]`, `#[binary]`, `#[tested]` (
 The fields are in their order, with no offsets and no sizes. The tool works out every offset from the order and the types, and compares the size of the message with the stubs' table.
 
 - **The text** can be left out if the name and a type from `types/` say it all. With `unknown` it says what little we know, or is empty. `ignored` is for a field that the server does not read.
+- **Every number has a type** that says what it is: an id, a unit (`Seconds<f32>`), one of several values, or yes or no (`Bool<u8>`, or `Bool<u32>` if the server reads all four bytes). One that is only a number, such as a count, is `plain`. One that nobody understands is `unknown`. The tool refuses any other.
+- **`none`** is the number that means that there is none, such as `none = -1`.
 - **A field that is not understood** can be `_`. It is then named after its offset, such as `unknown_56`.
 - **Memory and ports** (`Memory<…>`, `Port<…>`) come first, as their descriptors do. Another field has the size of the memory (`SizeOf<shape>`), or the number of its items (`CountOf<windows>`).
 - **A string** (`str`) has `max`, its longest length with the NUL. On the wire an offset word and a length come before it. They get the names `key_offset` and `key_length`, and need no fields here.
@@ -45,10 +47,11 @@ The fields are in their order, with no offsets and no sizes. The tool works out 
 - **`tally`** says whether the tool writes down the values that were seen. See [Counts](#counts).
 - **`note`** is a remark. The book folds it away, so what one needs to read the field goes in the text.
 
-A `u8` gets its three bytes of padding by itself.
+A `u8` and a `Bool<u8>` get their three bytes of padding by themselves.
 
 ## The rest of a routine
 
+- **`client`**, before the routine, is the function of SkyLight that sends it, if its name is not the routine's with `SLS` before it.
 - **`-> none`** if there is no reply, or **`-> status`** if the reply has only a status. If no recording has the routine, `none` needs evidence: `-> #[binary] none`.
 - **The first text** has evidence only if it is not certain.
 - **`errors`** are in the order in which the server checks. If several have the same code and a recording has it, `in_recordings` marks the one that was seen.
@@ -60,8 +63,11 @@ A rule is only as strong as its evidence. `must` needs `binary`, `tested` or `he
 
 ## Types
 
-`id`, `enum`, `flags`, `quantity` (such as a time), `struct` or `blob` (memory).
+`id`, `enum`, `flags`, `quantity` (such as a time), `unit` (what a number counts), `struct` or `blob` (memory).
 
+- A type that is one number has its usual size, such as `Pid`. A field with another size says so: `Pid<u32>`.
+- A `unit` has no size, so a field always gives one: `DesktopPoints<f64>`. `DesktopPoints`, `WindowPoints` and `MenuBarPoints` say where they are counted from. `Points` is a length that is counted from nowhere, such as a height.
+- `Point`, `Size`, `Rect` and `Transform` need a type for their fields: `Rect<DesktopPoints<f64>>`. Numbers that belong together are one of these, and not several fields. `Region<WindowPoints>` only has the unit, because its numbers are always `i32`.
 - An `enum` lists every value that was seen. `others` says what happens with the rest.
 - A value has a name, or `unknown`.
 - `apple`, `source` and `found_in` are Apple's name, how we know it, and where it is.

@@ -3,7 +3,7 @@
 routine SetGestureEventSubmask = 29451 on connection -> none {
     request {
         /// Which gestures. The bits are not known.
-        #[recorded, hex] mask: u64,
+        #[recorded, hex] mask: GestureMask,
     }
 
     facts {

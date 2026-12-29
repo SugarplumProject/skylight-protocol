@@ -3,7 +3,7 @@ routine CopySessionClientDictionary = 29016 on service {
     request {
         #[recorded] session: AuditSessionId,
         /// The user id.
-        #[recorded] user: u32,
+        #[recorded] user: UserId,
         #[recorded, unknown] _: u32,
     }
 

@@ -1,0 +1,3 @@
+/// Points in a menu bar, from its top left corner.
+#[binary]
+unit MenuBarPoints;

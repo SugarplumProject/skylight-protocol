@@ -3,9 +3,9 @@ routine SetWindowListAlpha = 29241 on connection -> #[tested] none {
     request {
         #[binary] window: WindowId,
         /// The opacity. The server takes less than 0 as 0, and more than 1 as 1.
-        #[binary] opacity: f32,
+        #[binary] opacity: Fraction<f32>,
         /// How long the change takes in seconds. 0 is at once.
-        #[binary] duration: f32,
+        #[binary] duration: Seconds<f32>,
     }
 
     facts {

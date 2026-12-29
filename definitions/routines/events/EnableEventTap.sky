@@ -2,9 +2,9 @@
 routine EnableEventTap = 29831 on session -> status {
     request {
         /// The id of the tap, or 0 for every tap in every chain.
-        #[binary, tally = false] tap: u32,
+        #[binary, tally = false] tap: EventTapId,
         /// 0 to switch it off, else on. All 32 bits are read.
-        #[binary] enable: u32,
+        #[binary] enable: Bool<u32>,
     }
 
     errors {

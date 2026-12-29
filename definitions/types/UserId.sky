@@ -1,0 +1,4 @@
+/// Names a user of the Mac.
+#[header]
+#[apple = "uid_t", source = header, found_in = "sys/types.h"]
+id UserId: u32;

@@ -6,6 +6,6 @@ routine WindowIsOrderedIn = 29511 on connection {
 
     reply {
         /// 1 if it is.
-        #[recorded] ordered_in: u8,
+        #[recorded] ordered_in: Bool<u8>,
     }
 }

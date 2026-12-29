@@ -1,0 +1,10 @@
+/// A button of the mouse.
+#[header]
+#[apple = "CGMouseButton", source = header, found_in = "CGEventTypes.h"]
+enum MouseButton: u32 {
+    #[header, apple = "kCGMouseButtonLeft"] LEFT = 0,
+    #[header, apple = "kCGMouseButtonRight"] RIGHT = 1,
+    #[header, apple = "kCGMouseButtonCenter"] CENTER = 2,
+    /// The buttons after these.
+    #[header] others,
+}

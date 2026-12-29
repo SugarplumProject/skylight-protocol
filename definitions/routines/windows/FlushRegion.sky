@@ -2,7 +2,7 @@
 routine FlushRegion = 29281 on connection -> none {
     request {
         /// In window coordinates. An empty one means the whole window.
-        #[binary] region: Memory<Region>,
+        #[binary] region: Memory<Region<WindowPoints>>,
         #[recorded] window: WindowId,
         /// Byte count of `region`.
         #[recorded] size: SizeOf<region>,

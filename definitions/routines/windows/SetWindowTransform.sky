@@ -3,10 +3,10 @@ routine SetWindowTransform = 29233 on connection -> none {
     request {
         #[recorded] placement: TransformPlacement,
         /// Bits 0x1, 0x4 and 0x4000000 do something.
-        #[binary, unknown, hex] options: u32,
+        #[binary, unknown, hex] options: TransformOptions,
         #[recorded] window: WindowId,
         /// The inverse of what is drawn.
-        #[recorded] transform: Transform,
+        #[recorded] transform: Transform<WindowPoints<f32>>,
     }
 
     facts {

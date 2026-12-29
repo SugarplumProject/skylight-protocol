@@ -3,37 +3,32 @@
 routine RegisterCursorImages = 29493 on connection {
     request {
         /// The pixels of all images.
-        #[recorded] pixels: Memory<[u32]>,
+        #[recorded, plain] pixels: Memory<[u32]>,
         /// The cursor's name.
         #[recorded, tally, max = 128] name: str,
         /// 1: the name is for the whole session. 0: it is for this connection.
-        #[binary] for_session: u8,
+        #[binary] for_session: Bool<u8>,
         /// 1: the connection takes the cursor at once.
-        #[binary] make_current: u8,
-        /// In points.
-        #[binary] width: f32,
-        /// In points.
-        #[binary] height: f32,
-        /// x of the point of the cursor that is at the pointer.
-        #[binary] hot_x: f32,
-        /// y of that point.
-        #[binary] hot_y: f32,
+        #[binary] make_current: Bool<u8>,
+        #[binary] size: Size<Points<f32>>,
+        /// The point of the cursor that is at the pointer.
+        #[binary] hot_spot: Point<Points<f32>>,
         /// Number of frames.
-        #[binary] frames: u32,
-        /// How long a frame is shown.
-        #[binary] frame_time: f32,
+        #[binary, plain] frames: u32,
+        /// How long a frame is shown, in seconds.
+        #[binary] frame_time: Seconds<f32>,
         /// Number of words in `images`: four for each image.
         #[binary, max = 256] word_count: CountOf<images>,
         /// For each image its width, its height, its first pixel and its number of pixels. The last
         /// one is not read.
-        #[binary] images: [u32],
+        #[binary, plain] images: [u32],
         /// Number of pixels, not of bytes.
         #[binary] pixel_count: CountOf<pixels>,
     }
 
     reply {
         /// The seed of the session's cursor.
-        #[binary, tally = false] seed: u32,
+        #[binary, tally = false] seed: CursorSeed,
     }
 
     errors {

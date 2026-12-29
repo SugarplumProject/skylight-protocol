@@ -4,7 +4,7 @@ routine AddWindowToWindowOrderingGroup = 29393 on connection -> none {
         /// The window to attach.
         #[recorded] window: WindowId,
         /// 1 for above the parent, -1 for below it.
-        #[inferred] place: i32,
+        #[inferred] place: OrderMode,
         #[recorded] parent: WindowId,
     }
 }

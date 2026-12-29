@@ -7,6 +7,6 @@ routine SetWindowRegionInline = 29462 on connection -> none {
         /// Byte count of `region`.
         #[binary, max = 16384] size: SizeOf<region>,
         /// In window coordinates.
-        #[recorded] region: Region,
+        #[recorded] region: Region<WindowPoints>,
     }
 }

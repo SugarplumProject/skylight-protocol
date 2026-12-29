@@ -2,7 +2,7 @@
 routine SetWindowEventShape = 29425 on connection -> none {
     request {
         /// In window coordinates.
-        #[recorded] shape: Memory<Region>,
+        #[recorded] shape: Memory<Region<WindowPoints>>,
         #[recorded] window: WindowId,
         /// Byte count of `shape`.
         #[recorded] size: SizeOf<shape>,

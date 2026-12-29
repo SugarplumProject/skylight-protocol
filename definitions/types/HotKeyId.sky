@@ -2,6 +2,9 @@
 #[binary, hex]
 #[apple = "CGSSymbolicHotKey", source = community, found_in = "NUIKit/CGSInternal, CGSHotKeys.h"]
 id HotKeyId: u32 {
+    /// The last one that the server knows.
+    #[binary] LAST = 0xbd,
+
     unknowns {
         "Which id is which hot key.",
     }

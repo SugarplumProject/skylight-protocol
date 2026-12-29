@@ -6,7 +6,7 @@ routine GetWindowHasAlpha = 29262 on connection {
 
     reply {
         /// 1 if it has one, 0 if not.
-        #[recorded] has_alpha: u8,
+        #[recorded] has_alpha: Bool<u8>,
     }
 
     facts {

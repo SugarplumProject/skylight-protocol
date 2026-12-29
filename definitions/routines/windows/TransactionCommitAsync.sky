@@ -1,4 +1,5 @@
 /// Applies [a list of operations](note:levels) on windows as one step.
+#[client = "SLSTransactionCommit"]
 routine TransactionCommitAsync = 29629 on connection -> none {
     request {
         /// The list, if it is not in the message.

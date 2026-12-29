@@ -1,0 +1,11 @@
+/// What kind of device a mouse event is of.
+#[header]
+#[apple = "CGEventMouseSubtype", source = header, found_in = "CGEventTypes.h"]
+enum MouseSubtype: u32 {
+    /// A mouse.
+    #[header, apple = "kCGEventMouseSubtypeDefault"] MOUSE = 0,
+    /// A point of a tablet.
+    #[header, apple = "kCGEventMouseSubtypeTabletPoint"] TABLET_POINT = 1,
+    /// A pen that comes near a tablet or leaves it.
+    #[header, apple = "kCGEventMouseSubtypeTabletProximity"] TABLET_PROXIMITY = 2,
+}

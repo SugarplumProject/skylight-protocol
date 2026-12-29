@@ -6,6 +6,6 @@ shmem EventSource from server {
 
     layout "Page" {
         /// For each button, whether it is down: buttons 0 to 31. `SLSInputButtonState` reads it.
-        #[binary, offset = 0x194] buttons: [u8; 32],
+        #[binary, offset = 0x194] buttons: [Bool<u8>; 32],
     }
 }

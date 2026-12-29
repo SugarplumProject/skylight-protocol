@@ -1,0 +1,13 @@
+/// Where a scroll event is in the scrolling that goes on after a gesture.
+#[header]
+#[apple = "CGMomentumScrollPhase", source = header, found_in = "CGEventTypes.h"]
+enum MomentumPhase: u32 {
+    /// Not in it.
+    #[header, apple = "kCGMomentumScrollPhaseNone"] NONE = 0,
+    /// It began.
+    #[header, apple = "kCGMomentumScrollPhaseBegin"] BEGAN = 1,
+    /// It goes on.
+    #[header, apple = "kCGMomentumScrollPhaseContinue"] CONTINUES = 2,
+    /// It ended.
+    #[header, apple = "kCGMomentumScrollPhaseEnd"] ENDED = 3,
+}

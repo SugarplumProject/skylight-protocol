@@ -5,7 +5,7 @@ routine ManagedDisplaySetRoleWindow = 29577 on connection -> none {
         /// the one that the window is on.
         #[binary, tally, max = 128] display: str,
         /// 1 is the desktop window. The server knows no other role.
-        #[inferred] role: u64,
+        #[inferred] role: WindowRole,
         /// The window, or 0 to end the role.
         #[binary] window: WindowId,
     }

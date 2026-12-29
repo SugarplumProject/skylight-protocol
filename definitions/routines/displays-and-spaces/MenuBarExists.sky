@@ -2,7 +2,7 @@
 routine MenuBarExists = 29370 on connection {
     reply {
         /// 1 if it has one. It is a byte of the session's state.
-        #[recorded] exists: u32,
+        #[recorded] exists: Bool<u32>,
     }
 
     facts {

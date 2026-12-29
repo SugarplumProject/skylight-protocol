@@ -2,6 +2,6 @@
 routine GetMenuBarAutohideEnabled = 29374 on connection {
     reply {
         /// 1 if it does.
-        #[recorded] hides: u8,
+        #[recorded] hides: Bool<u8>,
     }
 }

@@ -1,0 +1,7 @@
+/// Debug options of the server.
+#[inferred, hex]
+flags DebugOptions: u32 {
+    unknowns {
+        "What the bits do.",
+    }
+}

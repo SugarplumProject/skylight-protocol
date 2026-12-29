@@ -1,0 +1,4 @@
+/// Names a process.
+#[header]
+#[apple = "pid_t", source = header, found_in = "sys/types.h"]
+id Pid: i32;

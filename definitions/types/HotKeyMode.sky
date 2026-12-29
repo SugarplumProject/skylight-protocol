@@ -1,0 +1,8 @@
+/// Which hot keys work.
+#[recorded]
+enum HotKeyMode: u32 {
+    /// Dock sends it as the app switcher closes. Probably all of them work again.
+    #[recorded, unknown] _ = 0,
+    /// Dock sends it as the app switcher opens.
+    #[recorded, unknown] _ = 2,
+}

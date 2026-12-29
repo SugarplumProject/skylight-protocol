@@ -8,14 +8,14 @@ routine GetSymbolicHotKeyRepresentation = 29822 on session {
         /// The same id.
         #[binary] hot_key: HotKeyId,
         /// What it is. Read it as `kind` says.
-        #[binary, hex] words: [u32; 3],
+        #[binary, plain, hex] words: [u32; 3],
         /// Always 0.
-        #[binary] zeros: [u32; 6],
+        #[binary, plain] zeros: [u32; 6],
         /// A word of the server's table.
         #[binary, unknown] _: u32,
         #[binary] kind: HotKeyKind,
         /// 1 for kind 2, otherwise 0.
-        #[binary] is_mouse_button: u32,
+        #[binary] is_mouse_button: Bool<u32>,
     }
 
     errors {

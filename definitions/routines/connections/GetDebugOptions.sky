@@ -3,6 +3,6 @@
 routine GetDebugOptions = 29803 on session {
     reply {
         /// The bits.
-        #[recorded] options: u32,
+        #[recorded] options: DebugOptions,
     }
 }

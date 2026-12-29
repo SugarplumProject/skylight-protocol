@@ -6,6 +6,6 @@ routine GetWindowResolution = 29480 on connection {
 
     reply {
         /// Pixels per point.
-        #[recorded] resolution: f32,
+        #[recorded] resolution: PixelsPerPoint<f32>,
     }
 }

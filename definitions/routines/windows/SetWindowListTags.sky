@@ -6,7 +6,7 @@ routine SetWindowListTags = 29247 on connection -> none {
         #[recorded] windows: [WindowId],
         #[recorded] tags: WindowTags,
         /// 0 to set the bits, 1 to clear them.
-        #[recorded] clear: u8,
+        #[recorded] clear: Bool<u8>,
     }
 
     facts {

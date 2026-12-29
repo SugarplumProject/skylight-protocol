@@ -6,7 +6,7 @@ routine SystemStatusBarGetWindowPreferredPosition = 29274 on connection {
 
     reply {
         /// In points, or the largest `f32` for none.
-        #[recorded] position: f32,
+        #[recorded, none = max] position: Points<f32>,
     }
 
     errors {

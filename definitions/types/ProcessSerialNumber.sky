@@ -3,9 +3,9 @@
 #[apple = "ProcessSerialNumber", source = header, found_in = "MacTypes.h"]
 struct ProcessSerialNumber {
     /// Apple's name is `highLongOfPSN`.
-    #[header] high: u32,
+    #[header, plain] high: u32,
     /// Apple's name is `lowLongOfPSN`.
-    #[header] low: u32,
+    #[header, plain] low: u32,
 
     #[recorded]
     lifetime {

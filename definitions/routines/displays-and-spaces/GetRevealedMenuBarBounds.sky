@@ -6,7 +6,7 @@ routine GetRevealedMenuBarBounds = 29568 on connection {
 
     reply {
         /// In points of the desktop.
-        #[recorded] bounds: Rect,
+        #[recorded] bounds: Rect<DesktopPoints<f64>>,
     }
 
     facts {

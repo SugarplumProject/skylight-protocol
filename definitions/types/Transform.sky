@@ -1,13 +1,13 @@
 /// An affine transform. A point (x, y) becomes (a·x + c·y + tx, b·x + d·y + ty).
 #[header, tally]
 #[apple = "CGAffineTransform", source = header, found_in = "CGAffineTransform.h"]
-struct Transform {
-    #[header] a: f32,
-    #[header] b: f32,
-    #[header] c: f32,
-    #[header] d: f32,
-    #[header] tx: f32,
-    #[header] ty: f32,
+struct Transform<T> {
+    #[header, plain] a: f32,
+    #[header, plain] b: f32,
+    #[header, plain] c: f32,
+    #[header, plain] d: f32,
+    #[header] tx: T,
+    #[header] ty: T,
 
     facts {
         #[recorded] "Apple's public structure has `f64` numbers. The messages have `f32`.",

@@ -1,0 +1,3 @@
+/// [ScrollLines] as a 16.16 fixed point number: 65536 is one line.
+#[recorded]
+quantity FixedScrollLines: i32;

@@ -1,0 +1,10 @@
+/// What is known about an app that does not take its events.
+#[binary, hex]
+flags UnresponsiveFlags: u32 {
+    /// Set for an app that is stuck.
+    #[binary, unknown] _ = 1 << 0,
+    /// Set for an app that is stuck.
+    #[binary, unknown] _ = 1 << 1,
+    /// Set for an app that is stuck.
+    #[binary, unknown] _ = 1 << 2,
+}

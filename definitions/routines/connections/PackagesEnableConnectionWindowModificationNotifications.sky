@@ -3,12 +3,12 @@
 routine PackagesEnableConnectionWindowModificationNotifications = 29472 on connection {
     request {
         /// 1 to turn them on, 0 to turn them off.
-        #[binary] enable: u8,
+        #[binary] enable: Bool<u8>,
     }
 
     reply {
         /// Probably whether no window of the connection has changed yet.
-        #[inferred] unchanged: u8,
+        #[inferred] unchanged: Bool<u8>,
     }
 
     facts {

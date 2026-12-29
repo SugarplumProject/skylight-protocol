@@ -1,0 +1,10 @@
+/// Which characters a key [event](format:event) has.
+#[binary, hex]
+flags KeyContents: u32 {
+    /// Fields 77 and 78.
+    #[binary] CHARACTERS = 1 << 1,
+    /// Field 82.
+    #[binary] TEXT = 1 << 3,
+    /// The characters are those of the built-in US map.
+    #[binary] US_KEYBOARD = 1 << 5,
+}

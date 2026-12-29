@@ -2,7 +2,7 @@
 routine GetDisplaySystemState = 32003 on session {
     request {
         /// Seed of the state that the client has cached, or 0 for none.
-        #[recorded] seed: u64,
+        #[recorded, none = 0] seed: DisplayStateSeed,
     }
 
     reply {

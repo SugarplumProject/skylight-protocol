@@ -1,0 +1,10 @@
+/// The edge of the screen that the Dock is on.
+#[recorded]
+enum DockOrientation: i32 {
+    /// The bottom edge. No other value was recorded.
+    #[recorded] BOTTOM = 2,
+
+    unknowns {
+        "The numbers of the left and the right edge.",
+    }
+}

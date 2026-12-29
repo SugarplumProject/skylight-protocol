@@ -1,0 +1,10 @@
+/// Whether each display has Spaces of its own.
+#[binary]
+enum SpaceManagementMode: u64 {
+    /// Each display has its own, which is Big Sur's default.
+    #[binary] PER_DISPLAY = 1,
+
+    unknowns {
+        "The other values.",
+    }
+}

@@ -4,22 +4,22 @@ routine PlaceTap = 29828 on session {
         /// Where the events go.
         #[binary] tap: Port<MOVE_SEND>,
         /// 0 HID, 1 session, 2 annotated session.
-        #[binary] location: u32,
+        #[binary] location: EventTapLocation,
         /// Taps with a higher one come first.
-        #[binary] priority: u32,
+        #[binary] priority: EventTapPriority,
         /// Among the taps with the same location and priority: 0 before them, else after them.
-        #[binary] placement: u32,
+        #[binary] placement: EventTapPlacement,
         /// Bit 0 is listen-only.
-        #[binary, hex] options: u32,
+        #[binary, hex] options: EventTapOptions,
         /// The low word of the event mask.
-        #[recorded, hex] events: u32,
+        #[recorded, hex] events: EventMask,
     }
 
     reply {
         /// The id of the tap, never 0. It looks random.
-        #[binary, tally = false] id: u32,
+        #[binary, tally = false] id: EventTapId,
         /// The events that the tap gets.
-        #[binary, hex] events: u32,
+        #[binary, hex] events: EventMask,
     }
 
     errors {

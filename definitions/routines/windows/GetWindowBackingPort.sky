@@ -8,11 +8,11 @@ routine GetWindowBackingPort = 29284 on connection {
         /// A memory entry. The client maps it for reading and writing.
         #[binary] pixels: Port<MOVE_SEND>,
         /// Size in bytes.
-        #[inferred] size: u64,
+        #[inferred] size: Bytes<u64>,
         /// Bytes in a row.
-        #[recorded] row_bytes: u32,
-        /// Whether the window has alpha, a boolean.
-        #[binary] has_alpha: u8,
+        #[recorded] row_bytes: RowBytes,
+        /// Whether the window has alpha.
+        #[binary] has_alpha: Bool<u8>,
     }
 
     errors {

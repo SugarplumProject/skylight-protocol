@@ -1,0 +1,4 @@
+/// Names a group of users.
+#[header]
+#[apple = "gid_t", source = header, found_in = "sys/types.h"]
+id GroupId: u32;

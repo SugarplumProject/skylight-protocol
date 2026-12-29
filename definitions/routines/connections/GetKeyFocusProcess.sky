@@ -2,8 +2,8 @@
 routine GetKeyFocusProcess = 29339 on connection {
     reply {
         #[recorded] process: ProcessSerialNumber,
-        /// Whether there is one, a boolean.
-        #[inferred] valid: u8,
+        /// Whether there is one.
+        #[inferred] valid: Bool<u8>,
     }
 
     facts {

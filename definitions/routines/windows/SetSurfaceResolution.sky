@@ -4,7 +4,7 @@ routine SetSurfaceResolution = 29481 on connection -> #[binary] none {
         #[binary] window: WindowId,
         #[binary] surface: SurfaceId,
         /// 0 stands for 1.
-        #[binary] resolution: f32,
+        #[binary] resolution: PixelsPerPoint<f32>,
     }
 
     facts {

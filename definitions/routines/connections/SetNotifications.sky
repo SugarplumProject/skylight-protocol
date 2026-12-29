@@ -3,14 +3,14 @@ routine SetNotifications = 29319 on connection {
     request {
         #[recorded] process: ProcessSerialNumber,
         /// The bits to set.
-        #[recorded, hex] set: u32,
+        #[recorded, hex] set: ProcessNotificationMask,
         /// The bits to clear.
-        #[recorded, hex] clear: u32,
+        #[recorded, hex] clear: ProcessNotificationMask,
     }
 
     reply {
         /// The new word.
-        #[recorded, hex] bits: u32,
+        #[recorded, hex] bits: ProcessNotificationMask,
     }
 
     errors {

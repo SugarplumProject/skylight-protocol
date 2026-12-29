@@ -4,7 +4,7 @@ routine WindowSetTrustedForObscuring = 29679 on connection -> none {
     request {
         #[recorded] window: WindowId,
         /// Whether the window is trusted.
-        #[recorded] trusted: u8,
+        #[recorded] trusted: Bool<u8>,
     }
 
     errors {

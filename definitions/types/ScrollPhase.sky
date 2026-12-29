@@ -1,0 +1,17 @@
+/// Where a scroll event is in the gesture that it belongs to.
+#[header]
+#[apple = "CGScrollPhase", source = header, found_in = "CGEventTypes.h"]
+enum ScrollPhase: u32 {
+    /// No gesture, as with a wheel.
+    #[recorded] NONE = 0,
+    /// A gesture began.
+    #[header, apple = "kCGScrollPhaseBegan"] BEGAN = 1,
+    /// The fingers moved on.
+    #[header, apple = "kCGScrollPhaseChanged"] CHANGED = 2,
+    /// The gesture ended.
+    #[header, apple = "kCGScrollPhaseEnded"] ENDED = 4,
+    /// The gesture was cancelled.
+    #[header, apple = "kCGScrollPhaseCancelled"] CANCELLED = 8,
+    /// Fingers rest on the trackpad, and a gesture may begin.
+    #[header, apple = "kCGScrollPhaseMayBegin"] MAY_BEGIN = 128,
+}

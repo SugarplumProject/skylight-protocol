@@ -267,15 +267,22 @@ def compare(where, written, counted, problems):
             problems.append(f"{where} `{key}` is {counted.get(key)}, and counts/ has {written.get(key)}")
 
 
+def value_at(value, at):
+    """The part of a structure's value that `protospec.way_of` found, or the whole value."""
+    for index in at:
+        value = None if value is None else value[index]
+    return value
+
+
 def verify_fact(definitions, name, fact, holds, samples, problems):
     """Whether every sample with the values of `when` has those of `then`, and how many there are. A sample that did not
     save the memory it is about does not count."""
 
     def matches(sample, wanted):
         places = {protospec.way_of(definitions, name, field): value for field, value in wanted.items()}
-        return all(getattr(sample, way).get(field) == value for (way, field), value in places.items())
+        return all(value_at(getattr(sample, way).get(field), at) == value for (way, field, at), value in places.items())
 
-    about = {protospec.way_of(definitions, name, field) for field in (*holds["when"], *holds["then"])}
+    about = {protospec.way_of(definitions, name, field)[:2] for field in (*holds["when"], *holds["then"])}
 
     def is_saved(sample):
         return not any(field in sample.not_saved[way] for way, field in about)

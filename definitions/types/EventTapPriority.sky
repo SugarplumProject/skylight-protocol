@@ -1,0 +1,3 @@
+/// How early a tap gets an event among those at the same location. A higher number comes first.
+#[binary]
+quantity EventTapPriority: u32;

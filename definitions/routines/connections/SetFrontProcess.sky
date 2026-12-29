@@ -2,9 +2,17 @@
 routine SetFrontProcess = 29318 on connection -> status {
     request {
         #[binary] process: ProcessSerialNumber,
-        /// Options.
-        #[recorded, unknown] _: u32,
-        /// A window number.
-        #[binary, tally] window: i32,
+        /// A window number, or 0.
+        #[binary, tally] window: WindowId<i32>,
+        /// Dock sends 0x100 for a click on a running app and for Command-Tab.
+        #[binary, tally] options: FrontOptions,
+    }
+
+    facts {
+        #[binary]
+        "The server raises no window for `options`. It passes bits 8, 9 and 10 on in the flags of
+         the activation event, as 0x10, 0x20 and 0x400.",
+        #[inferred]
+        "Those flags are field 65 of the [event](format:event), which was 64 and once 80.",
     }
 }

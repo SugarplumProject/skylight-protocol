@@ -7,7 +7,7 @@ routine ManagedDisplayCurrentSpaceAllowsWindow = 29573 on connection {
 
     reply {
         /// 1 if it may.
-        #[recorded] allowed: u8,
+        #[recorded] allowed: Bool<u8>,
     }
 
     errors {

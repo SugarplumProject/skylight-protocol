@@ -6,7 +6,7 @@ routine GetWindowDepth = 29222 on connection {
 
     reply {
         /// The depth, in a unit that is not known.
-        #[recorded] depth: u32,
+        #[recorded, unknown] depth: u32,
     }
 
     facts {

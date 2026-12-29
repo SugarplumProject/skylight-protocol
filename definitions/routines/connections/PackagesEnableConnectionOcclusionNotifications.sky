@@ -3,12 +3,12 @@
 routine PackagesEnableConnectionOcclusionNotifications = 29470 on connection {
     request {
         /// 1 to turn them on, 0 to turn them off.
-        #[binary] enable: u8,
+        #[binary] enable: Bool<u8>,
     }
 
     reply {
         /// Probably whether a window of the connection is covered.
-        #[inferred] covered: u8,
+        #[inferred] covered: Bool<u8>,
     }
 
     facts {

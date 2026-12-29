@@ -1,0 +1,9 @@
+/// A place.
+#[recorded]
+#[apple = "CGPoint", source = header, found_in = "CGGeometry.h"]
+struct Point<T> {
+    /// From the left.
+    #[recorded] x: T,
+    /// From the top.
+    #[recorded] y: T,
+}

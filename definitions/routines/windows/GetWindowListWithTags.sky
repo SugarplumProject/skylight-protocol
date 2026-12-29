@@ -4,9 +4,9 @@ routine GetWindowListWithTags = 29266 on connection {
         /// The owner, or 0 for all connections.
         #[binary] connection: ConnectionId,
         /// The most windows to return. The server returns at most 1024.
-        #[binary] max: u32,
-        /// A boolean: 1 for windows on screen, 0 for the others only.
-        #[binary] on_screen: u8,
+        #[binary, plain] max: u32,
+        /// 1 for windows on screen, 0 for the others only.
+        #[binary] on_screen: Bool<u8>,
         /// At least one of these bits must be set, or 0 for any window.
         #[binary] any_set: WindowTags,
         /// At least one of these bits must be clear, or 0 for any window.
@@ -19,7 +19,7 @@ routine GetWindowListWithTags = 29266 on connection {
         /// Front to back.
         #[recorded] windows: [WindowId],
         /// The number of windows again.
-        #[binary] count_again: u32,
+        #[binary, plain] count_again: u32,
     }
 
     facts {

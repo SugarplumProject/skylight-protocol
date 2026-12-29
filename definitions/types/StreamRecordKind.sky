@@ -1,0 +1,8 @@
+/// What a record of the [event stream](format:event-stream) is.
+#[recorded]
+enum StreamRecordKind: u32 {
+    /// An [event](format:event).
+    #[recorded] EVENT = 0,
+    /// A [notification](format:notification).
+    #[recorded] NOTIFICATION = 1,
+}

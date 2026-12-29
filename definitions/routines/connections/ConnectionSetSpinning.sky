@@ -2,7 +2,7 @@
 routine ConnectionSetSpinning = 29582 on connection -> status {
     request {
         /// 1 if it has.
-        #[binary] spinning: u8,
+        #[binary] spinning: Bool<u8>,
     }
 
     facts {

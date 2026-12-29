@@ -3,7 +3,7 @@ routine SetWindowHasAlpha = 29261 on connection -> none {
     request {
         #[recorded] window: WindowId,
         /// 1 for an alpha channel.
-        #[recorded] has_alpha: u8,
+        #[recorded] has_alpha: Bool<u8>,
     }
 
     facts {

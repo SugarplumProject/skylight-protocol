@@ -1,0 +1,11 @@
+/// Where a new tap goes among those with the same location and priority.
+#[header]
+#[apple = "CGEventTapPlacement", source = header, found_in = "CGEventTypes.h"]
+enum EventTapPlacement: u32 {
+    /// Before them.
+    #[header, apple = "kCGHeadInsertEventTap"] HEAD = 0,
+    /// After them.
+    #[header, apple = "kCGTailAppendEventTap"] TAIL = 1,
+    /// After them too.
+    #[binary] others,
+}

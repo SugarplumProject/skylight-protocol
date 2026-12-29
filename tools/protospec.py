@@ -89,6 +89,44 @@ class Definitions:
         return field.get("counted", kind.get("counted", plain))
 
 
+ARGUMENT = re.compile(r"(\w+)<(.+)>")
+
+
+def base_type(name):
+    """The name of a type without its argument: `Rect` for `Rect<DesktopPoints<f64>>`."""
+    match = ARGUMENT.fullmatch(name or "")
+    return match[1] if match else name
+
+
+class Types(dict):
+    """The types by name. It also finds one with an argument, such as `Rect<DesktopPoints<f64>>` or `Pid<u32>`, but only the
+    types that have a definition are listed when it is iterated."""
+
+    def __contains__(self, name):
+        return self.get(name) is not None
+
+    def __getitem__(self, name):
+        if (found := self.get(name)) is None:
+            raise KeyError(name)
+        return found
+
+    def get(self, name, default=None):
+        match = ARGUMENT.fullmatch(name or "")
+        if not match:
+            return super().get(name, default)
+        if match[1] == "Bool":
+            return {"kind": "bool", "wire": match[2]}
+        definition = super().get(match[1])
+        if definition is None:
+            return default
+        if "parameter" not in definition:
+            return definition | {"wire": match[2]}
+        given = re.compile(rf"\b{definition['parameter']}\b")
+        if "field" not in definition:
+            return definition
+        return definition | {"field": [field | {"type": given.sub(match[2], field["type"])} for field in definition["field"]]}
+
+
 def read_toml(path):
     try:
         return tomllib.loads(path.read_text(encoding="utf-8"))
@@ -151,7 +189,7 @@ def load(folder):
     for definition in routines.values():
         definition |= {way: with_strings(definition[way], way) for way in ("request", "reply") if way in definition}
     return Definitions(
-        types=by_name("types"),
+        types=Types(by_name("types")),
         routines=routines,
         formats={name: with_event_fields(name, definition, formats.get("Event")) for name, definition in formats.items()},
         vectors={path.stem: read_toml(path).get("vector", []) for path in sorted((folder / "vectors").glob("*.toml"))},
@@ -604,7 +642,7 @@ def memory_value(definitions, field, data):
     if field.get("list"):
         each = size_of(kind, definitions.types)
         return [read_value(kind, definitions.types, data[at:]) for at in range(0, len(data) - each + 1, each)]
-    if kind == "Region":
+    if base_type(kind) == "Region":
         return region_text(data)
     if kind == "PropertyList" and data:
         value = plistlib.loads(data)
@@ -636,7 +674,7 @@ def decode(definitions, message, data, memory=()):
         elif part.role == "bytes":
             length = values[next(label(f, 0) for f in fields_of(message) if f.get("size_of") == part.name)]
             raw = data[at : at + padded(length)]
-            value = region_text(raw[:length]) if field["type"] == "Region" else None
+            value = region_text(raw[:length]) if base_type(field["type"]) == "Region" else None
         elif part.role == "list":
             count = values[next(f["name"] for f in fields_of(message) if f.get("count_of") == part.name)]
             each = size_of(field["type"], definitions.types)
@@ -675,16 +713,33 @@ def fields_of(message):
 
 
 def way_of(definitions, routine, name):
-    """Where a field of this name is: ("request" or "reply", name). `reply.` before it means the reply's of two."""
-    way, _, rest = name.rpartition(".")
-    for each in (way,) if way else ("request", "reply"):
+    """Where a field of this name is: ("request" or "reply", its name, where in its value). `reply.` before it means the reply's
+    of two, and `.width` after it a field of its structure. The third is empty for a whole field."""
+    first, _, rest = name.partition(".")
+    ways, rest = ((first,), rest) if first in ("request", "reply") and rest else (("request", "reply"), name)
+    field, *inside = rest.split(".")
+    for each in ways:
         try:
             message = layout(definitions, routine, each)
         except DefinitionError:
             return None
-        if message and any(part.name == rest for part in message.fields()):
-            return each, rest
+        part = next((part for part in message.fields() if part.name == field), None) if message else None
+        if part:
+            at = member_at(part.field.get("type"), inside, definitions.types)
+            return None if at is None else (each, field, at)
     return None
+
+
+def member_at(kind, names, types):
+    """Where the field `names` of a structure is in its value, as an index for each level. None if there is no such field."""
+    at = ()
+    for name in names:
+        fields = types.get(kind, {}).get("field", [])
+        index = next((index for index, field in enumerate(fields) if field.get("name") == name), None)
+        if index is None:
+            return None
+        at, kind = (*at, index), fields[index]["type"]
+    return at
 
 
 def is_hex(definitions, field):

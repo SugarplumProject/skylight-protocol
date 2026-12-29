@@ -4,7 +4,7 @@ routine OrderSurface = 29295 on connection -> none {
         #[recorded] window: WindowId,
         #[recorded] surface: SurfaceId,
         /// 1 above, -1 below, 0 out.
-        #[binary] place: i32,
+        #[binary] place: OrderMode,
         /// The surface that `place` is relative to, or 0 for all.
         #[binary, tally] against: SurfaceId,
     }

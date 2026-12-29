@@ -1,0 +1,9 @@
+/// How [SetEventCapture] captures events.
+#[binary, hex]
+flags EventCaptureOptions: u32 {
+    #[binary, unknown] _ = 1 << 0,
+    #[binary, unknown] _ = 1 << 1,
+    /// No other connection may capture events meanwhile.
+    #[binary] EXCLUSIVE = 1 << 2,
+    #[binary, unknown] _ = 1 << 16,
+}

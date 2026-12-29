@@ -1,0 +1,3 @@
+/// Names an input device.
+#[inferred]
+id DeviceId: u64;

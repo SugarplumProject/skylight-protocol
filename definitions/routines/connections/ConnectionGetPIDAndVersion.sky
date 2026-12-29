@@ -6,7 +6,7 @@ routine ConnectionGetPIDAndVersion = 29801 on session {
 
     reply {
         /// The process id.
-        #[recorded] pid: i32,
+        #[recorded] pid: Pid,
         /// Perhaps a version, as the routine is called. It grows with the process id.
         #[recorded, unknown] _: u32,
     }

@@ -1,0 +1,3 @@
+/// A length of time in nanoseconds. A point in time is a [HostTime].
+#[inferred]
+unit Nanoseconds;

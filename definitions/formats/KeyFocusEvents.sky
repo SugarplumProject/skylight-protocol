@@ -7,9 +7,9 @@ record KeyFocusEvents from server {
         /// The process that has the keys now.
         #[binary] _ = 67,
         /// Whether the typing focus goes too.
-        #[binary] typing_focus: u32 = 69,
+        #[binary] typing_focus: Bool<u32> = 69,
         /// The pid of the process in field 67.
-        #[binary] process_pid: u32 = 73,
+        #[binary] process_pid: Pid<u32> = 73,
     }
 
     layout "Kind 0x4000" {
@@ -18,9 +18,9 @@ record KeyFocusEvents from server {
         /// The process that has them now.
         #[recorded] _ = 67,
         /// 1 if the typing focus goes too, 0 if not.
-        #[recorded] typing_focus: u32 = 69,
+        #[recorded] typing_focus: Bool<u32> = 69,
         /// The pid of the process in field 67.
-        #[recorded] process_pid: u32 = 73,
+        #[recorded] process_pid: Pid<u32> = 73,
     }
 
     layout "Kind 0x8000" {
@@ -29,9 +29,9 @@ record KeyFocusEvents from server {
         /// The app itself.
         #[recorded] _ = 67,
         /// 1.
-        #[recorded, seen = "1 in every sample"] typing_focus: u32 = 69,
+        #[recorded, seen = "1 in every sample"] typing_focus: Bool<u32> = 69,
         /// The pid of the process in field 67.
-        #[recorded] process_pid: u32 = 73,
+        #[recorded] process_pid: Pid<u32> = 73,
     }
 
     layout "Kind 0xf105" {
@@ -40,9 +40,9 @@ record KeyFocusEvents from server {
         /// The process that has it now.
         #[recorded] _ = 67,
         /// 1 for taken, 0 for given back.
-        #[recorded] typing_focus: u32 = 69,
+        #[recorded] typing_focus: Bool<u32> = 69,
         /// The pid of the process in field 67.
-        #[recorded] process_pid: u32 = 73,
+        #[recorded] process_pid: Pid<u32> = 73,
     }
 
     facts {

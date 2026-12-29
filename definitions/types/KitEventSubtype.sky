@@ -1,0 +1,19 @@
+/// What an [event](format:event) of type 13 tells AppKit.
+#[recorded]
+enum KitEventSubtype: u32 {
+    /// The app became active. `data1` is 8.
+    #[recorded] ACTIVATED = 1,
+    /// The server moved a window, such as a [status item](format:status-item-events). Field 56 is
+    /// its new origin, and `data1` and `data2` are its width and height as the bits of an `f32`.
+    #[recorded] WINDOW_MOVED = 4,
+    /// A click made an app active. `data1` counts up.
+    #[recorded] CLICK_ACTIVATED = 9,
+    /// A drag of a window by its title begins, just before the press.
+    #[recorded] DRAG_BEGAN = 20,
+    /// Such a drag is over, after the release. Field 56 is the window's new origin.
+    #[recorded] DRAG_ENDED = 21,
+    /// A window gets or loses key or main status.
+    #[inferred] _ = 22,
+    /// The same.
+    #[inferred] _ = 23,
+}

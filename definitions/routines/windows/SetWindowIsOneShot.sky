@@ -5,7 +5,7 @@ routine SetWindowIsOneShot = 29256 on connection -> none {
     request {
         #[recorded] window: WindowId,
         /// The attribute, on or off.
-        #[binary] one_shot: u8,
+        #[binary] one_shot: Bool<u8>,
     }
 
     facts {

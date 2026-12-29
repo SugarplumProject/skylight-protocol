@@ -3,7 +3,7 @@ routine SetWindowResolution = 29479 on connection -> none {
     request {
         #[recorded] window: WindowId,
         /// Pixels per point.
-        #[recorded] resolution: f32,
+        #[recorded] resolution: PixelsPerPoint<f32>,
     }
 
     facts {

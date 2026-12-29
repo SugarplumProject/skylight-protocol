@@ -1,0 +1,3 @@
+/// One unit of a text in UTF-16, which is a character unless that needs two.
+#[binary, hex]
+quantity Utf16Unit: u16;

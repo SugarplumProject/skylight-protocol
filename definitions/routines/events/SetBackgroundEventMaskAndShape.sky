@@ -3,12 +3,12 @@
 routine SetBackgroundEventMaskAndShape = 29253 on connection -> none {
     request {
         /// In desktop coordinates.
-        #[inferred] shape: Memory<Region>,
+        #[inferred] shape: Memory<Region<DesktopPoints>>,
         #[recorded] mask: EventMask,
         /// Byte count of `shape`.
         #[recorded] size: SizeOf<shape>,
-        /// Whether the request sets the shape, a boolean.
-        #[binary] sets_shape: u8,
+        /// Whether the request sets the shape.
+        #[binary] sets_shape: Bool<u8>,
     }
 
     facts {

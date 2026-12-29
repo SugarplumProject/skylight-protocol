@@ -7,7 +7,7 @@ import protospec
 import recordings
 
 FILES = {
-    "syntax.sky": "syntax 1;\n",
+    "syntax.sky": "syntax 2;\n",
     "recordings.toml": """
         [one]
         files = ["rec-a", "rec-b"]
@@ -128,23 +128,28 @@ POINTS = {
     "types/Point.sky": """
         /// A point.
         #[recorded]
-        struct Point {
-            #[recorded] x: i32,
-            #[recorded] y: i32,
+        struct Point<T> {
+            #[recorded] x: T,
+            #[recorded] y: T,
         }
+        """,
+    "types/Points.sky": """
+        /// Points on the screen.
+        #[recorded]
+        unit Points;
         """,
     "routines/things/GetPoints.sky": """
         /// Gets points.
         routine GetPoints = 103 on connection, session {
             request {
                 /// Where to start.
-                #[recorded] from: Point,
+                #[recorded] from: Point<Points<i32>>,
                 #[inferred, unknown] _: [u32; 2],
             }
 
             reply {
                 /// All of them.
-                #[recorded] points: Memory<[Point]>,
+                #[recorded] points: Memory<[Point<Points<i32>>]>,
                 /// How many.
                 #[recorded] count: CountOf<points>,
             }
@@ -195,6 +200,26 @@ class Case(unittest.TestCase):
 
 
 class Layouts(Case):
+    def test_types_with_an_argument(self):
+        types = protospec.Types(
+            {
+                "Pid": {"kind": "id", "wire": "i32"},
+                "Points": {"kind": "unit"},
+                "Point": {"kind": "struct", "parameter": "T", "field": [{"name": "x", "type": "T"}, {"name": "y", "type": "T"}]},
+                "Line": {"kind": "struct", "parameter": "T", "field": [{"name": "from", "type": "Point<T>"}, {"name": "to", "type": "Point<T>"}]},
+                "Region": {"kind": "bytes", "wire": "[i32]", "parameter": "U"},
+            }
+        )
+        found = [protospec.on_wire(name, types) for name in ("Pid", "Pid<u32>", "Bool<u8>", "Points<f64>", "Point<Points<f32>>", "Line<Points<i32>>")]
+        self.assertEqual(found, ["i32", "u32", "u8", "f64", "f32[2]", "i32[4]"])
+        self.assertTrue(protospec.is_bytes({"type": "Region<Points>"}, types))
+        self.assertIn("Point<Points<f32>>", types)
+        self.assertNotIn("Rect<Points<f32>>", types)
+        self.assertEqual(protospec.read_value("Line<Points<i32>>", types, bytes(range(0, 1)) + bytes(15)), [[0, 0], [0, 0]])
+        self.assertEqual(protospec.member_at("Line<Points<i32>>", ["to", "y"], types), (1, 1))
+        self.assertEqual(protospec.member_at("Pid", [], types), ())
+        self.assertIsNone(protospec.member_at("Pid", ["y"], types))
+
     def test_offsets_follow_from_order_and_types(self):
         message = protospec.layout(self.load(), "SetName", "request")
         self.assertEqual(
@@ -278,7 +303,7 @@ class Formats(unittest.TestCase):
     def test_an_event_can_have_bytes_and_signed_integers(self):
         data = next(data for vector, data in protospec.format_examples(self.definitions, "Event") if vector["name"] == "scroll")
         pieces = {piece.part.name: piece for piece in protospec.read_format(self.definitions, "Event", data)}
-        self.assertEqual((pieces["type"].value, pieces["lines"].value, pieces["fixed_lines"].value, pieces["points"].value), (22, -1, -6554, -1))
+        self.assertEqual((pieces["type"].value, pieces["scroll_lines"].value, pieces["scroll_fixed_lines"].value, pieces["scroll_points"].value), (22, -1, -6554, -1))
         self.assertEqual(len(pieces["device_event"].data), 4 + 236)
         self.assertEqual(pieces["device_event"].value, pieces["device_event"].data[4:].hex())
         # The bytes have no padding, whatever their number.
@@ -294,7 +319,7 @@ class Formats(unittest.TestCase):
 
     def test_an_event_field_elsewhere_is_that_of_event(self):
         field = self.definitions.formats["StatusItemEvents"]["panel"][2]["field"][4]
-        self.assertEqual((field["name"], field["type"], field["times"], field["big_endian"]), ("location", "f32", 2, True))
+        self.assertEqual((field["name"], field["type"], field["times"], field["big_endian"]), ("location", "DesktopPoints<f32>", 2, True))
 
 
 class Recordings(Case):

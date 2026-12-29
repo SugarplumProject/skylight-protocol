@@ -1,0 +1,10 @@
+/// How [SetFrontProcess] brings an app to the front.
+#[binary, hex]
+flags FrontOptions: u32 {
+    /// The app brings all of its windows to the front. Without it, it does so only with one.
+    #[inferred] ALL_WINDOWS = 1 << 8,
+    #[binary, unknown] _ = 1 << 9,
+    #[binary, unknown] _ = 1 << 10,
+    /// A hidden app stays hidden.
+    #[binary] KEEP_HIDDEN = 1 << 11,
+}

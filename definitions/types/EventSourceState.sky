@@ -1,0 +1,11 @@
+/// Which state of the keys and buttons the source of an event uses.
+#[header]
+#[apple = "CGEventSourceStateID", source = header, found_in = "CGEventTypes.h"]
+enum EventSourceState: i32 {
+    /// One of its own.
+    #[header, apple = "kCGEventSourceStatePrivate"] PRIVATE = -1,
+    /// That of the session, with what programs posted.
+    #[header, apple = "kCGEventSourceStateCombinedSessionState"] SESSION = 0,
+    /// That of the devices.
+    #[header, apple = "kCGEventSourceStateHIDSystemState"] DEVICES = 1,
+}

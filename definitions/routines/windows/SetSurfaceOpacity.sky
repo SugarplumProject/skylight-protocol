@@ -4,7 +4,7 @@ routine SetSurfaceOpacity = 29304 on connection -> none {
         #[recorded] window: WindowId,
         #[recorded] surface: SurfaceId,
         /// 1 for opaque, 0 for not.
-        #[recorded] opaque: u8,
+        #[recorded] opaque: Bool<u8>,
     }
 
     facts {

@@ -1,0 +1,3 @@
+/// Counts the presses of the mouse buttons.
+#[recorded]
+quantity EventNumber: u32;

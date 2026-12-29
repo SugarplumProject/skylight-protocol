@@ -1,0 +1,7 @@
+/// Names a Mach port. It means something only in the process that has the port.
+#[header, hex]
+#[apple = "mach_port_name_t", source = header, found_in = "mach/port.h"]
+id PortName: u32 {
+    /// No port.
+    #[header, apple = "MACH_PORT_NULL"] NULL = 0,
+}

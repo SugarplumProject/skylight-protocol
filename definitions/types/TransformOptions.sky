@@ -1,0 +1,9 @@
+/// How a window's transform is used.
+#[binary, hex]
+flags TransformOptions: u32 {
+    #[binary, unknown] _ = 1 << 0,
+    #[binary, unknown] _ = 1 << 2,
+    /// [GetWindowTransform] never returns it.
+    #[binary, unknown] _ = 1 << 24,
+    #[binary, unknown] _ = 1 << 26,
+}

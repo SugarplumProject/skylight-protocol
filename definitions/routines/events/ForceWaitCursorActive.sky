@@ -3,6 +3,6 @@
 routine ForceWaitCursorActive = 29327 on connection -> none {
     request {
         /// 1 for on.
-        #[recorded] active: u8,
+        #[recorded] active: Bool<u8>,
     }
 }
