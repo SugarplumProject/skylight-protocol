@@ -6,8 +6,6 @@ routine MenuBarExists = 29370 on connection {
     }
 
     facts {
-        #[recorded]
-        "SystemUIServer waits for a menu bar before it loads its [menu extras](note:status-items).",
         #[binary] "The server writes all 4 bytes of `exists`.",
     }
 

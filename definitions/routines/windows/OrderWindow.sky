@@ -15,9 +15,5 @@ routine OrderWindow = 29210 on connection -> status {
     facts {
         #[binary]
         "If the connection has a certain transaction open, the order is put in it instead.",
-        #[recorded]
-        "Calculator closes a menu with it. Before that it sets the window's properties
-         `FadeOnOrderOut` and `FadeDuration`, and it orders the window out twice, about 240 ms
-         apart.",
     }
 }

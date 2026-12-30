@@ -15,7 +15,6 @@ routine SystemStatusBarGetWindowPreferredPosition = 29274 on connection {
     }
 
     facts {
-        #[recorded] "AppKit asks each time the item moved.",
         #[binary] "The server checks that the client has a right to the window.",
     }
 }

@@ -9,7 +9,7 @@ routine SetWindowListAlpha = 29241 on connection -> #[tested] none {
     }
 
     facts {
-        #[tested] "TextEdit sends it.",
+        #[tested] "It arrives in our runs on Darling.",
         #[binary]
         "A change at once ends a fade that is running. Otherwise the window fades from the opacity
          it has now.",

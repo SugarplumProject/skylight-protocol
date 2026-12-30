@@ -10,7 +10,6 @@ routine SetWindowTransform = 29233 on connection -> none {
     }
 
     facts {
-        #[recorded] "AppKit animates TextEdit's window with it when the window opens.",
         #[recorded]
         "The transform takes a point of the picture to the point of the window that is shown there,
          both from the top left corner of the frame. The opening animation starts at a scale of 1000

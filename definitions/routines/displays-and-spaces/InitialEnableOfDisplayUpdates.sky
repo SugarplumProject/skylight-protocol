@@ -5,6 +5,5 @@ routine InitialEnableOfDisplayUpdates = 29810 on session -> none {
         #[inferred]
         "It cancels a timer (`startupEnableUpdateTimeout`), which would do the same if none came.",
         #[binary] "The status is always 0.",
-        #[recorded] "Dock sends it each time it starts.",
     }
 }

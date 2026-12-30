@@ -14,10 +14,6 @@ routine WindowSetTrustedForObscuring = 29679 on connection -> none {
         #[binary] 1002,
     }
 
-    facts {
-        #[recorded] "Dock said it of one of its windows each time it started.",
-    }
-
     unknowns {
         "What it changes.",
     }

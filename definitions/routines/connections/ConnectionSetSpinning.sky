@@ -6,7 +6,7 @@ routine ConnectionSetSpinning = 29582 on connection -> status {
     }
 
     facts {
-        #[tested] "TextEdit sends it in our runs on Darling.",
+        #[tested] "It arrives in our runs on Darling.",
         #[binary] "The server shows the wait cursor over the app's windows while it has.",
         #[binary] "The status is 0 every time.",
     }

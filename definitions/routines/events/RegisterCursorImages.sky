@@ -37,15 +37,12 @@ routine RegisterCursorImages = 29493 on connection {
     }
 
     facts {
-        #[recorded]
-        "TextEdit registers `com.apple.cursor.34`, and Dock `com.apple.cursor.13` for the app
-         switcher.",
         #[binary]
         "A name that is registered already gets the new cursor, with status 0. An empty name
          registers nothing.",
         #[binary]
-        "A cursor for the session stays when its connection closes, which is why another TextEdit
-         finds `com.apple.cursor.34`. One for the connection goes with it.",
+        "A cursor for the session stays when its connection closes. One for the connection goes with
+         it.",
         #[binary] "A connection's own cursors are found before the session's.",
         #[binary]
         "The seed goes up with each change of the cursor. It is also at 0x10 in the

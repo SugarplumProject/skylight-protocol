@@ -11,10 +11,6 @@ routine ManagedDisplaySetRoleWindow = 29577 on connection -> none {
     }
 
     facts {
-        #[recorded] "Finder calls it once when it launches, with role 1 and its desktop window.",
-        #[recorded]
-        "In the Dock recording it sends the same message twice while it runs, 1.5 s apart, with the
-         UUID of all F.",
         #[binary]
         "The status is 0 even when nothing changes: for another role, a window that does not exist,
          or a text that names no display.",
@@ -22,7 +18,6 @@ routine ManagedDisplaySetRoleWindow = 29577 on connection -> none {
         #[binary] "A display has one window of the role. The role ends when the window does.",
         #[binary]
         "`ManagedDisplaysCopyRoleWindows` (29576) reads it back: for a list of displays, or all, the
-         window ids of the role. Nothing has been seen to call it, and our server does not handle
-         it.",
+         window ids of the role. Nothing has been seen to call it.",
     }
 }

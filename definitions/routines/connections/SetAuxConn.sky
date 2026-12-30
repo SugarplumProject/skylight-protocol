@@ -14,10 +14,4 @@ routine SetAuxConn = 29351 on connection -> none {
         /// The connection is of another application.
         #[binary] 1010,
     }
-
-    facts {
-        #[recorded]
-        "Dock, Notification Center and SystemUIServer send it, for the connections they open after
-         the first.",
-    }
 }

@@ -5,7 +5,6 @@ routine ExitSpecialKeyMode = 29348 on connection -> none {
     }
 
     facts {
-        #[recorded] "Dock sends it as the app switcher closes.",
         #[binary] "The status is 0, whatever the server makes of it.",
     }
 }

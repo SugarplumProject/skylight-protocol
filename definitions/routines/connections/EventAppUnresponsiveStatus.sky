@@ -15,10 +15,4 @@ routine EventAppUnresponsiveStatus = 29407 on connection {
         /// No application that is connected has this serial number.
         #[recorded, in_recordings] 1001,
     }
-
-    facts {
-        #[recorded]
-        "loginwindow asks just before a process sends its [CreateApplication], and gets 1001.",
-        #[recorded] "Dock asks about two other apps as it starts, and gets status 0.",
-    }
 }

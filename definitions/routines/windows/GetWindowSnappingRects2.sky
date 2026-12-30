@@ -31,7 +31,6 @@ routine GetWindowSnappingRects2 = 29264 on connection {
     }
 
     facts {
-        #[recorded] "AppKit asks when a live resize starts.",
         #[binary]
         "The windows are those on screen, except the one asked about, from level 0 up to its level,
          with an opacity of at least 0.2.",

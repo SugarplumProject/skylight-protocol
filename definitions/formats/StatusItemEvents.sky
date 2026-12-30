@@ -46,8 +46,5 @@ record StatusItemEvents from server {
     facts {
         #[recorded] "The event comes after 1310. Menu windows get events of this subtype too.",
         #[binary] "Neither notification is sent for an item with flag 0x2.",
-        #[recorded]
-        "SystemUIServer does not name them among the kinds it wants; it was woken for others that
-         came with them.",
     }
 }

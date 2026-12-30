@@ -15,8 +15,4 @@ routine SetEventCapture = 29255 on connection -> none {
         /// Another connection has a capture with option 0x4.
         #[binary] 1014,
     }
-
-    facts {
-        #[recorded] "Only the app switcher asks for it.",
-    }
 }

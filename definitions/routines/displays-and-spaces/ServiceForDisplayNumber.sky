@@ -9,8 +9,4 @@ routine ServiceForDisplayNumber = 32004 on session {
         /// The IOKit service.
         #[recorded] service: Port<COPY_SEND>,
     }
-
-    facts {
-        #[recorded] "ControlCenter asks.",
-    }
 }

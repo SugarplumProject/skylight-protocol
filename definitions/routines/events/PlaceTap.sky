@@ -31,9 +31,7 @@ routine PlaceTap = 29828 on session {
     }
 
     facts {
-        #[tested]
-        "`CGEventTapCreate` sends it. FinderKit places a tap for a save or open panel, with the mask
-         `0x1000` (modifier keys changed).",
+        #[tested] "`CGEventTapCreate` sends it.",
         #[binary]
         "Each location has a chain of taps, and an event passes through them in order. A tap is on
          from the start.",
