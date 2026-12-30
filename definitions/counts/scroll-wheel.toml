@@ -881,6 +881,9 @@ samples = 2
 [SetWindowIsOneShot.request]
 one_shot = { values = [[1, 2]] }
 
+[SetWindowLayerContext]
+samples = 3
+
 [SetWindowLevel]
 samples = 2
 
