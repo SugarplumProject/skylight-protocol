@@ -1,0 +1,6 @@
+/// How [SpaceCreate] makes a Space.
+#[binary, hex]
+flags SpaceCreateOptions: u32 {
+    /// The Space is the connection's, and goes with it.
+    #[binary] CONNECTION = 1 << 0,
+}

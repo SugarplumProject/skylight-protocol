@@ -17,7 +17,7 @@ routine SetConnectionProperty = 29381 on connection -> none {
 
     facts {
         #[recorded]
-        "The value was `true`, but for `kSLMenuBarTrackingIsActive`. Calculator and SystemUIServer
-         set that to a display's UUID, as a string, and then to nothing.",
+        "The value was `true`, but for `kSLMenuBarTrackingIsActive`, which was a display's UUID, as
+         a string, and then nothing.",
     }
 }

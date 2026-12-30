@@ -3,7 +3,7 @@ routine SetSymbolicHotKeyEnabled = 29814 on session -> status {
     request {
         #[recorded] hot_key: HotKeyId,
         /// 0 for off, anything else for on.
-        #[binary] enabled: u32,
+        #[binary] enabled: Bool<u32>,
     }
 
     errors {

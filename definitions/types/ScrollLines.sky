@@ -1,0 +1,3 @@
+/// Lines of text to scroll by.
+#[header]
+unit ScrollLines;

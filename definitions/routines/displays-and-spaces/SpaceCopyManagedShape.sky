@@ -6,7 +6,7 @@ routine SpaceCopyManagedShape = 29562 on connection {
 
     reply {
         /// On the desktop. It was the whole display in the recordings.
-        #[recorded] shape: Memory<Region>,
+        #[recorded] shape: Memory<Region<DesktopPoints>>,
         /// Byte count of `shape`.
         #[recorded] size: SizeOf<shape>,
     }

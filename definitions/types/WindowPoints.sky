@@ -1,0 +1,3 @@
+/// Points in a window, from its top left corner.
+#[recorded]
+unit WindowPoints;

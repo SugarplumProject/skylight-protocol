@@ -22,8 +22,5 @@ routine PostBroadcastNotification = 29322 on connection -> none {
         "The interests ([SetProcessNotifyInterests]) only say who is woken for it. A connection that
          has set some is woken for those types alone, and one that never did for every type. For the
          others it waits in the queue.",
-        #[recorded]
-        "Dock sends 1200 with `newo` as it starts, 1201 with the 24 bytes of [SetDockRectWithReason]
-         before it sets a new rectangle, and 1202 with `aleA` as the app switcher opens.",
     }
 }

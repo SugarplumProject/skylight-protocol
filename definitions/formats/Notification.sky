@@ -3,9 +3,9 @@ record Notification from server {
     layout "Notification" {
         #[recorded] type: NotificationKind,
         /// A sequence number, counted across the whole session. The payload starts with it.
-        #[recorded] sequence: u32,
+        #[recorded] sequence: NotificationNumber,
         /// 0.
-        #[recorded] zero: u32,
+        #[recorded, plain] zero: u32,
         /// The rest of the payload. 912, 913 and 1310 carry a window id, and 1200 to 1202 the bytes
         /// of the broadcast they come from ([PostBroadcastNotification]).
         #[recorded] rest: bytes,

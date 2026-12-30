@@ -3,8 +3,8 @@
 routine GetWindowServerTimebase = 29863 on session {
     reply {
         /// The number to multiply with.
-        #[recorded] numerator: u32,
+        #[recorded, plain] numerator: u32,
         /// The number to divide by.
-        #[recorded] denominator: u32,
+        #[recorded, plain] denominator: u32,
     }
 }

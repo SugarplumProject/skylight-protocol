@@ -7,16 +7,16 @@ routine CreateApplication = 29483 on connection -> status {
         /// It has to be 2, 3 or 4.
         #[binary, unknown] _: u32,
         /// The process id.
-        #[recorded] pid: i32,
+        #[recorded] pid: Pid,
         /// The app's name.
         #[recorded, tally = false, max = 128] name: str,
         /// Whether to register the app for another connection of its process. The server reads only
         /// the first of the 4 bytes.
-        #[binary] for_other: u32,
+        #[binary] for_other: Bool<u8>,
         /// The other connection, if `for_other` is not 0.
         #[binary, tally] connection: ConnectionId,
         /// The first word of notification bits, which [SetNotifications] changes.
-        #[binary, hex] notifications: u32,
+        #[binary, hex] notifications: ProcessNotificationMask,
     }
 
     errors {

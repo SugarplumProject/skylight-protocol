@@ -10,7 +10,7 @@ routine AcceleratorForDisplayNumber = 32005 on session {
         /// Null in the recordings, where the VM has no GPU.
         #[recorded] accelerator: Port<COPY_SEND>,
         /// The accelerator's id.
-        #[binary] id: u32,
+        #[binary] id: AcceleratorId,
     }
 
     errors {

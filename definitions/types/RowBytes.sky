@@ -1,0 +1,3 @@
+/// How many bytes there are from the start of one row of pixels to the start of the next.
+#[recorded]
+quantity RowBytes: u32;

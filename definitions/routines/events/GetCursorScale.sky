@@ -2,6 +2,6 @@
 routine GetCursorScale = 29335 on connection {
     reply {
         /// 1 is the normal size.
-        #[recorded] scale: f32,
+        #[recorded, plain] scale: f32,
     }
 }

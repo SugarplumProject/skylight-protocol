@@ -3,7 +3,7 @@
 routine GetAppearanceTheme = 29376 on connection {
     reply {
         /// 0 is probably light.
-        #[inferred] theme: u32,
+        #[inferred] theme: AppearanceTheme,
     }
 
     unknowns {

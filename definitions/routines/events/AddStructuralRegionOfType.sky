@@ -2,7 +2,7 @@
 routine AddStructuralRegionOfType = 29593 on connection -> none {
     request {
         /// In window coordinates.
-        #[recorded] shape: Memory<Region>,
+        #[recorded] shape: Memory<Region<WindowPoints>>,
         #[binary] type: StructuralRegionType,
         /// The window, or 0 if `layer_context` says where the region is.
         #[recorded] window: WindowId,
@@ -13,7 +13,7 @@ routine AddStructuralRegionOfType = 29593 on connection -> none {
         /// Byte count of `shape`. It was 36 in the recordings.
         #[recorded] size: SizeOf<shape>,
         /// Not 0 if the y axis of `shape` points up, so that the server flips it.
-        #[binary] y_points_up: u8,
+        #[binary] y_points_up: Bool<u8>,
         /// The new region's id.
         #[recorded] region: StructuralRegionId,
     }

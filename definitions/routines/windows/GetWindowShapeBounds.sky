@@ -5,14 +5,7 @@ routine GetWindowShapeBounds = 29259 on connection {
     }
 
     reply {
-        /// In points.
-        #[recorded] x: i32,
-        /// In points.
-        #[recorded] y: i32,
-        /// In points.
-        #[recorded] width: i32,
-        /// In points.
-        #[recorded] height: i32,
+        #[recorded] bounds: Rect<DesktopPoints<i32>>,
     }
 
     facts {

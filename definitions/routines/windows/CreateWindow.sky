@@ -2,7 +2,7 @@
 routine CreateWindow = 29463 on connection {
     request {
         /// The window's first shape, in points on the desktop.
-        #[recorded] shape: Memory<Region>,
+        #[recorded] shape: Memory<Region<DesktopPoints>>,
         #[binary] backing: BackingType,
         /// Byte count of `shape`.
         #[recorded] shape_size: SizeOf<shape>,
@@ -40,9 +40,9 @@ routine CreateWindow = 29463 on connection {
         "Flags, backing type and shape go together. 0x94 comes with type 2 and 1280×24, 0x20d with
          type 2 and 1×1, and type 5 with flags 0 and an empty shape."
         holds {
-            { flags: 0x94 } => { backing: 2, shape: "1280×24 at (0, 0)" } count 60,
-            { flags: 0x20d } => { backing: 2, shape: "1×1 at (0, 0)" } count 12,
-            { backing: 5 } => { flags: 0, shape: "empty" } count 43,
+            { flags: 0x94 } => { backing: 2, shape: "1280×24 at (0, 0)" } count 70,
+            { flags: 0x20d } => { backing: 2, shape: "1×1 at (0, 0)" } count 14,
+            { backing: 5 } => { flags: 0, shape: "empty" } count 46,
         },
         #[recorded]
         "Type 3 comes with other flags and wide shapes: 1280×800 from Dock, with flags 0 or 0x1, and
@@ -53,11 +53,11 @@ routine CreateWindow = 29463 on connection {
         },
         #[recorded]
         "The color space is 0 for every window of type 3, 14 in all, and 0xdf7d28d9 for the other
-         136."
+         151."
         holds {
             { backing: 3 } => { color_space: 0 } count 14,
-            { backing: 2 } => { color_space: 0xdf7d28d9 } count 85,
-            { backing: 5 } => { color_space: 0xdf7d28d9 } count 51,
+            { backing: 2 } => { color_space: 0xdf7d28d9 } count 97,
+            { backing: 5 } => { color_space: 0xdf7d28d9 } count 54,
         },
         #[recorded]
         "The top left corner of the shape is the window's place on the desktop. The one shape that

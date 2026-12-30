@@ -4,16 +4,16 @@ routine DoDeferredOrdering = 29368 on connection -> none {
     request {
         #[recorded] psn: ProcessSerialNumber,
         /// A flag. All 32 bits are read.
-        #[binary] force: u32,
+        #[binary] force: Bool<u32>,
         /// A flag. All 32 bits are read.
-        #[binary] activate: u32,
+        #[binary] activate: Bool<u32>,
         #[recorded] window: WindowId,
         /// The time of the event.
         #[binary] time: HostTime,
         /// The number of the event.
-        #[binary] event_number: i32,
+        #[binary] event_number: EventNumber<i32>,
         /// 0 when `activate` is 0.
-        #[binary, tally = false] activation_number: u32,
+        #[binary, plain, tally = false] activation_number: u32,
     }
 
     facts {

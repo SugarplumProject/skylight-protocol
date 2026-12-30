@@ -3,7 +3,7 @@ routine CompleteServiceReq = 29341 on connection -> none {
     request {
         #[recorded] id: ServiceRequestId,
         /// 0 when it is done. For anything else the server only logs.
-        #[binary] result: u32,
+        #[binary, plain] result: u32,
     }
 
     facts {

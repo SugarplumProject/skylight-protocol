@@ -1,0 +1,5 @@
+/// Says who a process is, in a way that it cannot fake: its user, its pid, its audit session and
+/// more.
+#[header]
+#[apple = "audit_token_t", source = header, found_in = "mach/message.h"]
+id AuditToken: [u32; 8];

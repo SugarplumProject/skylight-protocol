@@ -3,7 +3,7 @@ routine SetWindowHasMainAppearance = 29379 on connection -> none {
     request {
         #[recorded] window: WindowId,
         /// 1 if it does.
-        #[recorded] main: u8,
+        #[recorded] main: Bool<u8>,
     }
 
     facts {

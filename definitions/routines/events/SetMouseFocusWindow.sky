@@ -5,7 +5,6 @@ routine SetMouseFocusWindow = 29288 on connection -> none {
     }
 
     facts {
-        #[recorded] "Calculator sends it for a menu it has just opened.",
         #[binary] "The server remembers the window and its event receiver.",
     }
 

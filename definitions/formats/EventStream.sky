@@ -2,12 +2,7 @@
 /// says otherwise.
 encoding EventStream from server {
     layout "Each record" {
-        #[recorded] kind: u32 {
-            /// An [event](format:event).
-            #[recorded] 0,
-            /// A [notification](format:notification).
-            #[recorded] 1,
-        },
+        #[recorded] kind: StreamRecordKind,
         /// Length of what follows, in bytes.
         #[recorded] length: SizeOf<record>,
         /// The event or the notification.

@@ -3,6 +3,6 @@
 routine ServerMightHaveAcceleration = 29588 on connection {
     reply {
         /// It was 0 in the recordings, where the VM has no GPU.
-        #[recorded] accelerated: u8,
+        #[recorded] accelerated: Bool<u8>,
     }
 }

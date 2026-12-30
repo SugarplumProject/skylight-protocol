@@ -2,12 +2,12 @@
 routine EventTapIsEnabled = 29832 on session {
     request {
         /// The id of the tap.
-        #[binary] tap: u32,
+        #[binary] tap: EventTapId,
     }
 
     reply {
         /// 1 if it is on, else 0.
-        #[binary] enabled: u32,
+        #[binary] enabled: Bool<u32>,
     }
 
     errors {

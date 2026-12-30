@@ -1,0 +1,17 @@
+/// Which kinds of [ProcessNotification] a process gets, one bit for each: bit n is for the kind
+/// `1 << n`, and bit 16 + n for the kind `0xf100 + n`.
+#[binary, hex]
+flags ProcessNotificationMask: u32 {
+    /// The process lost the keys for good.
+    #[binary] KEY_FOCUS_DISPLACED = 1 << 12,
+    /// The process lost the keys for now.
+    #[binary] KEY_FOCUS_TAKEN = 1 << 14,
+    /// The process has the keys back.
+    #[binary] KEY_FOCUS_RETURNED = 1 << 15,
+    /// The process took or gave back the typing focus.
+    #[binary] TYPING_FOCUS_CHANGED = 1 << 21,
+
+    unknowns {
+        "What the other bits are for.",
+    }
+}

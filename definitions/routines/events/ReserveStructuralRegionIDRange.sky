@@ -2,7 +2,7 @@
 routine ReserveStructuralRegionIDRange = 29645 on connection {
     request {
         /// Number of ids.
-        #[recorded] count: u32,
+        #[recorded, plain] count: u32,
         #[recorded, unknown] _: u32,
     }
 

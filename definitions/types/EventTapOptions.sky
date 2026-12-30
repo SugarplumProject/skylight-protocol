@@ -1,0 +1,7 @@
+/// What a tap may do with the events.
+#[header, hex]
+#[apple = "CGEventTapOptions", source = header, found_in = "CGEventTypes.h"]
+flags EventTapOptions: u32 {
+    /// It only sees them. A tap without this bit can change them and hold them back.
+    #[header, apple = "kCGEventTapOptionListenOnly"] LISTEN_ONLY = 1 << 0,
+}

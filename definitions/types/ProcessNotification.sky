@@ -1,0 +1,16 @@
+/// What an [event](format:event) of type 21 is about.
+#[recorded, hex]
+enum ProcessNotification: u32 {
+    /// The receiver lost the keys to another connection for good.
+    #[binary] KEY_FOCUS_DISPLACED = 0x1000,
+    /// The receiver lost the keys to another connection, until that gives them back.
+    #[recorded] KEY_FOCUS_TAKEN = 0x4000,
+    /// The receiver has the keys back.
+    #[recorded] KEY_FOCUS_RETURNED = 0x8000,
+    /// The receiver took or gave back the typing focus.
+    #[recorded] TYPING_FOCUS_CHANGED = 0xf105,
+
+    facts {
+        #[recorded] "It is 0 on types 19 and 20, and mostly 0x2 or 0x10 on type 21.",
+    }
+}

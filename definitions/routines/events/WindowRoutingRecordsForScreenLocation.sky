@@ -1,10 +1,7 @@
 /// Finds which connections get an event at a point.
 routine WindowRoutingRecordsForScreenLocation = 29604 on connection {
     request {
-        /// On the desktop.
-        #[recorded] x: i32,
-        /// On the desktop.
-        #[recorded] y: i32,
+        #[recorded] point: Point<DesktopPoints<i32>>,
     }
 
     reply {

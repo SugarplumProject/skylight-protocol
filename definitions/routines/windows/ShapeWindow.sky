@@ -2,9 +2,9 @@
 routine ShapeWindow = 29442 on connection -> status {
     request {
         /// In window coordinates.
-        #[recorded] shape: Memory<Region>,
+        #[recorded] shape: Memory<Region<WindowPoints>>,
         /// It was empty in the recordings.
-        #[recorded, unknown] second_shape: Memory<Region>,
+        #[recorded, unknown] second_shape: Memory<Region<WindowPoints>>,
         #[recorded] window: WindowId,
         #[recorded, unknown] _: u32,
         #[recorded, unknown] _: u32,

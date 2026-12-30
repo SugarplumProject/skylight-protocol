@@ -1,0 +1,4 @@
+/// Changes with the [display state](format:display-state), so that a client can tell whether its
+/// copy is current.
+#[recorded]
+quantity DisplayStateSeed: u64;

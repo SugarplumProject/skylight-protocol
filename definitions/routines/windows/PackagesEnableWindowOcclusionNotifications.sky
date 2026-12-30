@@ -4,12 +4,12 @@ routine PackagesEnableWindowOcclusionNotifications = 29471 on connection {
     request {
         #[recorded] window: WindowId,
         /// 1 to turn them on.
-        #[recorded] enable: u8,
+        #[recorded] enable: Bool<u8>,
     }
 
     reply {
         /// Probably whether the window is covered now.
-        #[inferred] covered: u8,
+        #[inferred] covered: Bool<u8>,
     }
 
     facts {

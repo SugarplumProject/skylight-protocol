@@ -6,12 +6,10 @@ routine SetWindowOriginRelativeToWindow = 29386 on connection -> none {
         #[binary] reference: WindowId,
         /// The window that moves.
         #[binary] window: WindowId,
-        /// From the origin of `reference`, in points.
-        #[binary] x: f32,
-        /// From the origin of `reference`, in points.
-        #[binary] y: f32,
+        /// From the origin of `reference`.
+        #[binary] offset: Point<WindowPoints<f32>>,
         /// Not 0 also makes `reference` the movement parent of `window`. All 32 bits are read.
-        #[binary] attach: u32,
+        #[binary] attach: Bool<u32>,
     }
 
     facts {

@@ -1,0 +1,3 @@
+/// Goes up with keyboard events.
+#[binary]
+quantity KeyboardEventSeed: u32;

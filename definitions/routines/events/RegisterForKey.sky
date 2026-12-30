@@ -5,7 +5,7 @@ routine RegisterForKey = 29344 on connection -> status {
         #[recorded] psn: ProcessSerialNumber,
         #[binary] key: SpecialKey,
         /// 1 to register, 0 to give the key back.
-        #[binary] register: u32,
+        #[binary] register: Bool<u32>,
     }
 
     errors {

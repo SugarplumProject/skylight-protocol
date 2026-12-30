@@ -1,0 +1,3 @@
+/// Pixels of an image or a display.
+#[recorded]
+unit Pixels;

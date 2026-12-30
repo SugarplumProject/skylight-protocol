@@ -4,11 +4,8 @@ routine FindWindow = 29214 on connection {
         /// The window to start from, or 0 for the front.
         #[binary, tally] start: WindowId,
         /// -1 starts below `start`, any other value at it.
-        #[binary] relation: i32,
-        /// x of the point on the desktop.
-        #[recorded] x: i32,
-        /// y of the point on the desktop.
-        #[recorded] y: i32,
+        #[binary] relation: OrderMode,
+        #[recorded] point: Point<DesktopPoints<i32>>,
         /// A choice of hit test options.
         #[binary, unknown] _: u8,
         /// Another one.
@@ -17,9 +14,9 @@ routine FindWindow = 29214 on connection {
 
     reply {
         /// x of the point in the window, or -2147483648 for none.
-        #[recorded] x: i32,
+        #[recorded, none = min] x: WindowPoints<i32>,
         /// y of the point in the window, or -2147483648 for none.
-        #[recorded] y: i32,
+        #[recorded, none = min] y: WindowPoints<i32>,
         /// The window, or 0 for none. 3 is the menu bar.
         #[recorded] window: WindowId,
         /// The window's owner, or 0 for none.

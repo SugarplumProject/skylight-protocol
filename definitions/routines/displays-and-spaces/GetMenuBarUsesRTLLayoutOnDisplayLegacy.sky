@@ -7,7 +7,7 @@ routine GetMenuBarUsesRTLLayoutOnDisplayLegacy = 29639 on connection {
 
     reply {
         /// 1 if it is.
-        #[recorded] right_to_left: u8,
+        #[recorded] right_to_left: Bool<u8>,
     }
 
     errors {

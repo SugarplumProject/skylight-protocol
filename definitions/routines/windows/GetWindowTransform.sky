@@ -9,8 +9,8 @@ routine GetWindowTransform = 29234 on connection {
     reply {
         /// The options of the stored transform, `options & 0xfeffffff`. 0 for the main one, and
         /// when none is stored.
-        #[binary, hex] options: u32,
-        #[recorded] transform: Transform,
+        #[binary, hex] options: TransformOptions,
+        #[recorded] transform: Transform<WindowPoints<f32>>,
     }
 
     facts {

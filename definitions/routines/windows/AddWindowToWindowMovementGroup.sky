@@ -7,7 +7,6 @@ routine AddWindowToWindowMovementGroup = 29390 on connection -> none {
     }
 
     facts {
-        #[recorded] "AppKit sends it for child windows and for the menu of a status item.",
         #[binary] "The sender needs rights to both windows. Otherwise nothing happens.",
         #[binary] "A window has one parent, and a new one takes the place of the old one.",
         #[binary]

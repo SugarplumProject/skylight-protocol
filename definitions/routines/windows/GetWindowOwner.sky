@@ -9,7 +9,7 @@ routine GetWindowOwner = 29270 on connection {
         #[recorded] owner: ConnectionId,
         /// What the caller may do: 0x10000 if the window's sharing state is 1, 0x30000 if it is 2,
         /// combined with the result of one more call that is not read yet.
-        #[binary, hex] access: u32,
+        #[binary, hex] access: WindowAccess,
         /// The window's sharing state, or 0 if the caller may not capture the screen
         /// (`_WSAuditTrailerIsScreenCaptureAllowed`).
         #[binary] sharing: SharingState,

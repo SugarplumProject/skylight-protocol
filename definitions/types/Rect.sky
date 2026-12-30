@@ -1,13 +1,13 @@
 /// A rectangle.
 #[header, tally]
 #[apple = "CGRect", source = header, found_in = "CGGeometry.h"]
-struct Rect {
+struct Rect<T> {
     /// Left edge.
-    #[header] x: f64,
+    #[header] x: T,
     /// Top edge.
-    #[header] y: f64,
-    #[header] width: f64,
-    #[header] height: f64,
+    #[header] y: T,
+    #[header] width: T,
+    #[header] height: T,
 
     facts {
         #[header]

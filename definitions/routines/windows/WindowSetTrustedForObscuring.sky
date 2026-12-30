@@ -4,7 +4,7 @@ routine WindowSetTrustedForObscuring = 29679 on connection -> none {
     request {
         #[recorded] window: WindowId,
         /// Whether the window is trusted.
-        #[recorded] trusted: u8,
+        #[recorded] trusted: Bool<u8>,
     }
 
     errors {
@@ -12,10 +12,6 @@ routine WindowSetTrustedForObscuring = 29679 on connection -> none {
         #[binary] 1001,
         /// The process does not have the entitlement.
         #[binary] 1002,
-    }
-
-    facts {
-        #[recorded] "Dock said it of one of its windows each time it started.",
     }
 
     unknowns {

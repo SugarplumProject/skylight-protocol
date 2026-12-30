@@ -1,0 +1,12 @@
+/// Names an event tap.
+#[binary, tally = false]
+id EventTapId: u32 {
+    /// No tap has this id. [EnableEventTap] means every tap by it.
+    #[binary] ALL = 0,
+
+    #[binary]
+    lifetime {
+        made_by: "The server, in the reply to [PlaceTap]. It looks random.",
+        ends_with: "[ReleaseEventTap], or the death of the tap's port.",
+    }
+}

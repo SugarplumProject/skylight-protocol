@@ -1,0 +1,3 @@
+/// A seed that an app gives to `SLSReenableUpdateTokenWithSeed`.
+#[binary, tally = false]
+quantity UpdateSeed: u32;

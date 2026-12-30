@@ -4,20 +4,20 @@
 encoding Region from server, client {
     layout "A region" {
         /// `INT_MIN`.
-        #[recorded] start: i32,
+        #[recorded, plain] start: i32,
         /// The bands, with a y between each two.
         #[recorded] bands: ["Each band"],
         /// `INT_MAX`.
-        #[recorded] end: i32,
+        #[recorded, plain] end: i32,
     }
 
     layout "Each band" {
         /// 2 plus the number of x coordinates.
-        #[recorded] count: i32,
+        #[recorded, plain] count: i32,
         /// The x coordinates. They come in pairs, left and right edge.
-        #[recorded] x: [i32],
+        #[recorded] x: [Points<i32>],
         /// A band covers the rows between the y before it and the y after it.
-        #[recorded] y: i32,
+        #[recorded] y: Points<i32>,
     }
 
     examples {

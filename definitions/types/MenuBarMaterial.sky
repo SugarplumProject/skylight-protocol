@@ -1,0 +1,7 @@
+/// Names a material of the menu bar, which is what it looks like behind its titles.
+#[binary]
+id MenuBarMaterial: i32 {
+    unknowns {
+        "Which number is which material.",
+    }
+}

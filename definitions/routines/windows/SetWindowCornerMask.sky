@@ -7,13 +7,13 @@ routine SetWindowCornerMask = 29227 on connection -> none {
         /// Byte count of `mask`: its width times its height.
         #[recorded] size: SizeOf<mask>,
         /// Width of the mask in pixels.
-        #[inferred] width: u32,
+        #[inferred] width: Pixels<u32>,
         /// Height of the mask in pixels.
-        #[inferred] height: u32,
+        #[inferred] height: Pixels<u32>,
         /// Probably one bit for each corner.
-        #[inferred] corners: u32,
+        #[inferred, unknown] corners: u32,
         /// The part of the mask that stretches, in fractions of its width and height.
-        #[inferred, tally] stretch: Rect,
+        #[inferred, tally] stretch: Rect<Fraction<f64>>,
     }
 
     facts {

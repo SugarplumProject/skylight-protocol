@@ -7,7 +7,7 @@ routine DisplayGetPresetCount = 29709 on connection {
 
     reply {
         /// Number of presets.
-        #[recorded] count: u32,
+        #[recorded, plain] count: u32,
     }
 
     facts {

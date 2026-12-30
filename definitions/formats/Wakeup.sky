@@ -3,17 +3,17 @@
 message Wakeup from server {
     layout "Message" {
         /// The disposition of the remote port is `COPY_SEND`.
-        #[recorded, hex] header_bits: u32,
+        #[recorded, plain, hex] header_bits: u32,
         /// 24: the message is only a header.
-        #[recorded] size: u32,
+        #[recorded] size: Bytes<u32>,
         /// The client's event port.
-        #[recorded] remote_port: u32,
+        #[recorded] remote_port: PortName,
         /// 0.
-        #[recorded] local_port: u32,
+        #[recorded] local_port: PortName,
         /// A voucher port, the same one for every wakeup of a recording.
-        #[recorded] voucher: u32,
+        #[recorded] voucher: PortName,
         /// 0.
-        #[recorded] id: i32,
+        #[recorded, plain] id: i32,
     }
 
     facts {

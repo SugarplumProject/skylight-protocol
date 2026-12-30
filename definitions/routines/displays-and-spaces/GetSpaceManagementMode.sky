@@ -2,7 +2,7 @@
 routine GetSpaceManagementMode = 29555 on connection {
     reply {
         /// 1 in the recordings. The other values are not known.
-        #[recorded] mode: u64,
+        #[recorded] mode: SpaceManagementMode,
     }
 
     facts {

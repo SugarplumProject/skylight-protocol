@@ -1,0 +1,4 @@
+/// What the dead keys that were typed so far do to the next key, as `UCKeyTranslate` keeps it. 0 is
+/// nothing.
+#[binary]
+quantity DeadKeyState: u32;

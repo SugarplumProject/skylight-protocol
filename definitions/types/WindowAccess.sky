@@ -1,0 +1,12 @@
+/// What a connection may do with a window.
+#[binary, hex]
+flags WindowAccess: u32 {
+    /// Set if the window's [SharingState] is 1 or 2.
+    #[binary, unknown] _ = 1 << 16,
+    /// Set if the window's [SharingState] is 2.
+    #[binary, unknown] _ = 1 << 17,
+
+    unknowns {
+        "What each bit allows, and what the lower ones are. 0 to 2 were set once.",
+    }
+}

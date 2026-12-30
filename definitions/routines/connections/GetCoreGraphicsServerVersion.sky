@@ -4,7 +4,7 @@ routine GetCoreGraphicsServerVersion = 29000 on service, session {
         /// The session port.
         #[recorded] session: Port<MAKE_SEND>,
         /// The version, by the routine's name.
-        #[inferred] version: u32,
+        #[inferred] version: ServerVersion,
         /// The server writes it together with `version`, as one 64-bit number.
         #[binary, unknown] _: u32,
         #[recorded, unknown] _: u8,

@@ -15,7 +15,5 @@ routine AddWindowsToSpaces = 29519 on connection -> none {
         #[binary]
         "The numbers are the sizes of the memory divided by 4 and 8, without the remainder.",
         #[binary] "The status is 0, and a Space that does not exist is passed over.",
-        #[recorded]
-        "Dock puts its desktop pictures in Space 1, and its other windows in a Space of its own.",
     }
 }

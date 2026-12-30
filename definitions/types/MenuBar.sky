@@ -22,15 +22,15 @@ struct MenuBar {
     #[binary] space: SpaceId,
     /// How far the bar is revealed: 1 or 0 from `kSLMenuBarIsRevealedKey`, else `menuBarReveal`. It
     /// was 1 in the recordings.
-    #[binary] revealed: f32,
-    /// `kSLMenuBarRevealDurationKey`. It was 0 in the recordings.
-    #[binary] reveal_duration: f32,
+    #[binary] revealed: Fraction<f32>,
+    /// `kSLMenuBarRevealDurationKey`, in a unit that is not known. It was 0 in the recordings.
+    #[binary, unknown] reveal_duration: f32,
     /// `menuBarStatusBarAvailableSpace`, or -1 if it is absent. It was 758 for Calculator and 844
     /// for TextEdit.
-    #[binary] status_bar_space: i32,
+    #[binary, none = -1] status_bar_space: Points<i32>,
     /// The first rectangle of `menuBarMenuTitlesArray`, in points of the bar: the highlighted
     /// title. `CGRectNull` when no menu is open.
-    #[binary] title: Rect,
+    #[binary] title: Rect<MenuBarPoints<f64>>,
     /// The second one, if the array has exactly two. Otherwise `CGRectNull`, as in the recordings.
-    #[binary] second_title: Rect,
+    #[binary] second_title: Rect<MenuBarPoints<f64>>,
 }

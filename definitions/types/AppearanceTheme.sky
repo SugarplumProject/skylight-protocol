@@ -1,0 +1,10 @@
+/// The appearance of the system.
+#[inferred]
+enum AppearanceTheme: u32 {
+    /// Probably light.
+    #[inferred, unknown] _ = 0,
+
+    unknowns {
+        "Which number is dark.",
+    }
+}

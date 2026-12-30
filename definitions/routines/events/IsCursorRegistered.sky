@@ -7,7 +7,7 @@ routine IsCursorRegistered = 29329 on connection {
 
     reply {
         /// 1 if it does.
-        #[recorded] known: u8,
+        #[recorded] known: Bool<u8>,
     }
 
     facts {

@@ -3,7 +3,7 @@ routine TrackingRegionSetIsEnabled = 29601 on connection -> none {
     request {
         #[recorded] region: StructuralRegionId,
         /// 1 for on, 0 for off.
-        #[recorded] enabled: u8,
+        #[recorded] enabled: Bool<u8>,
     }
 
     facts {

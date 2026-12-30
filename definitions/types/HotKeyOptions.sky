@@ -1,0 +1,8 @@
+/// How [SetHotKey] sets a hot key.
+#[binary, hex]
+flags HotKeyOptions: u32 {
+    /// No other connection may have the key.
+    #[binary] EXCLUSIVE = 1 << 0,
+    /// The server keeps it.
+    #[binary, unknown] _ = 1 << 1,
+}

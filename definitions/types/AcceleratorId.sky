@@ -1,0 +1,4 @@
+/// Names a graphics accelerator.
+#[binary]
+#[apple = "CGXDisplayAcceleratorID", source = binary, found_in = "in SkyLight"]
+id AcceleratorId: u32;

@@ -8,7 +8,6 @@ routine SetActiveMenuBarDisplayIdentifier = 29567 on connection -> none {
     }
 
     facts {
-        #[recorded] "Calculator sends it when it opens a menu.",
         #[binary]
         "A `time` in the future counts as now. The status of a request that is ignored is 0.",
     }

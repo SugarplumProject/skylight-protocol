@@ -3,12 +3,12 @@
 routine BlockWindowOrdering = 29367 on connection {
     request {
         /// The server compares it with a counter of the session.
-        #[binary] number: i32,
+        #[binary, plain] number: i32,
     }
 
     reply {
         /// 1 if the counter is below `number`, otherwise 0.
-        #[binary] pending: i32,
+        #[binary] pending: Bool<u32>,
     }
 
     facts {

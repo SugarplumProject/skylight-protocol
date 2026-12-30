@@ -6,7 +6,7 @@ routine GetNextToFrontProcess = 29349 on connection {
     }
 
     facts {
-        #[tested] "Dock, Finder, TextEdit and Calculator ask for it, mostly as an app quits.",
+        #[tested] "It arrives in our runs on Darling.",
         #[binary]
         "It is the first app after the front one in LaunchServices' front to back order that is not
          hidden. If there is none, the status is 0 all the same.",

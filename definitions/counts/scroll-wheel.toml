@@ -1,4 +1,4 @@
-# What was seen in the recording `scroll-wheel`. Written by `protospec.py verify --write`: do not edit.
+# What was seen in the recording `scroll-wheel`. Written by `skylight-idl count`: do not edit.
 # `values` has each value and the number of samples with it. A field with more than 8 has only their number, `distinct`.
 
 [AcceleratorForDisplayNumber]
@@ -148,7 +148,7 @@ pid = { distinct = 11 }
 name_offset = { values = [[0, 11]] }
 for_other = { values = [[0, 11]] }
 connection = { values = [[0, 11]] }
-notifications = { values = [[16, 11]] }
+notifications = { values = [[0x10, 11]] }
 
 [CreateWindow]
 samples = 15
@@ -253,8 +253,6 @@ samples = 2
 [FindWindow.request]
 start = { values = [[0, 2]] }
 relation = { values = [[1, 2]] }
-x = { values = [[508, 1], [819, 1]] }
-y = { values = [[68, 1], [204, 1]] }
 unknown_48 = { values = [[0, 2]] }
 unknown_52 = { values = [[0, 2]] }
 
@@ -318,7 +316,7 @@ seed = { values = [[8, 776], [0, 12]] }
 samples = 11
 
 [GetDockRectWithReason.reply]
-dock = { values = [[[43.0, 730.0, 1193.0, 70.0, 5, 2], 11]] }
+dock = { values = [[[[43.0, 730.0, 1193.0, 70.0], 5, 2], 11]] }
 
 [GetEventShmem]
 samples = 12
@@ -496,10 +494,7 @@ denominator = { values = [[1, 6]] }
 samples = 34
 
 [GetWindowShapeBounds.reply]
-x = { distinct = 14 }
-y = { values = [[0, 20], [60, 11], [69, 2], [157, 1]] }
-width = { values = [[1280, 12], [232, 11], [0, 6], [1, 2], [326, 1], [586, 1], [601, 1]] }
-height = { values = [[24, 12], [321, 11], [0, 6], [1, 2], [215, 1], [476, 1], [491, 1]] }
+bounds = { distinct = 17 }
 
 [GetWindowSnappingRects2]
 samples = 0
@@ -561,8 +556,6 @@ samples = 0
 samples = 5
 
 [MoveWindowOnMatchingDisplayChangedSeed.request]
-x = { values = [[118, 2], [0, 1], [171, 1], [703, 1]] }
-y = { values = [[69, 2], [0, 1], [60, 1], [157, 1]] }
 seed = { values = [[4, 5]] }
 
 [NewConnectionPort]
@@ -616,14 +609,6 @@ covered = { values = [[0, 3]] }
 
 [PackagesSetWindowConstraints]
 samples = 7
-
-[PackagesSetWindowConstraints.request]
-min_width = { values = [[220.0, 3], [141.0, 2], [1.0, 1], [155.0, 1]] }
-min_height = { values = [[170.0, 3], [70.0, 2], [1.0, 1], [24.0, 1]] }
-max_width = { values = [[100000.0, 6], [155.0, 1]] }
-max_height = { values = [[100000.0, 6], [24.0, 1]] }
-width = { values = [[232.0, 3], [601.0, 2], [155.0, 1], [1280.0, 1]] }
-height = { values = [[321.0, 3], [491.0, 2], [24.0, 1], [800.0, 1]] }
 
 [PlaceTap]
 samples = 2
@@ -748,8 +733,8 @@ samples = 0
 samples = 5
 
 [SetFrontProcess.request]
-unknown_40 = { values = [[0, 5]] }
 window = { values = [[0, 5]] }
+options = { values = [[0, 5]] }
 
 [SetGestureEventSubmask]
 samples = 171
@@ -1067,10 +1052,6 @@ ordered_in = { values = [[0, 58], [1, 26]] }
 
 [WindowRoutingRecordsForScreenLocation]
 samples = 7
-
-[WindowRoutingRecordsForScreenLocation.request]
-x = { values = [[508, 4], [956, 2], [640, 1]] }
-y = { values = [[204, 4], [68, 2], [400, 1]] }
 
 [WindowSetActiveShadowLegacy]
 samples = 8

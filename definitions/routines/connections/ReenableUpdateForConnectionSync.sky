@@ -9,7 +9,7 @@ routine ReenableUpdateForConnectionSync = 29238 on connection -> none {
         #[binary] semaphore: Semaphore<MOVE_SEND>,
         /// The highest seed given to `SLSReenableUpdateTokenWithSeed` since the last call, 0 for
         /// none.
-        #[binary, tally = false] seed: u32,
+        #[binary, tally = false, none = 0] seed: UpdateSeed,
     }
 
     facts {

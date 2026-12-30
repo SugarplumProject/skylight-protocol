@@ -6,7 +6,7 @@ routine SetEventCapture = 29255 on connection -> none {
         /// 0 ends the capture.
         #[binary] mask: EventMask,
         /// The server knows 0x1, 0x2, 0x4 (nobody else may capture meanwhile) and 0x10000.
-        #[binary, hex] options: u32,
+        #[binary, hex] options: EventCaptureOptions,
     }
 
     errors {
@@ -14,9 +14,5 @@ routine SetEventCapture = 29255 on connection -> none {
         #[binary] 1001,
         /// Another connection has a capture with option 0x4.
         #[binary] 1014,
-    }
-
-    facts {
-        #[recorded] "Only the app switcher asks for it.",
     }
 }

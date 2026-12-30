@@ -7,13 +7,13 @@ shmem Scoreboard from server {
     layout "Page" {
         /// The pointer's position, x and then y, in screen points from the top left.
         /// `SLSGetCurrentCursorLocation` reads it.
-        #[binary, offset = 0x0] pointer: [f32; 2],
+        #[binary, offset = 0x0] pointer: [DesktopPoints<f32>; 2],
         /// The current event flags. `SLSCurrentEventFlags` reads them.
         #[binary, offset = 0x8] event_flags: EventFlags,
         /// The keyboard event seed. `SLSCurrentKeyboardEventSeed` reads it.
-        #[binary, offset = 0xc] keyboard_event_seed: u32,
+        #[binary, offset = 0xc] keyboard_event_seed: KeyboardEventSeed,
         /// The cursor's seed ([RegisterCursorImages]). `SLSCurrentCursorSeed` reads it.
-        #[binary, offset = 0x10] cursor_seed: u32,
+        #[binary, offset = 0x10] cursor_seed: CursorSeed,
     }
 
     facts {

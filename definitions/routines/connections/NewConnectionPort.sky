@@ -26,10 +26,6 @@ routine NewConnectionPort = 29800 on session {
         #[recorded]
         "The three flags were (0, 0, 1) from most apps, (0, 1, 0) from widget extensions, and (0, 0,
          0) from XPC services and AppleSpell.",
-        #[recorded]
-        "Dock sent (1, 0, 0) for all its connections but the main one, and (0, 0, 0) for that.
-         Notification Center and SystemUIServer sent (0, 0, 1) for the first and (1, 0, 1) for
-         another. Notification Center has a third with (1, 1, 1).",
     }
 
     rules {

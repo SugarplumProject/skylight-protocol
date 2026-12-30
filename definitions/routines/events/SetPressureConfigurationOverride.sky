@@ -5,7 +5,7 @@ routine SetPressureConfigurationOverride = 29592 on connection -> none {
         /// A dictionary with `Version` and `Behaviors`, 88 or 91 bytes in the recordings.
         #[recorded] configuration: Memory<PropertyList>,
         /// Has to be 0.
-        #[binary] reserved: u64,
+        #[binary, plain] reserved: u64,
         /// Byte count of `configuration`.
         #[binary] size: SizeOf<configuration>,
     }

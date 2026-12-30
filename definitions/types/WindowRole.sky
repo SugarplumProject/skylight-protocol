@@ -1,0 +1,8 @@
+/// What a window is to a display.
+#[binary]
+enum WindowRole: u64 {
+    /// The window with the desktop's icons.
+    #[recorded] DESKTOP = 1,
+    /// The server knows no other role, and ignores the request.
+    #[binary] others,
+}

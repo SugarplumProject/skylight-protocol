@@ -3,7 +3,7 @@
 routine ReleaseEventTap = 29830 on session -> status {
     request {
         /// The id of the tap.
-        #[recorded, tally = false] tap: u32,
+        #[recorded, tally = false] tap: EventTapId,
     }
 
     errors {

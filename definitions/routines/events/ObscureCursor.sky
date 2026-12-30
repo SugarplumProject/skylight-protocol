@@ -11,7 +11,6 @@ routine ObscureCursor = 29818 on session -> status {
     }
 
     facts {
-        #[recorded] "AppKit asks while the user types in TextEdit.",
         #[binary]
         "Nothing is hidden for a connection that may not set the cursor, and the status is still
          0.",

@@ -17,7 +17,6 @@ routine StealKeyFocusReturningID = 29337 on connection {
     }
 
     facts {
-        #[recorded] "SystemUIServer and ControlCenter do it while a menu of theirs is open.",
         #[binary]
         "The session has a stack of connections that took the keys, each with the ids it has not
          released. The top one has the keys. Taking them drops the top one if it is another
@@ -28,8 +27,6 @@ routine StealKeyFocusReturningID = 29337 on connection {
          option 0x800. A press in a window that ignores events, or avoids or prevents activation
          (bits 9, 15 and 16 of [WindowTags]), does not count.",
         #[binary] "Those concerned are sent [events](format:key-focus-events).",
-        #[recorded]
-        "The options were 0x880 in four recordings, 0xc80 from SystemUIServer and 0x80 from
-         ControlCenter.",
+        #[recorded] "The options were 0x880, 0xc80 or 0x80.",
     }
 }

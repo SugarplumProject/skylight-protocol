@@ -1,0 +1,6 @@
+/// Why the Dock has the place it has.
+#[inferred]
+enum DockReason: i32 {
+    /// The only one recorded.
+    #[recorded, unknown] _ = 5,
+}

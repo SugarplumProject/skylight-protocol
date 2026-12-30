@@ -1,0 +1,3 @@
+/// Counts the [notifications](format:notification) of the whole session.
+#[recorded, tally = false]
+quantity NotificationNumber: u32;

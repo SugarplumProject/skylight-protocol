@@ -2,7 +2,7 @@
 routine StructuralRegionSetShape = 29595 on connection -> none {
     request {
         /// In window coordinates.
-        #[recorded] shape: Memory<Region>,
+        #[recorded] shape: Memory<Region<WindowPoints>>,
         #[recorded] region: StructuralRegionId,
         /// Byte count of `shape`.
         #[recorded] size: SizeOf<shape>,

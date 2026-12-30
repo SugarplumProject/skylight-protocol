@@ -1,0 +1,7 @@
+/// A width and a height.
+#[recorded]
+#[apple = "CGSize", source = header, found_in = "CGGeometry.h"]
+struct Size<T> {
+    #[recorded] width: T,
+    #[recorded] height: T,
+}

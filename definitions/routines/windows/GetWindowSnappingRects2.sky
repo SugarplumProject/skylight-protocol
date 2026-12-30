@@ -4,34 +4,33 @@ routine GetWindowSnappingRects2 = 29264 on connection {
         /// The window that is resized.
         #[recorded] window: WindowId,
         /// The most rectangles to send. The server sends at most 1024.
-        #[binary] max_rectangles: u64,
+        #[binary, plain] max_rectangles: u64,
         /// The most displays to send. The server sends at most 1024.
-        #[binary] max_displays: u64,
+        #[binary, plain] max_displays: u64,
     }
 
     reply {
         /// Number of `rectangles`.
         #[recorded, max = 1024] rectangle_count: CountOf<rectangles>,
         /// On the desktop, front to back. In the recordings Calculator's window, then the Dock.
-        #[recorded] rectangles: [Rect],
+        #[recorded] rectangles: [Rect<DesktopPoints<f64>>],
         /// Number of `edges`, the same.
         #[recorded, max = 1024] edge_count: CountOf<edges>,
         /// The edges of each rectangle to snap to.
         #[recorded] edges: [SnapEdges],
         /// Number of rectangles there are, with those above the limit.
-        #[binary] all_rectangles: u64,
+        #[binary, plain] all_rectangles: u64,
         /// Number of `displays`.
         #[recorded, max = 1024] display_count: CountOf<displays>,
         /// The displays' frames.
-        #[recorded] displays: [Rect],
+        #[recorded] displays: [Rect<DesktopPoints<f64>>],
         /// Number of displays there are.
-        #[binary] all_displays: u64,
+        #[binary, plain] all_displays: u64,
         /// The frame of the window asked about.
-        #[recorded] frame: Rect,
+        #[recorded] frame: Rect<DesktopPoints<f64>>,
     }
 
     facts {
-        #[recorded] "AppKit asks when a live resize starts.",
         #[binary]
         "The windows are those on screen, except the one asked about, from level 0 up to its level,
          with an opacity of at least 0.2.",

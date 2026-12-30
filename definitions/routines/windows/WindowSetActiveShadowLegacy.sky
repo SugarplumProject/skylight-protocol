@@ -4,7 +4,7 @@ routine WindowSetActiveShadowLegacy = 29644 on connection -> none {
     request {
         #[recorded] window: WindowId,
         /// A flag.
-        #[recorded] active: u8,
+        #[recorded] active: Bool<u8>,
     }
 
     facts {

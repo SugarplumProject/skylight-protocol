@@ -1,0 +1,13 @@
+/// Where on its way an event reaches a tap.
+#[header]
+#[apple = "CGEventTapLocation", source = header, found_in = "CGEventTypes.h"]
+enum EventTapLocation: u32 {
+    /// Where the events of the devices enter WindowServer.
+    #[header, apple = "kCGHIDEventTap"] HID = 0,
+    /// Where the events of the devices and of other processes enter the session.
+    #[header, apple = "kCGSessionEventTap"] SESSION = 1,
+    /// Where the events of the session already belong to an app.
+    #[header, apple = "kCGAnnotatedSessionEventTap"] ANNOTATED_SESSION = 2,
+    /// Refused with 1007.
+    #[binary] others,
+}

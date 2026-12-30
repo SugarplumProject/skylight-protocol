@@ -1,0 +1,7 @@
+/// A set of gestures.
+#[recorded, hex]
+flags GestureMask: u64 {
+    unknowns {
+        "Which bit is which gesture.",
+    }
+}

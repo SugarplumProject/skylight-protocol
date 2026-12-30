@@ -10,7 +10,7 @@ routine GetSymbolicHotKeyValuesAndStates = 29815 on session {
         /// The number of ids.
         #[binary, max = 256] character_count: CountOf<characters>,
         /// The characters, or 0xffff for none.
-        #[binary, hex] characters: [u32],
+        #[binary, hex] characters: [Utf16Unit<u32>],
         /// The same number.
         #[binary, max = 256] key_count: CountOf<keys>,
         #[binary] keys: [KeyCode],
@@ -20,7 +20,7 @@ routine GetSymbolicHotKeyValuesAndStates = 29815 on session {
         /// The same number.
         #[binary, max = 256] state_count: CountOf<states>,
         /// 1 for a hot key that is on.
-        #[binary] states: [u32],
+        #[binary] states: [Bool<u32>],
     }
 
     errors {
