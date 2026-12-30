@@ -65,11 +65,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798554032,
-        "narHash": "sha256-dxN9DaVqvZmmMaXbfUHrbtvERIUBLlfgdxgo0JXpH7o=",
+        "lastModified": 1798617955,
+        "narHash": "sha256-uRJQWJDkM9xRTVz/lIY++B752KIGOHQ5T7DPzvpp2oM=",
         "owner": "SugarplumProject",
         "repo": "skylight-idl",
-        "rev": "9cd6c264c2f0f73e207692677b19865d2378ea07",
+        "rev": "fce3c35e6ecef2f2b5563be8b9e7005d86194cf7",
         "type": "github"
       },
       "original": {

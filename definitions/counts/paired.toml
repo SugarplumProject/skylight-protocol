@@ -1,4 +1,4 @@
-# What was seen in the recording `paired`. Written by `protospec.py verify --write`: do not edit.
+# What was seen in the recording `paired`. Written by `skylight-idl count`: do not edit.
 # `values` has each value and the number of samples with it. A field with more than 8 has only their number, `distinct`.
 
 [AcceleratorForDisplayNumber]

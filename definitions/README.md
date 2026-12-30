@@ -30,7 +30,7 @@ The `.sky` files are in a language of our own. [`SYNTAX.md`](https://github.com/
 
 ## Evidence
 
-Everything starts with how we know it: `#[recorded]`, `#[binary]`, `#[tested]` (a run of ours), `#[inferred]` or `#[header]` (Apple's public headers), as [Marks and conventions](https://sugarplumproject.github.io/macos-internals/reference/reading.html#marks) explains. The book and the export call three of them `mac`, `run` and `public`. It covers the text (`///`) next to it, or the name and type of a field without one. It never covers the values that were seen.
+Everything starts with how we know it: `#[recorded]`, `#[binary]`, `#[tested]` (a run of ours), `#[inferred]` or `#[header]` (Apple's public headers), as [Marks and conventions](https://sugarplumproject.github.io/macos-internals/reference/reading.html#marks) explains. The pages of the book call three of them `mac`, `run` and `public`. It covers the text (`///`) next to it, or the name and type of a field without one. It never covers the values that were seen.
 
 ## Fields
 
@@ -103,9 +103,7 @@ Short, plain sentences. `[CreateWindow]` or `[WindowId]` links to a routine or a
 
 ## Vectors
 
-`name`, `title`, `from` (`recorded` with a `recording`, or `constructed` with `evidence`), then the bytes in hexadecimal: `request`, `request_memory` (a list, one for each region), `reply` and `reply_memory`. A refused request has a `status` in place of the reply. `no_reply = true` says that the recorder missed the reply. With `cut = true` the memory has only its first bytes. Port names and addresses are set to 0, because they mean nothing outside of the process that had them.
-
-The evidence of a vector is written with the words of the export, such as `mac`.
+`name`, `title`, `from` (`recorded` with a `recording`, or `constructed` with an `evidence`, such as `binary`), then the bytes in hexadecimal: `request`, `request_memory` (a list, one for each region), `reply` and `reply_memory`. A refused request has a `status` in place of the reply. `no_reply = true` says that the recorder missed the reply. With `cut = true` the memory has only its first bytes. Port names and addresses are set to 0, because they mean nothing outside of the process that had them.
 
 This repository is public. Take no message with a user's name, file names, a picture, a keyboard layout or a color profile.
 
@@ -114,20 +112,8 @@ This repository is public. Take no message with a user's name, file names, a pic
 ```bash
 just check                 # every rule above, the form of the files, and the links
 just fmt                   # write each .sky file in its one form
-just export                # everything as JSON, with the texts and 20G1443.tsv
 just verify RECORDING...   # count again, and compare counts/, `holds` and the vectors
 just count RECORDING...    # write counts/ first
 ```
 
 `verify` needs the recordings, which are not public. It needs all files of a recording, and leaves alone the ones it is not given.
-
-The export is for the programs that still read JSON, and goes with [SugarplumProject/sugarplum#225](https://github.com/SugarplumProject/sugarplum/issues/225). It has every text here with its evidence. Section 13 of [`SYNTAX.md`](https://github.com/SugarplumProject/skylight-idl/blob/main/docs/SYNTAX.md#13-from-toml-to-the-new-form) has the names of its keys, except for these:
-
-| Key | Holds |
-| --- | --- |
-| `facts`, `rules`, `unknowns` | Those of a routine, a type or a format. An unknown is only its text |
-| `at`, `after`, `size`, `wire` | Where a field is, how long the message is, and what a type is on the wire |
-| `samples` | How many requests each recording has. A routine that was not counted yet has no `samples` |
-| `seen` | The values of a message's field in all recordings together: `values` with the number of samples for each, or `distinct` if there are more than 8, which can be `at_least` so many. `not_saved` as in `counts/` |
-| `table` | Every routine of [`20G1443.tsv`](../20G1443.tsv), also those without a definition: `subsystem`, `id`, `routine`, `size` (a number, or the least and the most) and `complex`. What the tool that wrote the table could not read is `null` |
-| `recorded_sizes`, `refused` | The sizes that were seen of a message whose size can vary, and how many requests got the status of an error, by recording |

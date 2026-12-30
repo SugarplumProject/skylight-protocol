@@ -1,5 +1,5 @@
 # The recordings, each with its counts in counts/NAME.toml. `files` are the names of their folders. They are private, so only
-# somebody who has them can run `protospec.py verify`.
+# somebody who has them can run `skylight-idl verify`.
 
 [paired]
 files = ["goal27-mig-paired", "goal27-mig-paired-2", "goal27-mig-paired-3", "goal27-mig-paired-nohost"]

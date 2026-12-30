@@ -4,15 +4,11 @@ default:
 
 # Count again what the definitions say was seen. It needs the recordings, which are not public: name their folders
 verify +recordings:
-    python3 -B tools/protospec.py verify definitions {{ recordings }}
+    @skylight-idl verify definitions {{ recordings }}
 
 # Write the counts of these recordings to definitions/counts/, then verify them
 count +recordings:
-    python3 -B tools/protospec.py verify --write definitions {{ recordings }}
-
-# Write the definitions as JSON, for a program
-export:
-    @skylight-idl export definitions
+    @skylight-idl count definitions {{ recordings }}
 
 # Check the definitions and the links between the files; `just check --web` also checks web links
 check mode="": check-definitions
@@ -38,8 +34,7 @@ check-commit: check
 fmt:
     skylight-idl fmt definitions
 
-# Check the definitions, and test the tool that compares them with the recordings
+# Check the definitions and their form
 check-definitions:
     skylight-idl check definitions --table 20G1443.tsv
     skylight-idl fmt --check definitions
-    python3 -B -m unittest discover -s tools
