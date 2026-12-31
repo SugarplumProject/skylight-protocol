@@ -19,14 +19,22 @@ record Notification from server {
         #[recorded]
         "Types recorded: 700, 765, 766, 818, 904 to 907, 912, 913, 1200 to 1202, 1310, 1411, 1412,
          1507 and 1508.",
+        #[binary]
+        "1507 says that the cursor was hidden, by [ObscureCursor] or `HideCursor`, and 1508 that it
+         is shown: when the pointer moves after [ObscureCursor], when the last `HideCursor` is
+         undone, and for every [ShowCursor] with `reset`, hidden or not.",
         #[recorded]
-        "Every connection gets 1507 and 1508 when the front app changes, with the same sequence
-         number. Nothing follows the number.",
+        "Every connection gets 1507 and 1508, with the same sequence number. Nothing follows the
+         number.",
+        #[binary]
+        "SkyLight asks for the display state with [GetDisplaySystemState] on every use until the
+         process has received its first notification, of any type. From then on it keeps its copy
+         until a notification says that the displays changed.",
         #[recorded]
         "1411 and 1412 have 72 bytes of payload, with a window id and the connection id.",
     }
 
     unknowns {
-        "What each type reports, except [1310 and 1311](format:status-item-events).",
+        "What each type reports, except 1507, 1508 and [1310 and 1311](format:status-item-events).",
     }
 }

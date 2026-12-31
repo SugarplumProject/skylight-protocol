@@ -11,5 +11,9 @@ routine ShowCursor = 29817 on session -> none {
         #[binary] "The server counts the hides of each connection.",
         #[binary]
         "Nothing happens for connection 0 or one that does not exist. The status is always 0.",
+        #[binary]
+        "With `reset`, every connection gets [notification](format:notification) 1508, unless the
+         sender may not set the cursor.",
+        #[recorded] "HIToolbox sends it with `reset` when it starts to track a menu.",
     }
 }

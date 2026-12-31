@@ -220,10 +220,7 @@ samples = 190
 display = { values = [[0x5b81c5c0, 190]] }
 
 [DisplayGetRefreshTiming.reply]
-unknown_36 = { values = [[0, 190]] }
-unknown_40 = { values = [[0, 190]] }
 interval = { values = [[33333333, 190]] }
-unknown_48 = { values = [[0, 190]] }
 
 [DisplayIsThermallyLimited]
 samples = 0
@@ -616,6 +613,9 @@ samples = 6
 [OrderWindow.request]
 mode = { values = [[1, 6]] }
 against = { values = [[0, 6]] }
+
+[OrderWindowList]
+samples = 0
 
 [PackagesEnableConnectionOcclusionNotifications]
 samples = 38

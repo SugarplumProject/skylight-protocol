@@ -220,10 +220,7 @@ samples = 1235
 display = { values = [[0x5b81c5c0, 1235]] }
 
 [DisplayGetRefreshTiming.reply]
-unknown_36 = { values = [[0, 1235]] }
-unknown_40 = { values = [[0, 1235]] }
 interval = { values = [[33333333, 1235]] }
-unknown_48 = { values = [[0, 1235]] }
 
 [DisplayIsThermallyLimited]
 samples = 0
@@ -631,6 +628,9 @@ samples = 20
 samples = 0
 
 [OrderWindow]
+samples = 0
+
+[OrderWindowList]
 samples = 0
 
 [PackagesEnableConnectionOcclusionNotifications]
