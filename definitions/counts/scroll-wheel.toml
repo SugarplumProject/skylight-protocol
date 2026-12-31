@@ -212,10 +212,7 @@ samples = 636
 display = { values = [[0x5b81c5c0, 636]] }
 
 [DisplayGetRefreshTiming.reply]
-unknown_36 = { values = [[0, 636]] }
-unknown_40 = { values = [[0, 636]] }
 interval = { values = [[33333333, 636]] }
-unknown_48 = { values = [[0, 636]] }
 
 [DisplayIsThermallyLimited]
 samples = 0

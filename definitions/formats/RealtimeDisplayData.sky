@@ -2,6 +2,33 @@ shmem RealtimeDisplayData from server {
     #[binary, our_size]
     page { port: GetRealtimeDisplayDataShmemPort.page, size: 0x1000, mapped: 0x40, access: read }
 
+    layout "Page" {
+        /// The refresh interval. `SLSDisplayGetCurrentVBLDeltaInNanoseconds` reads it.
+        #[binary, offset = 0x8] interval: Nanoseconds<u64>,
+        /// When the display last refreshed. `SLSDisplayGetPriorVBLTimeInNanoseconds` reads it.
+        #[binary, offset = 0x10] last_refresh: HostTime,
+        /// The interval again, in units of `mach_absolute_time`. `SLSDisplayGetCurrentVBLDelta` and
+        /// `SLSDisplayGetRefreshTiming` read it.
+        #[binary, plain, offset = 0x18] interval_ticks: u64,
+        /// The last refresh again, in units of `mach_absolute_time`. `SLSDisplayGetPriorVBLTime`
+        /// and `SLSDisplayGetRefreshTiming` read it.
+        #[binary, plain, offset = 0x20] last_refresh_ticks: u64,
+        /// `SLSDisplayGetCurrentHeadroom` reads it.
+        #[binary, plain, offset = 0x30] current_headroom: f32,
+        /// `SLSDisplayGetPotentialHeadroom` reads it.
+        #[binary, plain, offset = 0x34] potential_headroom: f32,
+        /// `SLSDisplayGetReferenceHeadroom` reads it.
+        #[binary, plain, offset = 0x38] reference_headroom: f32,
+        /// Whether the page can be used.
+        #[binary, offset = 0x3c] valid: Bool<u8>,
+    }
+
+    facts {
+        #[binary]
+        "The client keeps the page only while `valid` is 1. Otherwise it drops the page, asks for it
+         again at the next use, and gets the timing with [DisplayGetRefreshTiming] each time.",
+    }
+
     unknowns {
         "The page's real size.",
     }

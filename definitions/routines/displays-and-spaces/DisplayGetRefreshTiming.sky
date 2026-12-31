@@ -5,14 +5,18 @@ routine DisplayGetRefreshTiming = 30023 on connection {
     }
 
     reply {
-        #[recorded, unknown] _: u32,
-        #[recorded, unknown] _: u32,
-        /// A refresh interval in nanoseconds. 33,333,333 is 1/30 s.
-        #[inferred, hex = false] interval: Nanoseconds<u32>,
-        #[recorded, unknown] _: u32,
+        /// When the display last refreshed, in units of `mach_absolute_time`. On Intel, a unit is a
+        /// nanosecond.
+        #[binary] last_refresh: HostTime,
+        /// The refresh interval, in the same units. 33,333,333 is 1/30 s.
+        #[binary, hex = false] interval: Nanoseconds<u64>,
     }
 
     facts {
         #[recorded] "It always comes right after [GetRealtimeDisplayDataShmemPort].",
+        #[recorded] "The last refresh is 0 in every reply. The virtual Mac has no GPU.",
+        #[binary]
+        "SkyLight sends it only if the page of realtime display data
+         ([shared pages](format:shared-pages)) is not valid.",
     }
 }
