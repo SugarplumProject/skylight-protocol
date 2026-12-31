@@ -580,6 +580,9 @@ samples = 0
 [OrderWindow]
 samples = 0
 
+[OrderWindowList]
+samples = 0
+
 [PackagesEnableConnectionOcclusionNotifications]
 samples = 22
 

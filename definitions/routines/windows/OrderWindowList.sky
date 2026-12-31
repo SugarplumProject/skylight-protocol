@@ -1,0 +1,33 @@
+/// Orders several windows in or out, as one step.
+routine OrderWindowList = 29211 on connection -> status {
+    request {
+        /// 1 to 1024.
+        #[binary, max = 1024] window_count: CountOf<windows>,
+        /// The windows, in the order in which they are placed.
+        #[binary] windows: [WindowId],
+        /// The same number as `window_count`.
+        #[binary, max = 1024] mode_count: CountOf<modes>,
+        #[binary] modes: [OrderMode],
+        /// The same number as `window_count`.
+        #[binary, max = 1024] against_count: CountOf<against>,
+        /// The window that each is placed against, or 0 for none.
+        #[binary] against: [WindowId],
+    }
+
+    errors {
+        /// There are no windows, or the three lists differ in length.
+        #[binary] 1000,
+        /// One of the windows does not exist, or the sender may not order it. No window is ordered
+        /// then.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "The client sends [OrderWindow] instead for a list of one window, and changes mode 2 to mode
+         1 against 0 before it sends the list.",
+        #[tested]
+        "HIToolbox sends it when the pointer moves to another title of the menu bar while a menu is
+         open: the old menu goes out and the new one comes in.",
+    }
+}

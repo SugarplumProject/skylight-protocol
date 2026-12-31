@@ -617,6 +617,9 @@ samples = 6
 mode = { values = [[1, 6]] }
 against = { values = [[0, 6]] }
 
+[OrderWindowList]
+samples = 0
+
 [PackagesEnableConnectionOcclusionNotifications]
 samples = 38
 
