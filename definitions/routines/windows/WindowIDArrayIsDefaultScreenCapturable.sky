@@ -1,0 +1,29 @@
+/// Gets whether an app may capture windows without the right to record the screen.
+routine WindowIDArrayIsDefaultScreenCapturable = 29860 on session {
+    request {
+        #[recorded] windows: Memory<[WindowId]>,
+        /// Number of windows, not of bytes.
+        #[recorded] count: CountOf<windows>,
+    }
+
+    reply {
+        /// 1 if it may, 0 if not.
+        #[recorded] capturable: Bool<u8>,
+    }
+
+    errors {
+        /// The message has no audit trailer of the full size.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[recorded] "It was 0 for TextEdit's window, which Dock asked about." holds {
+            { count: 1 } => { capturable: 0 } count 1 in "minimize-tile",
+        },
+    }
+
+    unknowns {
+        "What makes a window one that may be captured.",
+        "What the reply says if only some of the windows may be.",
+    }
+}

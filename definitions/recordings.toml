@@ -25,3 +25,8 @@ about = "SystemUIServer and ControlCenter restarted, and the menus of their item
 files = ["scroll-wheel-1"]
 recorded = 2026-12-27
 about = "The wheel of the virtual machine's emulated mouse turned over TextEdit, with TextEdit in front and then with Calculator."
+
+[minimize-tile]
+files = ["issue288-103-285-mig-1"]
+recorded = 2027-01-01
+about = "TextEdit's window minimized and restored twice, by the yellow button and by Command-M, and tiled to the left from the green button's menu."

@@ -1,0 +1,16 @@
+/// Gets how opaque a window is.
+routine GetWindowAlpha = 29242 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] alpha: Fraction<f32>,
+    }
+
+    facts {
+        #[binary]
+        "For a window that does not exist the status is 0 too, and the server does not write
+         `alpha`.",
+    }
+}
