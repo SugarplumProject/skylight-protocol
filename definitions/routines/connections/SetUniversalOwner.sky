@@ -11,5 +11,10 @@ routine SetUniversalOwner = 29201 on connection -> status {
         #[binary]
         "The universal owner may change every window, and only it may broadcast
          ([PostBroadcastNotification]).",
+        #[binary]
+        "It has no more rights than others to change or read a window with
+         [SetWindowHasKeyAppearance], [SetWindowHasMainAppearance],
+         [AddWindowToWindowOrderingGroup], [RemoveWindowFromWindowOrderingGroup],
+         [GetWindowOrderingGroup] and [GetWindowMovementGroup].",
     }
 }
