@@ -20,6 +20,9 @@ routine DequeueHideOrShowServiceReq = 29448 on connection {
         #[binary]
         "The server only asks a process to hide (2) or to show (3), so both kinds of show arrive as
          3.",
+        #[binary]
+        "The id is four times a number that counts the calls of all processes, and one more for
+         `HIDE`.",
         #[binary] "With no request waiting, the reply repeats the last operation, with a new id.",
     }
 }

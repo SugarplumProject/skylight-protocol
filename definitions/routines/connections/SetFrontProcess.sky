@@ -8,7 +8,21 @@ routine SetFrontProcess = 29318 on connection -> status {
         #[binary, tally] options: FrontOptions,
     }
 
+    errors {
+        /// The process is background-only, and another app is visible.
+        #[binary] -606,
+    }
+
     facts {
+        #[recorded]
+        "A UI element comes to the front, but the menu bar stays with the last regular app. A
+         background-only app does not come to the front.",
+        #[binary]
+        "A background-only app for which LaunchServices keeps an `LSApplicationTypeToRestore` gets
+         that type back first, and comes to the front like any other.",
+        #[recorded]
+        "An app that changes its type sends it again: for the next regular app if it was in front
+         and is a UI element from now on, and for itself if it is a regular app from now on.",
         #[binary]
         "The server raises no window for `options`. It passes bits 8, 9 and 10 on in the flags of
          the activation event, as 0x10, 0x20 and 0x400.",

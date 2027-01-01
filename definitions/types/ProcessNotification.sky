@@ -1,6 +1,11 @@
 /// What an [event](format:event) of type 21 is about.
 #[recorded, hex]
 enum ProcessNotification: u32 {
+    /// Another process came to the front. Which one is in the event.
+    #[binary] FRONT_CHANGED = 0x2,
+    /// The receiver has a request to hide or to show itself, which it collects with
+    /// [DequeueHideOrShowServiceReq].
+    #[binary] SHOW_OR_HIDE = 0x10,
     /// The receiver lost the keys to another connection for good.
     #[binary] KEY_FOCUS_DISPLACED = 0x1000,
     /// The receiver lost the keys to another connection, until that gives them back.

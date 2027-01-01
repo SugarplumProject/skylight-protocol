@@ -2,6 +2,8 @@
 /// `1 << n`, and bit 16 + n for the kind `0xf100 + n`.
 #[binary, hex]
 flags ProcessNotificationMask: u32 {
+    /// The process is asked to hide or to show itself.
+    #[binary] SHOW_OR_HIDE = 1 << 4,
     /// The process lost the keys for good.
     #[binary] KEY_FOCUS_DISPLACED = 1 << 12,
     /// The process lost the keys for now.

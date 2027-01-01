@@ -422,14 +422,17 @@ record Event from server {
          of 84 as fields 149, 150 and so on.",
         #[recorded]
         "Events of types 19 and 20 are at (0, 0), and have 64 as their modifier flags, once 80.",
+        #[binary]
+        "A request to hide or to show an app ([AppShowHideOp]) is an event of type 21 about the
+         receiver itself. Field 64 is 0x10, 65 is 0, 69 is the operation, 70 is 100 for a hide and
+         101 for a show, and 75 is 3.",
     }
 
     unknowns {
         "Types of values other than these four. They never occur.",
         "What the button and key events of a device have. The recorded ones were posted by a
          program.",
-        "What most events of type 21 report. Their field 64 is 0x2 or 0x10, and they probably say
-         that a process was launched, quit or came to the front.",
+        "What the large numbers in field 70 of some events of type 21 are.",
         "What types 0 and 14 say. Type 14 came with two subtypes, one of which has the fields 100,
          there an 8-byte integer, 121 and 122 in place of 83 and 84.",
         "Which event an app needs to become active after its launch. In one recording it was type 13

@@ -35,5 +35,8 @@ routine CreateApplication = 29483 on connection -> status {
         #[binary]
         "LaunchServices can reserve a serial number for a process id, and then no other process gets
          it. One that nobody reserved goes to whoever asks first.",
+        #[binary]
+        "Nothing in the request says whether the app is a regular one, a UI element or
+         background-only. The server asks LaunchServices for that.",
     }
 }
