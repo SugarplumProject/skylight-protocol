@@ -25,6 +25,10 @@ routine AppShowHideOp = 29343 on connection -> status {
         #[binary]
         "There is no queue. One request waits for each process, and a newer one replaces it. A
          second hide while a hide waits is 0, without telling the process again.",
-        #[binary] "The process is told with a notification of kind 16 on all its connections.",
+        #[binary]
+        "The process is told with an [event](format:event) of type 21 on each of its connections
+         that has the bit for it in its [ProcessNotificationMask]. Field 64 is 0x10, 67 and 68 are
+         the psn of the process itself, 69 is the operation (2 or 3), and 70 is 100 for a hide and
+         101 for a show.",
     }
 }

@@ -1,0 +1,15 @@
+/// Says that the sender gives up being the active app.
+#[client = "SLSDeactivateCurrContext"]
+routine SetLastDeactivated = 29396 on connection -> none {
+    request {
+        /// The sender itself.
+        #[binary] process: ProcessSerialNumber,
+    }
+
+    facts {
+        #[binary]
+        "The server keeps the number for the login session. Nothing in SkyLight was found that reads
+         it.",
+        #[tested] "An app sends it when it is hidden.",
+    }
+}

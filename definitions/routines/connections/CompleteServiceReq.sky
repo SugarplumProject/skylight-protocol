@@ -7,7 +7,12 @@ routine CompleteServiceReq = 29341 on connection -> none {
     }
 
     facts {
-        #[inferred]
-        "The server records the process as hidden or shown only now, not at the request.",
+        #[binary]
+        "The server records the process as hidden or shown only now, not at the request. The lowest
+         bit of `id` says which of the two it is.",
+        #[binary]
+        "If the process that is hidden was the first visible one of the regular type, the server
+         brings another to the front: the one of the topmost window of another process or, without
+         one, the next in the list of visible processes.",
     }
 }
