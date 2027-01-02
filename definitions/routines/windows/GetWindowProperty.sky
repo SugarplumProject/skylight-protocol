@@ -1,0 +1,35 @@
+/// Reads a named property of a window.
+routine GetWindowProperty = 29250 on connection {
+    request {
+        #[recorded] window: WindowId,
+        /// The property's name.
+        #[recorded, tally, max = 128] key: str,
+    }
+
+    reply {
+        /// The property's value. It is empty for a property that is not set, as in all recordings.
+        #[binary] value: Memory<PropertyList>,
+        /// Byte count of `value`.
+        #[recorded] size: SizeOf<value>,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1000,
+        /// The name is not UTF-8.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[recorded]
+        "Dock asks for `DockProxyPSNLoHack` when it minimizes or restores a window. It was not set,
+         and the status was 0.",
+        #[binary]
+        "For one name, an app that may not capture the screen gets a constant in place of the value,
+         unless the app may capture that window by default.",
+    }
+
+    unknowns {
+        "Which name that is. It is probably the window's title.",
+    }
+}

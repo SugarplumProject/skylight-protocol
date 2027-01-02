@@ -1,0 +1,28 @@
+/// Applies a list of operations as one step, as [TransactionCommitAsync] does, and answers once
+/// that is done.
+#[client = "SLSTransactionCommit"]
+routine TransactionCommitSync = 29630 on connection -> status {
+    request {
+        /// The list, if it is not in the message.
+        #[binary] outside_list: Memory<bytes>,
+        /// Byte count of `list`.
+        #[binary, max = 16384] size: SizeOf<list>,
+        /// The [operations](format:operations).
+        #[binary] list: bytes,
+        /// Byte count of `outside_list`.
+        #[binary] outside_size: SizeOf<outside_list>,
+    }
+
+    errors {
+        /// The list is in both places, or in neither.
+        #[binary] 1001,
+    }
+
+    facts {
+        #[binary] "The list is in one of the two places.",
+        #[binary]
+        "The server checks it and carries it out with the same code as [TransactionCommitAsync]. The
+         client sends this one if the second argument of `SLSTransactionCommit` is not 0.",
+        #[recorded] "Every recorded list is in the message, and every recorded status is 0.",
+    }
+}

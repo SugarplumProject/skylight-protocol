@@ -1,0 +1,15 @@
+[[vector]]
+name = "alpha"
+title = "the operation that sets the system alpha of a window, here to 1"
+from = "recorded"
+recording = "issue288-103-285-mig-1"
+request = """
+12110080 44000000 00000000 00000000 00000000 be730000
+01000000 00000000 00000000 01010001 00000000 00000000
+01000000 06000000 0e101d10 01ffaaaa 00000000
+"""
+request_memory = [""]
+reply = """
+12000000 24000000 00000000 00000000 00000000 22740000
+00000000 01000000 00000000
+"""

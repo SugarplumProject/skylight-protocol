@@ -1,0 +1,36 @@
+/// Gets the size limits of a window.
+routine PackagesGetWindowConstraints = 29608 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// The smallest size.
+        #[recorded] min: Size<Points<f64>>,
+        /// The largest size.
+        #[recorded] max: Size<Points<f64>>,
+        /// The size now.
+        #[recorded] size: Size<Points<f64>>,
+    }
+
+    facts {
+        #[binary]
+        "They are what [PackagesSetWindowConstraints] set. The status is always 0: for a window that
+         does not exist, that has no limits, or that the sender has no right to, all six numbers are
+         0.",
+        #[recorded]
+        "For TextEdit's window of 601×491 the limits were 100×70 and 100000×100000. Dock asked when
+         the window was tiled."
+        holds {
+            { size.width: 601.0, size.height: 491.0 } => {
+                min.width: 100.0,
+                min.height: 70.0,
+                max.width: 100000.0,
+                max.height: 100000.0,
+            } count 1 in "minimize-tile",
+        },
+        #[binary]
+        "The client puts a constant of its own in place of a size of 0×0. If the call fails, it
+         makes all six numbers NaN.",
+    }
+}

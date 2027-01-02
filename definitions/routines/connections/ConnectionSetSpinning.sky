@@ -1,5 +1,5 @@
 /// Says whether the app has stopped responding.
-routine ConnectionSetSpinning = 29582 on connection -> status {
+routine ConnectionSetSpinning = 29582 on connection -> none {
     request {
         /// 1 if it has.
         #[binary] spinning: Bool<u8>,
@@ -8,6 +8,7 @@ routine ConnectionSetSpinning = 29582 on connection -> status {
     facts {
         #[tested] "It arrives in our runs on Darling.",
         #[binary] "The server shows the wait cursor over the app's windows while it has.",
-        #[binary] "The status is 0 every time.",
+        #[recorded]
+        "The client asks for no reply. The server's stub would answer status 0 every time.",
     }
 }

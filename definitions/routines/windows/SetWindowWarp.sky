@@ -1,0 +1,40 @@
+/// Bends a window: each point of a grid on it is drawn at a place of its own.
+routine SetWindowWarp = 29231 on connection -> none {
+    request {
+        /// Four numbers for each point of the grid. The first two are a place in the window, and
+        /// the others are the place on the desktop where that is drawn.
+        #[inferred, plain] points: Memory<[f32]>,
+        #[recorded] window: WindowId,
+        /// Number of points in a row, from left to right.
+        #[recorded, plain] columns: u32,
+        /// Number of rows. They come one after the other, from top to bottom.
+        #[recorded, plain] rows: u32,
+        /// Number of numbers in `points`: 4 × `columns` × `rows`.
+        #[recorded] number_count: CountOf<points>,
+    }
+
+    errors {
+        /// A dimension is over 2048, `number_count` is not 4 × `columns` × `rows`, or a number is
+        /// not between -2³¹ and 2³¹, which a NaN is not either.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary] "Without points, or with a dimension under 2, the window is no longer bent.",
+        #[binary]
+        "The status is 0, and nothing happens, if the window does not exist or the sender may not
+         change it.",
+        #[recorded]
+        "Dock sends it for each step when it minimizes or restores a window, about 50 times. The
+         last one has no points, and 0 columns and rows."
+        holds {
+            { number_count: 0 } => { columns: 0, rows: 0 } count 4 in "minimize-tile",
+        },
+        #[recorded]
+        "All 196 grids have 2 columns, at 0 and at 601 in a window that is 601 wide, and between 3
+         and 26 rows.",
+        #[recorded]
+        "The first grid of a minimize and the last one of a restore do not bend the window: for
+         every point the last two numbers are the first two plus the window's origin.",
+    }
+}

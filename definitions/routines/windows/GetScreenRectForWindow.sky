@@ -1,0 +1,25 @@
+/// Gets where a window is drawn on the desktop.
+routine GetScreenRectForWindow = 29228 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        #[recorded] rect: Rect<DesktopPoints<f32>>,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary]
+        "It is the rectangle from (0, 0) with the window's size, taken through the window's
+         transform to the desktop. For a window with no transform of its own that is its frame, as
+         [GetWindowShapeBounds] gives it.",
+        #[recorded]
+        "For TextEdit's window at (118, 54) it was 118, 54, 601 and 491 in all 5 samples.",
+        #[binary] "The client starts out with `CGRectNull`, and leaves it there if the call fails.",
+    }
+}

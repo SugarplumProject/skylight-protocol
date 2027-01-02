@@ -11,4 +11,6 @@ enum SpaceType: i32 {
     #[binary] CONNECTION = 3,
     /// The Space of a full-screen app.
     #[binary] FULL_SCREEN = 4,
+    /// One half of a full screen that two windows share. `SpaceCreateTile` makes it.
+    #[recorded] TILE = 5,
 }

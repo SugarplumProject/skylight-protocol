@@ -1,0 +1,26 @@
+/// Gets the state page of a window, which may be another app's.
+routine GetWindowShmemReference = 29282 on connection {
+    request {
+        #[recorded] window: WindowId,
+    }
+
+    reply {
+        /// The page that [CreateWindow] gave the window's owner, 0x28 bytes, which this entry only
+        /// lets the client read.
+        #[binary] state: MemoryEntry<MOVE_SEND>,
+    }
+
+    errors {
+        /// The window does not exist.
+        #[binary] 1000,
+    }
+
+    facts {
+        #[binary] "The server makes a new memory entry for each request.",
+        #[binary]
+        "`SLSGetSharedWindow` and `SLSSetWindowSharingState` send it for a window of another app, to
+         make a handle for it in their own process. If they get no port, they map zeroed memory in
+         place of the page and go on.",
+        #[recorded] "Dock asks for the page of an app's window when it minimizes or restores it.",
+    }
+}
